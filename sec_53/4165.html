@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>R. Ram Chaitanya | Personal Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --cyan:#66e8ff; --violet:#a78bfa; --white:#f5f7ff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      min-height:100vh; color:var(--white); font-family:'Poppins',sans-serif;
+      background: radial-gradient(ellipse at 15% 20%, #182b55 0%, transparent 42%),
+                  radial-gradient(ellipse at 85% 75%, #321c58 0%, transparent 38%), #080b18;
+      overflow-x:hidden;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.22;
+      background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+      background-size:48px 48px; mask-image:linear-gradient(to bottom,black,transparent 85%);
+    }
+    .orb { position:fixed; width:320px; height:320px; border-radius:50%; filter:blur(90px); opacity:.18; z-index:-1; animation:float 9s ease-in-out infinite alternate; }
+    .orb.one { background:#21d4fd; top:8%; left:-150px; }
+    .orb.two { background:#9b5cff; bottom:0; right:-150px; animation-delay:-4s; }
+    @keyframes float { to { transform:translate(65px,-45px) scale(1.18); } }
+    nav { width:min(1100px,90%); margin:auto; padding:28px 0; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-family:'Orbitron',sans-serif; letter-spacing:2px; font-size:14px; color:var(--cyan); }
+    nav a { color:#cbd5e1; text-decoration:none; font-size:13px; transition:.25s; }
+    nav a:hover { color:var(--cyan); }
+    main { width:min(1100px,90%); margin:auto; }
+    .hero { min-height:76vh; display:grid; place-items:center; text-align:center; padding:55px 0 75px; }
+    .eyebrow { color:var(--cyan); font-size:12px; letter-spacing:5px; text-transform:uppercase; animation:rise .8s both; }
+    h1 { font-family:'Orbitron',sans-serif; font-size:clamp(38px,8vw,82px); line-height:1.13; margin:22px 0 16px; letter-spacing:-2px; animation:rise .9s .12s both; }
+    h1 span { display:block; background:linear-gradient(100deg,#fff 10%,var(--cyan) 48%,#b69cff 90%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .subtitle { color:#aebbd2; font-size:clamp(14px,2vw,18px); animation:rise .9s .24s both; }
+    .line { width:90px; height:3px; border-radius:10px; margin:30px auto 0; background:linear-gradient(90deg,var(--cyan),var(--violet)); box-shadow:0 0 22px #66e8ff88; animation:grow 1s .4s both; }
+    @keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes grow { from { width:0; opacity:0; } to { width:90px; opacity:1; } }
+    .section-title { font-family:'Orbitron',sans-serif; font-size:clamp(20px,3vw,28px); text-align:center; margin-bottom:28px; }
+    .section-title span { color:var(--cyan); }
+    .profile { padding:15px 0 95px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card {
+      position:relative; padding:25px 22px; min-height:135px; border:1px solid #ffffff1b;
+      border-radius:18px; background:linear-gradient(145deg,#ffffff12,#ffffff05);
+      backdrop-filter:blur(12px); overflow:hidden; transition:transform .35s,border-color .35s,box-shadow .35s;
+      opacity:0; transform:translateY(22px);
+    }
+    .card.visible { opacity:1; transform:translateY(0); }
+    .card:hover { transform:translateY(-7px); border-color:#66e8ff88; box-shadow:0 15px 45px #0005,0 0 25px #66e8ff12; }
+    .card::after { content:""; position:absolute; width:100px; height:100px; right:-55px; bottom:-60px; border-radius:50%; background:var(--cyan); filter:blur(45px); opacity:.25; }
+    .label { color:#8fa3c2; font-size:11px; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; }
+    .value { font-size:18px; font-weight:600; color:#f7f9ff; overflow-wrap:anywhere; }
+    .value.highlight { color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:17px; }
+    .about { text-align:center; max-width:700px; margin:0 auto 90px; padding:30px; border:1px solid #ffffff18; border-radius:20px; background:#ffffff08; }
+    .about p { color:#b7c3d8; line-height:1.9; font-size:14px; }
+    footer { border-top:1px solid #ffffff15; padding:24px 5%; text-align:center; color:#71809b; font-size:11px; letter-spacing:1px; }
+    @media(max-width:760px) { .grid { grid-template-columns:repeat(2,1fr); } .hero { min-height:68vh; } }
+    @media(max-width:500px) { .grid { grid-template-columns:1fr; } nav { padding:22px 0; } .card { min-height:115px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } .card { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div>
+  <nav>
+    <div class="brand">RC<span style="color:#fff">.</span></div>
+    <a href="#profile">MY PROFILE&nbsp; ↓</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">WELCOME TO MY DIGITAL SPACE</p>
+        <h1>R. RAM <span>CHAITANYA</span></h1>
+        <p class="subtitle">B.Tech Student&nbsp; • &nbsp;Computer Science & Engineering</p>
+        <div class="line"></div>
+      </div>
+    </section>
+
+    <section class="profile" id="profile">
+      <h2 class="section-title">STUDENT <span>PROFILE</span></h2>
+      <div class="grid">
+        <article class="card"><p class="label">Full Name</p><p class="value">R. Ram Chaitanya</p></article>
+        <article class="card"><p class="label">Roll Number</p><p class="value highlight">261FA04165</p></article>
+        <article class="card"><p class="label">Section</p><p class="value">53</p></article>
+        <article class="card"><p class="label">Branch</p><p class="value">CSE</p></article>
+        <article class="card"><p class="label">Course</p><p class="value">AI &amp; DS</p></article>
+        <article class="card"><p class="label">Education</p><p class="value">B.Tech — 1st Year</p></article>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2 class="section-title">A LITTLE <span>ABOUT ME</span></h2>
+      <p>Hello! I’m R. Ram Chaitanya, a first-year B.Tech student in Computer Science and Engineering, pursuing the AI &amp; DS course. This is my personal space on the web. I’m here to learn, explore technology, and build my future one step at a time.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 R. RAM CHAITANYA &nbsp;|&nbsp; PERSONAL PROFILE</footer>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach((card, index) => {
+      card.style.transitionDelay = `${index * 90}ms`;
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="night" data-accent="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P. Mani Deepika | Futuristic Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Classic Executive Serif & Crisp Geometric Sans Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome for clean futuristic icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['var(--font-display)', 'serif'],
+            heading: ['var(--font-heading)', 'sans-serif'],
+            sans: ['var(--font-body)', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CLASSIC & FUTURISTIC DESIGN TOKENS + DYNAMIC THEME VARIABLES
+       ========================================================================== */
+    :root {
+      /* Default Typography: Classic Prestige Serif + Plus Jakarta Sans */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Default Accent: Cyber Cyan */
+      --accent-primary: #00f0ff;
+      --accent-secondary: #0077ff;
+      --accent-rgb: 0, 240, 255;
+      --accent-sec-rgb: 0, 119, 255;
+
+      /* HUD Customization Tokens */
+      --glass-blur: 18px;
+      --grid-opacity: 0.12;
+      --glow-strength: 1;
+      --card-radius: 1.25rem;
+    }
+
+    /* Typography Presets */
+    [data-font="classic"] {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-font="editorial"] {
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-font="corporate"] {
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Color Accent Themes */
+    [data-accent="cyan"] {
+      --accent-primary: #00f0ff;
+      --accent-secondary: #2563eb;
+      --accent-rgb: 0, 240, 255;
+      --accent-sec-rgb: 37, 99, 235;
+    }
+
+    [data-accent="violet"] {
+      --accent-primary: #c084fc;
+      --accent-secondary: #7c3aed;
+      --accent-rgb: 192, 132, 252;
+      --accent-sec-rgb: 124, 58, 237;
+    }
+
+    [data-accent="emerald"] {
+      --accent-primary: #10b981;
+      --accent-secondary: #059669;
+      --accent-rgb: 16, 185, 129;
+      --accent-sec-rgb: 5, 150, 105;
+    }
+
+    [data-accent="gold"] {
+      --accent-primary: #fbbf24;
+      --accent-secondary: #d97706;
+      --accent-rgb: 251, 191, 36;
+      --accent-sec-rgb: 217, 119, 6;
+    }
+
+    [data-accent="crimson"] {
+      --accent-primary: #fb7185;
+      --accent-secondary: #e11d48;
+      --accent-rgb: 251, 113, 133;
+      --accent-sec-rgb: 225, 29, 72;
+    }
+
+    [data-accent="aurora"] {
+      --accent-primary: #38bdf8;
+      --accent-secondary: #a855f7;
+      --accent-rgb: 56, 189, 248;
+      --accent-sec-rgb: 168, 85, 247;
+    }
+
+    /* Night Mode (Deep Sci-Fi Obsidian) */
+    [data-mode="night"] {
+      --bg-base: #050811;
+      --bg-elevated: rgba(13, 19, 36, 0.68);
+      --bg-card: rgba(16, 24, 46, 0.58);
+      --bg-card-hover: rgba(22, 33, 62, 0.8);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(var(--accent-rgb), 0.38);
+      --grid-line: rgba(var(--accent-rgb), var(--grid-opacity));
+      --shadow-card: 0 20px 50px -15px rgba(0, 0, 0, 0.75);
+      --nav-bg: rgba(5, 8, 17, 0.75);
+    }
+
+    /* Day Mode (Futuristic Pearl & Frosted Titanium) */
+    [data-mode="day"] {
+      --bg-base: #f1f5f9;
+      --bg-elevated: rgba(255, 255, 255, 0.78);
+      --bg-card: rgba(255, 255, 255, 0.72);
+      --bg-card-hover: rgba(255, 255, 255, 0.94);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-accent: rgba(var(--accent-sec-rgb), 0.42);
+      --grid-line: rgba(var(--accent-sec-rgb), calc(var(--grid-opacity) * 0.85));
+      --shadow-card: 0 20px 45px -15px rgba(15, 23, 42, 0.12);
+      --nav-bg: rgba(241, 245, 249, 0.82);
+    }
+
+    /* Adjust Day Mode Primary Accent Contrast for Readability */
+    [data-mode="day"][data-accent="cyan"] {
+      --accent-primary: #0284c7;
+      --accent-secondary: #0369a1;
+    }
+    [data-mode="day"][data-accent="violet"] {
+      --accent-primary: #7c3aed;
+      --accent-secondary: #5b21b6;
+    }
+    [data-mode="day"][data-accent="emerald"] {
+      --accent-primary: #059669;
+      --accent-secondary: #047857;
+    }
+    [data-mode="day"][data-accent="gold"] {
+      --accent-primary: #d97706;
+      --accent-secondary: #b45309;
+    }
+    [data-mode="day"][data-accent="crimson"] {
+      --accent-primary: #e11d48;
+      --accent-secondary: #be123c;
+    }
+    [data-mode="day"][data-accent="aurora"] {
+      --accent-primary: #0284c7;
+      --accent-secondary: #7e22ce;
+    }
+
+    /* Base Styles & Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      letter-spacing: -0.005em;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Architectural Cyber Grid Backdrop */
+    .cyber-grid-bg {
+      background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(
+        ellipse 85% 75% at 50% 35%,
+        #000 55%,
+        transparent 100%
+      );
+    }
+
+    /* Ambient Glowing Orbs */
+    .ambient-orb {
+      background: radial-gradient(
+        circle,
+        rgba(var(--accent-rgb), calc(0.22 * var(--glow-strength))) 0%,
+        rgba(var(--accent-sec-rgb), calc(0.08 * var(--glow-strength))) 45%,
+        transparent 72%
+      );
+      filter: blur(55px);
+      transition: background 0.5s ease;
+    }
+
+    /* Glassmorphic HUD Panel */
+    .hud-glass {
+      background: var(--bg-card);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .hud-glass:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-card),
+        0 0 calc(26px * var(--glow-strength)) rgba(var(--accent-rgb), 0.16);
+    }
+
+    /* Futuristic Corner Brackets */
+    .hud-corners {
+      position: relative;
+    }
+    .hud-corners::before,
+    .hud-corners::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--accent-primary);
+      opacity: 0.65;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .hud-corners::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--accent-primary);
+      border-left: 2px solid var(--accent-primary);
+      border-top-left-radius: var(--card-radius);
+    }
+    .hud-corners::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--accent-primary);
+      border-right: 2px solid var(--accent-primary);
+      border-bottom-right-radius: var(--card-radius);
+    }
+    .hud-corners:hover::before,
+    .hud-corners:hover::after {
+      width: 24px;
+      height: 24px;
+      opacity: 1;
+    }
+
+    /* Dynamic Accent Utilities */
+    .text-accent {
+      color: var(--accent-primary);
+    }
+    .bg-accent {
+      background-color: var(--accent-primary);
+    }
+    .border-accent {
+      border-color: var(--border-accent);
+    }
+    .gradient-accent-text {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-accent-bg {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    }
+
+    /* Navigation Bar Styling */
+    .nav-blur {
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-primary);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 999px;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Subtle Scanline Overlay (Toggleable) */
+    .scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.14) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Floating Pulse Animation */
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.7;
+      }
+      70% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--accent-primary);
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+
+    /* Reveal on Scroll Animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Compact Density Option */
+    body.compact-mode section {
+      padding-top: 3rem !important;
+      padding-bottom: 3rem !important;
+    }
+    body.compact-mode .hud-glass {
+      padding: 1.15rem !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(var(--accent-rgb), 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased selection:bg-cyan-500/30">
+  <!-- ========================================================================
+       AMBIENT FUTURISTIC BACKGROUND LAYERS
+       ======================================================================== -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Interactive Particle Canvas -->
+    <canvas id="neuralCanvas" class="w-full h-full opacity-75"></canvas>
+
+    <!-- Architectural Grid Overlay -->
+    <div id="cyberGrid" class="cyber-grid-bg absolute inset-0 transition-opacity duration-500"></div>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="ambient-orb absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full"></div>
+    <div class="ambient-orb absolute top-1/2 -right-28 w-[32rem] h-[32rem] rounded-full"></div>
+
+    <!-- Optional HUD Scanline Layer -->
+    <div id="scanlineOverlay" class="scanlines absolute inset-0 opacity-0 transition-opacity duration-300"></div>
+  </div>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR & QUICK THEME CONTROLS
+       ======================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 nav-blur transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand / Monogram Identifier -->
+      <a href="#profile" class="flex items-center gap-3.5 group focus:outline-none">
+        <div
+          class="w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-base tracking-wide border border-accent relative overflow-hidden transition-transform duration-300 group-hover:scale-105"
+          style="background: rgba(var(--accent-rgb), 0.12);"
+        >
+          <span class="text-accent">PMD</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-base sm:text-lg tracking-normal">
+            P. Mani Deepika
+          </span>
+          <span class="font-mono text-[11px] tracking-widest uppercase" style="color: var(--text-muted);">
+            ID &bull; 261FA04E98
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Section Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 font-heading font-medium text-sm tracking-wide">
+        <a href="#profile" class="nav-link active py-1" data-section="profile">
+          <span class="font-mono text-xs text-accent mr-1">01.</span>Profile
+        </a>
+        <a href="#education" class="nav-link py-1" data-section="education">
+          <span class="font-mono text-xs text-accent mr-1">02.</span>Education
+        </a>
+        <a href="#skills" class="nav-link py-1" data-section="skills">
+          <span class="font-mono text-xs text-accent mr-1">03.</span>Skills
+        </a>
+      </nav>
+
+      <!-- Right Controls: Day/Night Toggle, Theme Studio Button & Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Day / Night Mode Toggle -->
+        <button
+          id="modeToggleBtn"
+          type="button"
+          aria-label="Toggle Day and Night Mode"
+          title="Switch Day / Night Mode"
+          class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl hud-glass flex items-center gap-2 text-xs font-mono font-semibold tracking-wider uppercase cursor-pointer hover:scale-105 active:scale-95"
+        >
+          <i id="modeIcon" class="fa-solid fa-moon text-accent text-sm"></i>
+          <span id="modeLabel" class="hidden sm:inline">Night</span>
+        </button>
+
+        <!-- Theme & HUD Studio Drawer Trigger -->
+        <button
+          id="openThemeStudioBtn"
+          type="button"
+          aria-label="Open Theme and HUD Customizer"
+          title="Customize Colors & HUD Effects"
+          class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl gradient-accent-bg text-slate-950 font-mono font-bold text-xs tracking-wider uppercase flex items-center gap-2 shadow-lg cursor-pointer hover:opacity-95 hover:scale-105 active:scale-95 transition-all"
+        >
+          <i class="fa-solid fa-sliders text-sm"></i>
+          <span class="hidden sm:inline">Theme HUD</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Navigation Menu"
+          class="md:hidden p-2.5 rounded-xl hud-glass text-accent cursor-pointer"
+        >
+          <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div
+      id="mobileNavDrawer"
+      class="md:hidden hidden border-t px-4 pt-3 pb-5 space-y-2"
+      style="border-color: var(--border-subtle); background: var(--bg-elevated);"
+    >
+      <a
+        href="#profile"
+        class="mobile-nav-link block px-4 py-2.5 rounded-xl font-heading font-medium text-sm hover:bg-white/5 transition-colors"
+      >
+        <span class="font-mono text-xs text-accent mr-2">01 //</span>Profile Overview
+      </a>
+      <a
+        href="#education"
+        class="mobile-nav-link block px-4 py-2.5 rounded-xl font-heading font-medium text-sm hover:bg-white/5 transition-colors"
+      >
+        <span class="font-mono text-xs text-accent mr-2">02 //</span>Academic Qualifications
+      </a>
+      <a
+        href="#skills"
+        class="mobile-nav-link block px-4 py-2.5 rounded-xl font-heading font-medium text-sm hover:bg-white/5 transition-colors"
+      >
+        <span class="font-mono text-xs text-accent mr-2">03 //</span>Skills Matrix
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       FLOATING THEME & HUD CUSTOMIZATION PANEL (DRAWER)
+       ======================================================================== -->
+  <div
+    id="themeStudioBackdrop"
+    class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"
+  ></div>
+
+  <aside
+    id="themeStudioDrawer"
+    aria-label="Futuristic Theme Studio"
+    class="fixed top-0 right-0 h-full w-full max-w-sm z-50 translate-x-full transition-transform duration-300 ease-out p-5 sm:p-6 overflow-y-auto border-l"
+    style="background: var(--bg-elevated); backdrop-filter: blur(24px); border-color: var(--border-accent);"
+  >
+    <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+        <h2 class="font-display font-bold text-sm tracking-widest uppercase">
+          HUD Theme Studio
+        </h2>
+      </div>
+      <button
+        id="closeThemeStudioBtn"
+        type="button"
+        aria-label="Close Theme Studio"
+        class="w-9 h-9 rounded-xl hud-glass flex items-center justify-center hover:text-accent cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="mt-6 space-y-6">
+      <!-- 1. Environment Luminance (Day / Night) -->
+      <div>
+        <label class="block font-mono text-xs uppercase tracking-widest mb-2.5" style="color: var(--text-secondary);">
+          01 // Luminance Mode
+        </label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            data-set-mode="night"
+            class="mode-choice-btn p-3 rounded-xl hud-glass flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase cursor-pointer border-accent"
+          >
+            <i class="fa-solid fa-moon text-accent"></i>
+            <span>Night Core</span>
+          </button>
+          <button
+            type="button"
+            data-set-mode="day"
+            class="mode-choice-btn p-3 rounded-xl hud-glass flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase cursor-pointer"
+          >
+            <i class="fa-solid fa-sun text-accent"></i>
+            <span>Day Light</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Accent Spectrum Swatches -->
+      <div>
+        <label class="block font-mono text-xs uppercase tracking-widest mb-2.5" style="color: var(--text-secondary);">
+          02 // Energy Spectrum
+        </label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            data-set-accent="cyan"
+            class="accent-choice-btn p-3 rounded-xl hud-glass flex items-center gap-3 text-left cursor-pointer"
+          >
+            <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg, #00f0ff, #2563eb);"></span>
+            <span class="font-mono text-xs font-medium">Cyber Cyan</span>
+          </button>
+
+          <button
+            type="button"
+            data-set-accent="violet"
+            class="accent-choice-btn p-3 rounded-xl hud-glass flex items-center gap-3 text-left cursor-pointer"
+          >
+            <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg, #c084fc, #7c3aed);"></span>
+            <span class="font-mono text-xs font-medium">Royal Violet</span>
+          </button>
+
+          <button
+            type="button"
+            data-set-accent="emerald"
+            class="accent-choice-btn p-3 rounded-xl hud-glass flex items-center gap-3 text-left cursor-pointer"
+          >
+            <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg, #10b981, #059669);"></span>
+            <span class="font-mono text-xs font-medium">Emerald Matrix</span>
+          </button>
+
+          <button
+            type="button"
+            data-set-accent="gold"
+            class="accent-choice-btn p-3 rounded-xl hud-glass flex items-center gap-3 text-left cursor-pointer"
+          >
+            <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg, #fbbf24, #d97706);"></span>
+            <span class="font-mono text-xs font-medium">Solar Gold</span>
+          </button>
+
+          <button
+            type="button"
+            data-set-accent="crimson"
+            class="accent-choice-btn p-3 rounded-xl hud-glass flex items-center gap-3 text-left cursor-pointer"
+          >
+            <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg, #fb7185, #e11d48);"></span>
+            <span class="font-mono text-xs font-medium">Crimson Pulse</span>
+          </button>
+
+          <button
+            type="button"
+            data-set-accent="aurora"
+            class="accent-choice-btn p-3 rounded-xl hud-glass flex items-center gap-3 text-left cursor-pointer"
+          >
+            <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg, #38bdf8, #a855f7);"></span>
+            <span class="font-mono text-xs font-medium">Nebula Flux</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Classic Typography Style Switcher -->
+      <div>
+        <label class="block font-mono text-xs uppercase tracking-widest mb-2.5" style="color: var(--text-secondary);">
+          03 // Typography Style
+        </label>
+        <div class="space-y-2">
+          <button
+            type="button"
+            data-set-font="classic"
+            class="font-choice-btn w-full p-3 rounded-xl hud-glass flex items-center justify-between text-left cursor-pointer"
+          >
+            <div>
+              <span class="block font-semibold text-sm" style="font-family: 'Playfair Display', serif;">Classic Prestige Serif</span>
+              <span class="block text-xs" style="color: var(--text-muted);">Playfair Display + Plus Jakarta Sans</span>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-accent">Default</span>
+          </button>
+
+          <button
+            type="button"
+            data-set-font="editorial"
+            class="font-choice-btn w-full p-3 rounded-xl hud-glass flex items-center justify-between text-left cursor-pointer"
+          >
+            <div>
+              <span class="block font-semibold text-base" style="font-family: 'Cormorant Garamond', serif;">Editorial Grace</span>
+              <span class="block text-xs" style="color: var(--text-muted);">Cormorant Garamond + Inter</span>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Refined</span>
+          </button>
+
+          <button
+            type="button"
+            data-set-font="corporate"
+            class="font-choice-btn w-full p-3 rounded-xl hud-glass flex items-center justify-between text-left cursor-pointer"
+          >
+            <div>
+              <span class="block font-semibold text-sm" style="font-family: 'Plus Jakarta Sans', sans-serif;">Executive Modern Sans</span>
+              <span class="block text-xs" style="color: var(--text-muted);">Plus Jakarta Sans + Inter</span>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Clean</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Visual FX Toggles -->
+      <div class="space-y-3">
+        <label class="block font-mono text-xs uppercase tracking-widest" style="color: var(--text-secondary);">
+          04 // Visual Telemetry & FX
+        </label>
+
+        <!-- Toggle Neural Particles -->
+        <div class="p-3.5 rounded-xl hud-glass flex items-center justify-between">
+          <div>
+            <p class="font-heading font-semibold text-sm">Neural Particle Field</p>
+            <p class="text-xs" style="color: var(--text-muted);">Interactive background nodes</p>
+          </div>
+          <input
+            id="toggleParticles"
+            type="checkbox"
+            checked
+            class="w-5 h-5 accent-cyan-400 cursor-pointer rounded"
+          />
+        </div>
+
+        <!-- Toggle Cyber Grid -->
+        <div class="p-3.5 rounded-xl hud-glass flex items-center justify-between">
+          <div>
+            <p class="font-heading font-semibold text-sm">Architectural Grid</p>
+            <p class="text-xs" style="color: var(--text-muted);">Precision coordinate matrix</p>
+          </div>
+          <input
+            id="toggleGrid"
+            type="checkbox"
+            checked
+            class="w-5 h-5 accent-cyan-400 cursor-pointer rounded"
+          />
+        </div>
+
+        <!-- Toggle Scanlines -->
+        <div class="p-3.5 rounded-xl hud-glass flex items-center justify-between">
+          <div>
+            <p class="font-heading font-semibold text-sm">Holo-Scanline Texture</p>
+            <p class="text-xs" style="color: var(--text-muted);">Subtle futuristic display lines</p>
+          </div>
+          <input
+            id="toggleScanlines"
+            type="checkbox"
+            class="w-5 h-5 accent-cyan-400 cursor-pointer rounded"
+          />
+        </div>
+
+        <!-- Toggle Compact Layout -->
+        <div class="p-3.5 rounded-xl hud-glass flex items-center justify-between">
+          <div>
+            <p class="font-heading font-semibold text-sm">Compact HUD Spacing</p>
+            <p class="text-xs" style="color: var(--text-muted);">High-density card layout</p>
+          </div>
+          <input
+            id="toggleCompact"
+            type="checkbox"
+            class="w-5 h-5 accent-cyan-400 cursor-pointer rounded"
+          />
+        </div>
+      </div>
+
+      <!-- 5. Ambient Glow Intensity Slider -->
+      <div>
+        <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest mb-2" style="color: var(--text-secondary);">
+          <span>05 // Glow Aura Intensity</span>
+          <span id="glowValueLabel" class="text-accent">100%</span>
+        </div>
+        <input
+          id="glowRangeSlider"
+          type="range"
+          min="0"
+          max="150"
+          value="100"
+          class="w-full cursor-pointer accent-cyan-400"
+        />
+      </div>
+
+      <!-- Reset Button -->
+      <button
+        id="resetThemeBtn"
+        type="button"
+        class="w-full py-3 rounded-xl hud-glass font-mono text-xs uppercase tracking-widest font-semibold hover:text-accent cursor-pointer flex items-center justify-center gap-2"
+      >
+        <i class="fa-solid fa-rotate-left"></i>
+        <span>Restore Default Calibration</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-20 space-y-24 sm:space-y-32">
+    <!-- ======================================================================
+         SECTION 01: PROFILE / HERO IDENTITY
+         ====================================================================== -->
+    <section id="profile" class="reveal-section visible pt-4 sm:pt-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Identity Block -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full hud-glass border-accent">
+            <span class="relative w-2.5 h-2.5 rounded-full bg-accent pulse-dot"></span>
+            <span class="font-mono text-xs uppercase tracking-widest font-semibold text-accent">
+              Student Portfolio // Academic Profile
+            </span>
+          </div>
+
+          <!-- Full Name Prominently Displayed -->
+          <div class="space-y-3.5">
+            <p class="font-mono text-xs uppercase tracking-[0.22em]" style="color: var(--text-muted);">
+              ACADEMIC DOSSIER &bull; VERIFIED PROFILE
+            </p>
+            <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[4.15rem] tracking-tight leading-[1.12]">
+              <span class="gradient-accent-text">P. Mani Deepika</span>
+            </h1>
+            <p class="font-heading text-base sm:text-lg font-normal max-w-2xl leading-relaxed" style="color: var(--text-secondary);">
+              Computer Science and Engineering undergraduate dedicated to disciplined analytical thinking, clean software architecture, and purposeful technological innovation.
+            </p>
+          </div>
+
+          <!-- Primary Academic Identifiers (Roll Number & Branch) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <!-- Roll Number Card -->
+            <div class="hud-glass hud-corners p-5 flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border border-accent"
+                style="background: rgba(var(--accent-rgb), 0.12);"
+              >
+                <i class="fa-solid fa-id-badge text-accent text-xl"></i>
+              </div>
+              <div>
+                <span class="block font-mono text-[11px] uppercase tracking-widest mb-0.5" style="color: var(--text-muted);">
+                  Roll Number
+                </span>
+                <span class="font-mono font-semibold text-lg sm:text-xl tracking-wider">
+                  261FA04E98
+                </span>
+              </div>
+            </div>
+
+            <!-- Engineering Branch Card -->
+            <div class="hud-glass hud-corners p-5 flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border border-accent"
+                style="background: rgba(var(--accent-rgb), 0.12);"
+              >
+                <i class="fa-solid fa-microchip text-accent text-xl"></i>
+              </div>
+              <div>
+                <span class="block font-mono text-[11px] uppercase tracking-widest mb-0.5" style="color: var(--text-muted);">
+                  Engineering Branch
+                </span>
+                <span class="font-display font-bold text-xl sm:text-2xl tracking-tight">
+                  CSE
+                </span>
+                <span class="block text-xs font-medium" style="color: var(--text-secondary);">
+                  Computer Science &amp; Engineering
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Section Navigation Actions -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#education"
+              class="px-6 py-3.5 rounded-xl gradient-accent-bg text-slate-950 font-heading font-bold text-sm tracking-wide uppercase flex items-center gap-2.5 shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform"
+            >
+              <span>Explore Education</span>
+              <i class="fa-solid fa-arrow-down-right"></i>
+            </a>
+            <a
+              href="#skills"
+              class="px-6 py-3.5 rounded-xl hud-glass border-accent font-heading font-semibold text-sm tracking-wide uppercase flex items-center gap-2.5 hover:text-accent hover:scale-[1.02] active:scale-[0.98] transition-all"
+            >
+              <span>View Skills Matrix</span>
+              <i class="fa-solid fa-layer-group text-accent"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Holographic Core / Digital Dossier Card -->
+        <div class="lg:col-span-5">
+          <div class="hud-glass hud-corners p-6 sm:p-8 relative overflow-hidden">
+            <!-- Top Telemetry Bar -->
+            <div class="flex items-center justify-between pb-4 mb-6 border-b" style="border-color: var(--border-subtle);">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--text-secondary);">
+                  DOSSIER // CORE-01
+                </span>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md border border-accent text-accent">
+                ACTIVE
+              </span>
+            </div>
+
+            <!-- Geometric Futuristic Emblem -->
+            <div class="relative mx-auto w-44 h-44 sm:w-52 sm:h-52 my-4 flex items-center justify-center">
+              <!-- Outer Rotating Ring -->
+              <svg
+                class="w-full h-full animate-[spin_22s_linear_infinite]"
+                viewBox="0 0 200 200"
+                fill="none"
+              >
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="90"
+                  stroke="currentColor"
+                  class="text-accent opacity-40"
+                  stroke-width="1.5"
+                  stroke-dasharray="14 8 4 8"
+                />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="74"
+                  stroke="currentColor"
+                  class="text-accent opacity-70"
+                  stroke-width="2"
+                  stroke-dasharray="45 20"
+                />
+              </svg>
+
+              <!-- Center Monogram Core -->
+              <div
+                class="absolute inset-8 rounded-full flex flex-col items-center justify-center border border-accent shadow-inner"
+                style="background: radial-gradient(circle, rgba(var(--accent-rgb), 0.18), transparent 75%);"
+              >
+                <span class="font-display font-bold text-3xl sm:text-4xl tracking-wider text-accent">
+                  PMD
+                </span>
+                <span class="font-mono text-[10px] tracking-[0.22em] uppercase mt-1.5" style="color: var(--text-secondary);">
+                  B.TECH &bull; CSE
+                </span>
+              </div>
+            </div>
+
+            <!-- Structured Summary Readout -->
+            <div class="mt-6 space-y-3 font-mono text-xs">
+              <div class="flex items-center justify-between p-3 rounded-xl" style="background: rgba(var(--accent-rgb), 0.06);">
+                <span style="color: var(--text-muted);">CANDIDATE</span>
+                <span class="font-semibold">P. Mani Deepika</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl" style="background: rgba(var(--accent-rgb), 0.06);">
+                <span style="color: var(--text-muted);">ROLL NO.</span>
+                <span class="font-semibold text-accent">261FA04E98</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl" style="background: rgba(var(--accent-rgb), 0.06);">
+                <span style="color: var(--text-muted);">INSTITUTION</span>
+                <span class="font-semibold">Vignan University</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 02: EDUCATION TIMELINE
+         ====================================================================== -->
+    <section id="education" class="reveal-section space-y-10">
+      <!-- Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b pb-6" style="border-color: var(--border-subtle);">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">
+            02 // ACADEMIC CHRONOLOGY
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight">
+            Educational Qualifications
+          </h2>
+        </div>
+        <p class="font-mono text-xs uppercase tracking-wider" style="color: var(--text-muted);">
+          [ 03 VERIFIED MILESTONES ]
+        </p>
+      </div>
+
+      <!-- Education Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Milestone 1: B.Tech -->
+        <article class="hud-glass hud-corners p-6 sm:p-7 flex flex-col justify-between group hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span
+                class="px-3 py-1 rounded-lg font-mono text-xs font-bold uppercase tracking-wider text-accent border border-accent"
+                style="background: rgba(var(--accent-rgb), 0.1);"
+              >
+                01 // Undergraduate
+              </span>
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(var(--accent-rgb), 0.1);">
+                <i class="fa-solid fa-graduation-cap text-accent text-lg"></i>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-xl sm:text-2xl mb-2 group-hover:text-accent transition-colors">
+              B.Tech
+            </h3>
+            <p class="font-heading font-semibold text-base sm:text-lg mb-3" style="color: var(--text-primary);">
+              Vignan University
+            </p>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);">
+              Pursuing Bachelor of Technology in Computer Science and Engineering (CSE), building strong foundations in computing systems and software development.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t flex items-center justify-between font-mono text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
+            <span>STREAM: CSE</span>
+            <span class="text-accent font-semibold">CURRENT</span>
+          </div>
+        </article>
+
+        <!-- Milestone 2: Intermediate -->
+        <article class="hud-glass hud-corners p-6 sm:p-7 flex flex-col justify-between group hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span
+                class="px-3 py-1 rounded-lg font-mono text-xs font-bold uppercase tracking-wider text-accent border border-accent"
+                style="background: rgba(var(--accent-rgb), 0.1);"
+              >
+                02 // Higher Secondary
+              </span>
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(var(--accent-rgb), 0.1);">
+                <i class="fa-solid fa-building-columns text-accent text-lg"></i>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-xl sm:text-2xl mb-2 group-hover:text-accent transition-colors">
+              Intermediate
+            </h3>
+            <p class="font-heading font-semibold text-base sm:text-lg mb-3" style="color: var(--text-primary);">
+              Kamala Junior College
+            </p>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);">
+              Completed higher secondary education with analytical focus in mathematics and core sciences, preparing for engineering studies.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t flex items-center justify-between font-mono text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
+            <span>LEVEL: +2 / INTER</span>
+            <span class="text-accent font-semibold">COMPLETED</span>
+          </div>
+        </article>
+
+        <!-- Milestone 3: School -->
+        <article class="hud-glass hud-corners p-6 sm:p-7 flex flex-col justify-between group hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span
+                class="px-3 py-1 rounded-lg font-mono text-xs font-bold uppercase tracking-wider text-accent border border-accent"
+                style="background: rgba(var(--accent-rgb), 0.1);"
+              >
+                03 // Secondary School
+              </span>
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(var(--accent-rgb), 0.1);">
+                <i class="fa-solid fa-school text-accent text-lg"></i>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-xl sm:text-2xl mb-2 group-hover:text-accent transition-colors">
+              School
+            </h3>
+            <p class="font-heading font-semibold text-base sm:text-lg mb-3" style="color: var(--text-primary);">
+              Kamala CBSE
+            </p>
+            <p class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);">
+              Completed foundational secondary schooling under the Central Board of Secondary Education (CBSE) curriculum with disciplined academic grounding.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t flex items-center justify-between font-mono text-xs" style="border-color: var(--border-subtle); color: var(--text-muted);">
+            <span>BOARD: CBSE</span>
+            <span class="text-accent font-semibold">COMPLETED</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 03: SKILLS MATRIX (TECHNICAL & PERSONAL)
+         ====================================================================== -->
+    <section id="skills" class="reveal-section space-y-10">
+      <!-- Section Header & Interactive Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b pb-6" style="border-color: var(--border-subtle);">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">
+            03 // CAPABILITY MATRIX
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight">
+            Technical &amp; Personal Skills
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="inline-flex p-1.5 rounded-xl hud-glass self-start md:self-auto gap-1" role="tablist" aria-label="Skill Categories">
+          <button
+            type="button"
+            data-skill-filter="all"
+            class="skill-filter-btn px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-bold gradient-accent-bg text-slate-950 transition-all cursor-pointer"
+          >
+            All Skills
+          </button>
+          <button
+            type="button"
+            data-skill-filter="technical"
+            class="skill-filter-btn px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer"
+            style="color: var(--text-secondary);"
+          >
+            Technical
+          </button>
+          <button
+            type="button"
+            data-skill-filter="personal"
+            class="skill-filter-btn px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer"
+            style="color: var(--text-secondary);"
+          >
+            Personal
+          </button>
+        </div>
+      </div>
+
+      <!-- Skills Grid Container -->
+      <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Technical Skill 1 -->
+        <div class="skill-card hud-glass p-5 group hover:-translate-y-1" data-category="technical">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-accent" style="background: rgba(var(--accent-rgb), 0.1);">
+              <i class="fa-solid fa-code text-accent text-lg"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-md" style="background: rgba(var(--accent-rgb), 0.1); color: var(--accent-primary);">
+              Technical
+            </span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
+            C &amp; Python Programming
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Structured programming, algorithmic logic, and clean problem implementation.
+          </p>
+        </div>
+
+        <!-- Technical Skill 2 -->
+        <div class="skill-card hud-glass p-5 group hover:-translate-y-1" data-category="technical">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-accent" style="background: rgba(var(--accent-rgb), 0.1);">
+              <i class="fa-brands fa-java text-accent text-xl"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-md" style="background: rgba(var(--accent-rgb), 0.1); color: var(--accent-primary);">
+              Technical
+            </span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
+            Java &amp; Object-Oriented Design
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Modular class architecture, encapsulation, inheritance, and reusable code patterns.
+          </p>
+        </div>
+
+        <!-- Technical Skill 3 -->
+        <div class="skill-card hud-glass p-5 group hover:-translate-y-1" data-category="technical">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-accent" style="background: rgba(var(--accent-rgb), 0.1);">
+              <i class="fa-brands fa-html5 text-accent text-xl"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-md" style="background: rgba(var(--accent-rgb), 0.1); color: var(--accent-primary);">
+              Technical
+            </span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
+            HTML5, CSS3 &amp; JavaScript
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Responsive user interfaces, semantic web markup, and interactive client-side logic.
+          </p>
+        </div>
+
+        <!-- Technical Skill 4 -->
+        <div class="skill-card hud-glass p-5 group hover:-translate-y-1" data-category="technical">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-accent" style="background: rgba(var(--accent-rgb), 0.1);">
+              <i class="fa-solid fa-diagram-project text-accent text-lg"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-md" style="background: rgba(var(--accent-rgb), 0.1); color: var(--accent-primary);">
+              Technical
+            </span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
+            Data Structures &amp; Algorithms
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Arrays, linked lists, trees, sorting, and computational complexity optimization.
+          </p>
+        </div>
+
+        <!-- Technical Skill 5 -->
+        <div class="skill-card hud-glass p-5 group hover:-translate-y-1" data-category="technical">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-accent" style="background: rgba(var(--accent-rgb), 0.1);">
+              <i class="fa-solid fa-database text-accent text-lg"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-md" style="background: rgba(var(--accent-rgb), 0.1); color: var(--accent-primary);">
+              Technical
+            </span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
+            Database Fundamentals (SQL)
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Relational schema design, structured queries, and organized data management.
+          </p>
+        </div>
+
+        <!-- Technical Skill 6 -->
+        <div class="skill-card hud-glass p-5 group hover:-translate-y-1" data-category="technical">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-accent" style="background: rgba(var(--accent-rgb), 0.1);">
+              <i class="fa-solid fa-code-branch text-accent text-lg"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-md" style="background: rgba(var(--accent-rgb), 0.1); color: var(--accent-primary);">
+              Technical
+            </span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
+            Version Control &amp; Tooling
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Source code tracking with Git, clean documentation, and modern development workflows.
+          </p>
+        </div>
+
+        <!-- Personal Skill 1 -->
+        <div class="skill-card hud-glass p-5 group hover:-translate-y-1" data-category="personal">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-accent" style="background: rgba(var(--accent-rgb), 0.1);">
+              <i class="fa-solid fa-brain text-accent text-lg"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-md" style="background: rgba(var(--accent-sec-rgb), 0.16); color: var(--accent-primary);">
+              Personal
+            </span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
+            Analytical Problem Solving
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Breaking complex challenges into logical steps and evaluating efficient solutions.
+          </p>
+        </div>
+
+        <!-- Personal Skill 2 -->
+        <div class="skill-card hud-glass p-5 group hover:-translate-y-1" data-category="personal">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-accent" style="background: rgba(var(--accent-rgb), 0.1);">
+              <i class="fa-solid fa-people-group text-accent text-lg"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-md" style="background: rgba(var(--accent-sec-rgb), 0.16); color: var(--accent-primary);">
+              Personal
+            </span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
+            Collaborative Teamwork
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Contributing effectively in group environments with clarity, accountability, and shared goals.
+          </p>
+        </div>
+
+        <!-- Personal Skill 3 -->
+        <div class="skill-card hud-glass p-5 group hover:-translate-y-1" data-category="personal">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-accent" style="background: rgba(var(--accent-rgb), 0.1);">
+              <i class="fa-solid fa-bolt text-accent text-lg"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-md" style="background: rgba(var(--accent-sec-rgb), 0.16); color: var(--accent-primary);">
+              Personal
+            </span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
+            Adaptability &amp; Continuous Learning
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Quickly mastering emerging technologies, frameworks, and academic concepts.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MINIMAL FUTURISTIC FOOTER (NO CONTACT DETAILS)
+       ======================================================================== -->
+  <footer class="relative z-10 border-t py-8" style="border-color: var(--border-subtle); background: var(--nav-bg);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="font-mono text-xs tracking-wider" style="color: var(--text-secondary);">
+        <span class="text-accent font-bold">P. MANI DEEPIKA</span> &bull; ROLL NO: <span class="text-accent">261FA04E98</span> &bull; CSE
+      </div>
+      <div class="flex items-center gap-4">
+        <a
+          href="#profile"
+          class="font-mono text-xs uppercase tracking-widest text-accent hover:underline flex items-center gap-1.5"
+        >
+          <span>Back to Top</span>
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT ENGINE (THEMES, HUD CONTROLS, PARTICLES & NAV)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const rootEl = document.documentElement;
+      const bodyEl = document.body;
+
+      // State Configuration
+      const defaultState = {
+        mode: 'night',
+        accent: 'cyan',
+        font: 'classic',
+        particles: true,
+        grid: true,
+        scanlines: false,
+        compact: false,
+        glow: 100,
+      };
+
+      let state = { ...defaultState };
+
+      // Load saved preferences safely
+      try {
+        const saved = localStorage.getItem('pmd_futuristic_theme');
+        if (saved) {
+          state = { ...defaultState, ...JSON.parse(saved) };
+        }
+      } catch (err) {
+        // Fallback to default state if storage is unavailable
+      }
+
+      // DOM References
+      const modeToggleBtn = document.getElementById('modeToggleBtn');
+      const modeIcon = document.getElementById('modeIcon');
+      const modeLabel = document.getElementById('modeLabel');
+      const modeChoiceBtns = document.querySelectorAll('.mode-choice-btn');
+      const accentChoiceBtns = document.querySelectorAll('.accent-choice-btn');
+      const fontChoiceBtns = document.querySelectorAll('.font-choice-btn');
+
+      const openThemeStudioBtn = document.getElementById('openThemeStudioBtn');
+      const closeThemeStudioBtn = document.getElementById('closeThemeStudioBtn');
+      const themeStudioDrawer = document.getElementById('themeStudioDrawer');
+      const themeStudioBackdrop = document.getElementById('themeStudioBackdrop');
+
+      const toggleParticles = document.getElementById('toggleParticles');
+      const toggleGrid = document.getElementById('toggleGrid');
+      const toggleScanlines = document.getElementById('toggleScanlines');
+      const toggleCompact = document.getElementById('toggleCompact');
+      const glowRangeSlider = document.getElementById('glowRangeSlider');
+      const glowValueLabel = document.getElementById('glowValueLabel');
+      const resetThemeBtn = document.getElementById('resetThemeBtn');
+
+      const neuralCanvas = document.getElementById('neuralCanvas');
+      const cyberGrid = document.getElementById('cyberGrid');
+      const scanlineOverlay = document.getElementById('scanlineOverlay');
+
+      // Apply Theme & HUD Settings to DOM
+      function applyState() {
+        rootEl.setAttribute('data-mode', state.mode);
+        rootEl.setAttribute('data-accent', state.accent);
+        rootEl.setAttribute('data-font', state.font);
+
+        // Update Top Navbar Mode Button
+        if (state.mode === 'night') {
+          modeIcon.className = 'fa-solid fa-moon text-accent text-sm';
+          modeLabel.textContent = 'Night';
+        } else {
+          modeIcon.className = 'fa-solid fa-sun text-accent text-sm';
+          modeLabel.textContent = 'Day';
+        }
+
+        // Highlight Active Mode Choice in Drawer
+        modeChoiceBtns.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-set-mode') === state.mode;
+          btn.style.borderColor = isSelected ? 'var(--accent-primary)' : 'var(--border-subtle)';
+          btn.style.background = isSelected ? 'rgba(var(--accent-rgb), 0.14)' : '';
+        });
+
+        // Highlight Active Accent Choice in Drawer
+        accentChoiceBtns.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-set-accent') === state.accent;
+          btn.style.borderColor = isSelected ? 'var(--accent-primary)' : 'var(--border-subtle)';
+          btn.style.background = isSelected ? 'rgba(var(--accent-rgb), 0.14)' : '';
+        });
+
+        // Highlight Active Typography Choice in Drawer
+        fontChoiceBtns.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-set-font') === state.font;
+          btn.style.borderColor = isSelected ? 'var(--accent-primary)' : 'var(--border-subtle)';
+          btn.style.background = isSelected ? 'rgba(var(--accent-rgb), 0.14)' : '';
+        });
+
+        // Visual FX Toggles
+        toggleParticles.checked = state.particles;
+        neuralCanvas.style.opacity = state.particles ? '0.8' : '0';
+
+        toggleGrid.checked = state.grid;
+        cyberGrid.style.opacity = state.grid ? '1' : '0';
+
+        toggleScanlines.checked = state.scanlines;
+        scanlineOverlay.style.opacity = state.scanlines ? '0.45' : '0';
+
+        toggleCompact.checked = state.compact;
+        bodyEl.classList.toggle('compact-mode', state.compact);
+
+        // Glow Strength
+        glowRangeSlider.value = state.glow;
+        glowValueLabel.textContent = `${state.glow}%`;
+        rootEl.style.setProperty('--glow-strength', (state.glow / 100).toFixed(2));
+
+        // Persist preferences
+        try {
+          localStorage.setItem('pmd_futuristic_theme', JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota/security errors
+        }
+      }
+
+      // Quick Day/Night Toggle Handler
+      modeToggleBtn.addEventListener('click', () => {
+        state.mode = state.mode === 'night' ? 'day' : 'night';
+        applyState();
+      });
+
+      // Drawer Mode Buttons
+      modeChoiceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.getAttribute('data-set-mode');
+          applyState();
+        });
+      });
+
+      // Drawer Accent Swatch Buttons
+      accentChoiceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.accent = btn.getAttribute('data-set-accent');
+          applyState();
+        });
+      });
+
+      // Drawer Typography Style Buttons
+      fontChoiceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.font = btn.getAttribute('data-set-font');
+          applyState();
+        });
+      });
+
+      // Visual FX Listeners
+      toggleParticles.addEventListener('change', (e) => {
+        state.particles = e.target.checked;
+        applyState();
+      });
+
+      toggleGrid.addEventListener('change', (e) => {
+        state.grid = e.target.checked;
+        applyState();
+      });
+
+      toggleScanlines.addEventListener('change', (e) => {
+        state.scanlines = e.target.checked;
+        applyState();
+      });
+
+      toggleCompact.addEventListener('change', (e) => {
+        state.compact = e.target.checked;
+        applyState();
+      });
+
+      glowRangeSlider.addEventListener('input', (e) => {
+        state.glow = Number(e.target.value);
+        applyState();
+      });
+
+      resetThemeBtn.addEventListener('click', () => {
+        state = { ...defaultState };
+        applyState();
+      });
+
+      // Theme Studio Drawer Open / Close
+      function openDrawer() {
+        themeStudioBackdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          themeStudioBackdrop.classList.remove('opacity-0');
+          themeStudioDrawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeDrawer() {
+        themeStudioBackdrop.classList.add('opacity-0');
+        themeStudioDrawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          themeStudioBackdrop.classList.add('hidden');
+        }, 300);
+      }
+
+      openThemeStudioBtn.addEventListener('click', openDrawer);
+      closeThemeStudioBtn.addEventListener('click', closeDrawer);
+      themeStudioBackdrop.addEventListener('click', closeDrawer);
+
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileNavDrawer.classList.toggle('hidden');
+        mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+      });
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileNavDrawer.classList.add('hidden');
+          mobileMenuIcon.className = 'fa-solid fa-bars text-base';
+        });
+      });
+
+      // Skills Category Filtering
+      const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+      const skillCards = document.querySelectorAll('.skill-card');
+
+      skillFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-skill-filter');
+
+          // Update active button style
+          skillFilterBtns.forEach((b) => {
+            b.classList.remove('gradient-accent-bg', 'text-slate-950', 'font-bold');
+            b.style.color = 'var(--text-secondary)';
+          });
+          btn.classList.add('gradient-accent-bg', 'text-slate-950', 'font-bold');
+          btn.style.color = '';
+
+          // Show/Hide matching cards smoothly
+          skillCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Active Navigation Link Highlight on Scroll & Section Reveal
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function handleScroll() {
+        const scrollY = window.scrollY + 180;
+
+        sections.forEach((sec) => {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          const id = sec.getAttribute('id');
+
+          if (scrollY >= top && scrollY < top + height) {
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('data-section') === id);
+            });
+          }
+
+          if (window.scrollY + window.innerHeight * 0.88 > top) {
+            sec.classList.add('visible');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+
+      // ======================================================================
+      // RESPONSIVE INTERACTIVE NEURAL PARTICLE CANVAS
+      // ======================================================================
+      const ctx = neuralCanvas.getContext('2d');
+      let particlesArray = [];
+      let pointer = { x: null, y: null, radius: 130 };
+
+      function resizeCanvas() {
+        neuralCanvas.width = window.innerWidth;
+        neuralCanvas.height = window.innerHeight;
+        initParticles();
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          pointer.x = e.touches[0].clientX;
+          pointer.y = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener('mouseout', () => {
+        pointer.x = null;
+        pointer.y = null;
+      });
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * neuralCanvas.width;
+          this.y = Math.random() * neuralCanvas.height;
+          this.vx = (Math.random() - 0.5) * 0.55;
+          this.vy = (Math.random() - 0.5) * 0.55;
+          this.size = Math.random() * 2 + 1;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > neuralCanvas.width) this.vx *= -1;
+          if (this.y < 0 || this.y > neuralCanvas.height) this.vy *= -1;
+        }
+
+        draw(rgbString) {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgbString}, 0.65)`;
+          ctx.fill();
+        }
+      }
+
+      function initParticles() {
+        particlesArray = [];
+        const count = Math.min(65, Math.floor((neuralCanvas.width * neuralCanvas.height) / 22000));
+        for (let i = 0; i < count; i++) {
+          particlesArray.push(new Particle());
+        }
+      }
+
+      function getCurrentAccentRGB() {
+        const computed = getComputedStyle(rootEl).getPropertyValue('--accent-rgb').trim();
+        return computed || '0, 240, 255';
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, neuralCanvas.width, neuralCanvas.height);
+
+        if (state.particles) {
+          const rgb = getCurrentAccentRGB();
+
+          for (let i = 0; i < particlesArray.length; i++) {
+            const p1 = particlesArray[i];
+            p1.update();
+            p1.draw(rgb);
+
+            // Connect nearby nodes
+            for (let j = i + 1; j < particlesArray.length; j++) {
+              const p2 = particlesArray[j];
+              const dx = p1.x - p2.x;
+              const dy = p1.y - p2.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+
+              if (dist < 135) {
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 135) * 0.24})`;
+                ctx.lineWidth = 1;
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+              }
+            }
+
+            // Connect to pointer
+            if (pointer.x !== null && pointer.y !== null) {
+              const dx = p1.x - pointer.x;
+              const dy = p1.y - pointer.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < pointer.radius) {
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / pointer.radius) * 0.42})`;
+                ctx.lineWidth = 1.2;
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(pointer.x, pointer.y);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // Initialize Everything on Load
+      window.addEventListener('load', () => {
+        applyState();
+        resizeCanvas();
+        animateParticles();
+        handleScroll();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050816">
+  <meta name="description" content="Portfolio of Mylavarapu Durga Hasini, first-year B.Tech Computer Science and Engineering student.">
+  <title>Mylavarapu Durga Hasini | Digital Portfolio</title>
+  <style>
+    :root{--bg:#050816;--navy:#0b1530;--cyan:#00f5ff;--blue:#2563eb;--violet:#8b5cf6;--text:#f1f5f9;--muted:#94a3b8;--line:rgba(148,163,184,.17);--glass:rgba(11,21,48,.68);--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 12% 8%,rgba(37,99,235,.17),transparent 34rem),radial-gradient(ellipse at 85% 35%,rgba(139,92,246,.13),transparent 32rem),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(0,245,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.08) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(#000,transparent 90%)}
+    a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:rgba(0,245,255,.3);color:white}.container{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+    .section{padding:108px 0;position:relative}.section-heading{max-width:720px;margin-bottom:42px}.section-heading h2{margin:12px 0;font-size:clamp(2rem,5vw,3.35rem);line-height:1.08;letter-spacing:-.045em}.section-heading p,.muted{color:var(--muted)}
+    .gradient-text{background:linear-gradient(100deg,#f1f5f9 5%,var(--cyan) 48%,#a78bfa 90%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradientFlow 7s linear infinite}
+    .glass{background:linear-gradient(145deg,rgba(15,30,63,.78),rgba(7,13,31,.75));border:1px solid rgba(0,245,255,.17);box-shadow:0 0 28px rgba(0,245,255,.1),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    /* Navigation */
+    .nav-wrap{position:fixed;z-index:50;inset:0 0 auto;padding:14px 0;transition:background .35s,border-color .35s, padding .35s}.nav-wrap.scrolled{background:rgba(5,8,22,.87);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);padding:10px 0}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.04em;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:var(--cyan);border:1px solid rgba(0,245,255,.55);background:rgba(0,245,255,.07);box-shadow:0 0 18px rgba(0,245,255,.16);font-size:.78rem}
+    .nav-links{display:flex;align-items:center;gap:clamp(12px,2vw,25px)}.nav-links a{position:relative;color:#b9c5d8;font-size:.7rem;font-weight:800;letter-spacing:.11em;transition:color .25s}.nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);transition:right .25s}.nav-links a:hover,.nav-links a.active{color:var(--cyan)}.nav-links a:hover:after,.nav-links a.active:after{right:0}
+    .menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;color:var(--cyan);background:rgba(0,245,255,.06);cursor:pointer}
+    /* Hero */
+    .hero{min-height:100svh;display:grid;align-items:center;padding:130px 0 75px;position:relative;isolation:isolate}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:42px}.hero-copy{position:relative;z-index:2}
+    #particles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.welcome{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid rgba(0,245,255,.24);border-radius:999px;background:rgba(0,245,255,.055);color:#b9faff;font-size:.68rem;font-weight:800;letter-spacing:.15em}
+    .pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s infinite}.hero h1{margin:25px 0 16px;font-size:clamp(2.6rem,6.3vw,5.4rem);line-height:.99;letter-spacing:-.065em}.hero h1 span{display:block}.hero h1 .name{font-size:.73em;margin-top:10px;line-height:1.08}.role{color:#c4d0e2;font-size:clamp(.76rem,1.5vw,.96rem);font-weight:800;letter-spacing:.12em}.hero-description{max-width:610px;color:var(--muted);margin:22px 0 30px;font-size:1rem}
+    .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:10px;border:1px solid rgba(0,245,255,.58);color:#001216;background:linear-gradient(110deg,var(--cyan),#74faff);font-size:.76rem;font-weight:900;letter-spacing:.08em;box-shadow:0 0 22px rgba(0,245,255,.17);transition:transform .25s,box-shadow .25s,filter .25s}.btn:hover{transform:translateY(-4px);box-shadow:0 0 32px rgba(0,245,255,.4);filter:saturate(1.2)}.btn.secondary{color:var(--text);background:rgba(255,255,255,.025);border-color:rgba(148,163,184,.3);box-shadow:none}.btn.secondary:hover{border-color:var(--cyan);color:var(--cyan)}
+    .hero-visual{min-height:440px;display:grid;place-items:center;position:relative;perspective:900px}.orb-wrap{width:min(370px,75vw);aspect-ratio:1;position:relative;display:grid;place-items:center;animation:float 6s ease-in-out infinite}.orb{width:53%;aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 27%,#d9ffff 0 2%,#38e8f7 8%,#2563eb 38%,#17144d 70%,#080b22 100%);box-shadow:0 0 35px rgba(0,245,255,.45),0 0 95px rgba(37,99,235,.35),inset -18px -18px 35px rgba(0,0,0,.55);animation:orbPulse 5s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-24%;border:1px solid rgba(0,245,255,.6);border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg);box-shadow:0 0 20px rgba(0,245,255,.18)}.orb:after{inset:-38%;border-color:rgba(139,92,246,.55);transform:rotateY(68deg) rotateZ(25deg)}.orb-core{position:absolute;width:9px;height:9px;border-radius:50%;background:white;box-shadow:0 0 25px 9px var(--cyan);z-index:2}
+    .orbit{position:absolute;inset:8%;border:1px dashed rgba(0,245,255,.22);border-radius:50%;animation:spin 24s linear infinite}.orbit.two{inset:0;border-color:rgba(139,92,246,.2);animation-direction:reverse;animation-duration:32s}.orbit:before{content:"";position:absolute;width:8px;height:8px;top:12%;left:13%;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}.orbit.two:before{background:var(--violet);box-shadow:0 0 18px var(--violet);top:70%;left:3%}
+    .hud-label{position:absolute;padding:8px 11px;border:1px solid rgba(0,245,255,.25);background:rgba(5,8,22,.72);backdrop-filter:blur(10px);border-radius:8px;color:#b9faff;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 0 18px rgba(0,245,255,.08);animation:float 5s ease-in-out infinite}.hud-label.one{top:15%;right:0}.hud-label.two{bottom:17%;left:0;animation-delay:-2s}.hud-label.three{bottom:4%;right:14%;animation-delay:-3s}
+    .scroll-cue{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#64748b;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:10px}.scroll-cue:before{content:"";height:1px;width:28px;background:var(--cyan)}
+    /* About */
+    .about-panel{padding:clamp(25px,5vw,48px);border-radius:22px;display:grid;grid-template-columns:.8fr 1.2fr;gap:38px;align-items:center;position:relative;overflow:hidden}.about-panel:after{content:"";position:absolute;width:260px;height:260px;right:-100px;top:-130px;border-radius:50%;background:rgba(0,245,255,.1);filter:blur(35px);pointer-events:none}.about-symbol{min-height:220px;display:grid;place-items:center;position:relative}.chip{width:150px;height:150px;border-radius:28px;border:1px solid rgba(0,245,255,.4);display:grid;place-items:center;background:linear-gradient(145deg,rgba(0,245,255,.1),rgba(139,92,246,.1));box-shadow:0 0 45px rgba(0,245,255,.12);transform:rotate(-8deg);font-size:3.2rem;color:var(--cyan);text-shadow:0 0 24px var(--cyan);animation:float 6s ease-in-out infinite}.chip:after{content:"";position:absolute;inset:13px;border:1px dashed rgba(0,245,255,.4);border-radius:20px}.about-copy h3{font-size:1.45rem;margin:0 0 12px}.about-copy p{color:var(--muted);margin:0 0 14px}.micro-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.micro-tags span{font-size:.68rem;color:#b9faff;padding:7px 10px;border-radius:7px;border:1px solid rgba(0,245,255,.2);background:rgba(0,245,255,.045)}
+    /* Education */
+    .timeline{position:relative;max-width:880px;margin-left:12px}.timeline:before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--cyan),rgba(139,92,246,.4),transparent);box-shadow:0 0 13px rgba(0,245,255,.3)}
+    .edu-item{position:relative;padding:0 0 30px 55px}.edu-item:last-child{padding-bottom:0}.node{position:absolute;left:5px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 15px var(--cyan);z-index:1}.edu-card{padding:25px 28px;border-radius:16px;transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}.edu-card:hover{transform:translateX(8px);border-color:rgba(0,245,255,.55);box-shadow:0 0 28px rgba(0,245,255,.14)}.edu-card.current{border-color:rgba(0,245,255,.48);box-shadow:0 0 30px rgba(0,245,255,.13),inset 0 0 35px rgba(0,245,255,.035)}.edu-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}.edu-card h3{margin:0;font-size:1.2rem}.edu-card .status{font-size:.63rem;letter-spacing:.12em;color:var(--cyan);font-weight:850;padding:6px 9px;border:1px solid rgba(0,245,255,.3);border-radius:6px;background:rgba(0,245,255,.06)}.edu-card p{margin:8px 0 0;color:var(--muted);font-size:.9rem}.edu-details{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:15px;color:#c4d0e2;font-size:.78rem}.edu-details span:before{content:"▹";color:var(--cyan);margin-right:7px}
+    /* Skills and interests */
+    .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.tech-card{padding:24px;border-radius:16px;min-height:158px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}.tech-card:before{content:"";position:absolute;inset:-1px;background:linear-gradient(120deg,transparent 25%,rgba(0,245,255,.13),transparent 70%);transform:translateX(-120%);transition:transform .65s}.tech-card:hover:before{transform:translateX(120%)}.tech-card:hover{transform:translateY(-7px) scale(1.015);border-color:rgba(0,245,255,.5);box-shadow:0 12px 32px rgba(0,0,0,.25),0 0 22px rgba(0,245,255,.12)}.tech-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:1.2rem;background:rgba(0,245,255,.08);border:1px solid rgba(0,245,255,.2);margin-bottom:17px}.tech-card h3{margin:0;font-size:1rem}.tech-card p{margin:5px 0 0;color:var(--muted);font-size:.78rem}.learning{display:inline-block;margin-top:9px;color:var(--cyan);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase}
+    .interest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.interest-card{min-height:170px;padding:25px;border-radius:16px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}.interest-card:hover{transform:translateY(-6px);border-color:rgba(139,92,246,.65)}.interest-card .big-icon{font-size:1.7rem;color:var(--cyan);filter:drop-shadow(0 0 10px rgba(0,245,255,.45))}.interest-card h3{margin:15px 0 6px;font-size:1rem}.interest-card p{margin:0;color:var(--muted);font-size:.78rem}.interest-card:after{content:"";position:absolute;width:120px;height:120px;right:-55px;bottom:-65px;border:1px solid rgba(139,92,246,.2);border-radius:50%;box-shadow:0 0 0 15px rgba(139,92,246,.025),0 0 0 30px rgba(139,92,246,.02)}
+    /* Vision */
+    .vision-panel{padding:clamp(30px,6vw,65px);border-radius:24px;position:relative;overflow:hidden;text-align:center}.vision-panel:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(0,245,255,.16),transparent 55%);pointer-events:none}.vision-mark{font-size:2rem;color:var(--cyan);text-shadow:0 0 24px var(--cyan)}.vision-panel h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.05em;margin:15px auto 20px;max-width:760px}.vision-panel p{max-width:780px;margin:0 auto;color:#b1bfd2;font-size:1rem}
+    /* Identity card */
+    .identity-section{padding-top:40px}.id-card{max-width:760px;margin:auto;padding:30px;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(125deg,rgba(10,30,62,.96),rgba(10,12,38,.96));border:1px solid rgba(0,245,255,.42);box-shadow:0 0 35px rgba(0,245,255,.12)}.id-card:before{content:"";position:absolute;inset:-100% -40%;background:linear-gradient(100deg,transparent 43%,rgba(255,255,255,.07) 50%,transparent 57%);transform:translateX(-50%) rotate(12deg);animation:shine 7s ease-in-out infinite}.id-head,.id-body,.id-foot{position:relative;z-index:1}.id-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid rgba(0,245,255,.2)}.id-logo{display:flex;align-items:center;gap:12px;color:var(--cyan);font-size:.76rem;font-weight:900;letter-spacing:.14em}.id-seal{width:43px;height:43px;border:1px solid var(--cyan);border-radius:13px;display:grid;place-items:center;box-shadow:0 0 18px rgba(0,245,255,.15)}.id-label{color:var(--muted);font-size:.62rem;letter-spacing:.16em;text-align:right}.id-body{padding:25px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px 35px}.id-field small{display:block;color:#7f91aa;font-size:.61rem;letter-spacing:.15em;text-transform:uppercase}.id-field strong{display:block;margin-top:4px;font-size:.98rem;overflow-wrap:anywhere}.id-foot{display:flex;justify-content:space-between;gap:15px;align-items:center;border-top:1px solid rgba(0,245,255,.2);padding-top:17px;color:var(--muted);font-size:.65rem;letter-spacing:.12em}.id-code{color:var(--cyan);font-weight:800}
+    footer{padding:32px 0;border-top:1px solid var(--line);color:#75849a;text-align:center;font-size:.75rem}.footer-glow{color:var(--cyan)}
+    #topBtn{position:fixed;right:22px;bottom:22px;width:45px;height:45px;border-radius:13px;border:1px solid rgba(0,245,255,.45);background:rgba(5,8,22,.85);color:var(--cyan);font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s;z-index:30;box-shadow:0 0 20px rgba(0,245,255,.12)}#topBtn.show{opacity:1;visibility:visible;transform:translateY(0)}#topBtn:hover{background:rgba(0,245,255,.13);box-shadow:0 0 24px rgba(0,245,255,.3)}
+    /* Entrance and interaction motion */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .8s,transform .8s}.reveal-left.visible{opacity:1;transform:translateX(0)}.hero-copy>*{animation:heroIn .8s both}.hero-copy>*:nth-child(1){animation-delay:.1s}.hero-copy>*:nth-child(2){animation-delay:.22s}.hero-copy>*:nth-child(3){animation-delay:.34s}.hero-copy>*:nth-child(4){animation-delay:.48s}.hero-copy>*:nth-child(5){animation-delay:.62s}
+    @keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 4px var(--cyan)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes orbPulse{50%{filter:hue-rotate(22deg);box-shadow:0 0 50px rgba(0,245,255,.58),0 0 120px rgba(37,99,235,.4)}}@keyframes gradientFlow{to{background-position:200% center}}@keyframes shine{0%,20%{transform:translateX(-60%) rotate(12deg)}70%,100%{transform:translateX(60%) rotate(12deg)}}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr .8fr;gap:15px}.hero-visual{min-height:360px}.card-grid,.interest-grid{grid-template-columns:repeat(2,1fr)}.nav-links{gap:12px}.nav-links a{font-size:.63rem}}
+    @media(max-width:700px){.container{width:min(100% - 32px,var(--max))}.section{padding:78px 0}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:66px;left:16px;right:16px;padding:18px;border:1px solid rgba(0,245,255,.2);border-radius:15px;background:rgba(5,8,22,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex;animation:menuIn .25s ease}.nav-links a{padding:12px 8px;font-size:.75rem}.nav-links a:after{bottom:5px}.hero{padding-top:120px;min-height:auto;padding-bottom:85px}.hero-grid{grid-template-columns:1fr}.hero-visual{min-height:310px;grid-row:1}.orb-wrap{width:260px}.hero-copy{text-align:center}.hero-copy .actions{justify-content:center}.hero-description{margin-inline:auto}.role{line-height:1.8}.scroll-cue{display:none}.about-panel{grid-template-columns:1fr;gap:10px}.about-symbol{min-height:160px}.chip{width:120px;height:120px}.card-grid,.interest-grid{grid-template-columns:1fr 1fr}.edu-item{padding-left:43px}.edu-card{padding:21px}.id-card{padding:22px}}
+    @media(max-width:440px){.brand{font-size:.82rem}.card-grid,.interest-grid{grid-template-columns:1fr}.tech-card{min-height:130px}.id-body{grid-template-columns:1fr;gap:15px}.id-head{align-items:flex-start}.id-label{max-width:110px}.id-foot{align-items:flex-start;flex-direction:column}.hero h1{font-size:2.65rem}.hero-visual{min-height:275px}.orb-wrap{width:230px}}
+    @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal,.reveal-left{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="nav-wrap" id="navbar">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Go to home"><span class="brand-mark">DH</span><span>HASINI<span class="footer-glow">.AI</span></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">HOME</a><a href="#about">ABOUT</a><a href="#education">EDUCATION</a><a href="#skills">SKILLS</a><a href="#interests">INTERESTS</a><a href="#vision">VISION</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="welcome"><span class="pulse-dot"></span> WELCOME TO MY DIGITAL SPACE</div>
+          <h1><span>Hello, I'm</span><span class="name gradient-text">MYLAVARAPU<br>DURGA HASINI</span></h1>
+          <div class="role">COMPUTER SCIENCE STUDENT <span style="color:var(--cyan)">|</span> FUTURE TECHNOLOGY ENTHUSIAST</div>
+          <p class="hero-description">Exploring the intersection of technology, artificial intelligence, and innovation. Passionate about learning, programming, and building ideas that can shape a smarter future.</p>
+          <div class="actions"><a class="btn" href="#about">EXPLORE MY PROFILE <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#education">VIEW ACADEMIC JOURNEY</a></div>
+        </div>
+        <div class="hero-visual" aria-label="Abstract glowing digital orb illustration">
+          <div class="orb-wrap"><div class="orbit"></div><div class="orbit two"></div><div class="orb"></div><div class="orb-core"></div>
+            <span class="hud-label one">NEURAL SYSTEM // 01</span><span class="hud-label two">AI • INNOVATION</span><span class="hud-label three">FUTURE LOADING...</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue">SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">01 / ABOUT ME</span><h2>Behind the <span class="gradient-text">technology</span></h2><p>A little about the person exploring the digital world.</p></div>
+        <div class="about-panel glass reveal">
+          <div class="about-symbol"><div class="chip" aria-hidden="true">⌘</div></div>
+          <div class="about-copy"><h3>Curious mind. <span class="gradient-text">Growing knowledge.</span></h3>
+            <p>I am a first-year Computer Science and Engineering student with a strong enthusiasm for understanding how technology works and how it can make a difference.</p>
+            <p>I enjoy exploring programming concepts, learning about emerging technologies, and discovering the possibilities of Artificial Intelligence. I approach new topics with curiosity and a willingness to experiment, learn from challenges, and improve step by step.</p>
+            <p>My focus is on building a strong foundation in computer science while developing the problem-solving skills needed to turn ideas into meaningful solutions.</p>
+            <div class="micro-tags"><span>CURIOUS BY NATURE</span><span>CONTINUOUS LEARNING</span><span>TECH EXPLORER</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">02 / EDUCATION</span><h2>My academic <span class="gradient-text">journey</span></h2><p>Every stage adds a new layer to the foundation I am building.</p></div>
+        <div class="timeline">
+          <article class="edu-item reveal-left"><span class="node"></span><div class="edu-card glass current"><div class="edu-top"><h3>Bachelor of Technology — B.Tech</h3><span class="status">CURRENTLY PURSUING</span></div><p>Vignan University, Vadlamudi</p><div class="edu-details"><span>Computer Science and Engineering</span><span>First Year</span><span>Roll No: 261FA04E97</span></div></div></article>
+          <article class="edu-item reveal-left"><span class="node"></span><div class="edu-card glass"><div class="edu-top"><h3>Intermediate — Class XII</h3><span class="status">COMPLETED</span></div><p>Board of Intermediate Education, Andhra Pradesh (BIEAP)</p><div class="edu-details"><span>Score: 983 / 1000</span></div></div></article>
+          <article class="edu-item reveal-left"><span class="node"></span><div class="edu-card glass"><div class="edu-top"><h3>Secondary School Certificate — Class X</h3><span class="status">COMPLETED</span></div><p>Board of Secondary Education, Andhra Pradesh (BSEAP)</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">03 / TECHNICAL SKILLS</span><h2>My technology <span class="gradient-text">toolkit</span></h2><p>Concepts and tools I am learning and developing through practice.</p></div>
+        <div class="card-grid">
+          <article class="tech-card glass reveal"><div class="tech-icon">C</div><h3>C Programming</h3><p>Learning programming logic and core concepts.</p></article>
+          <article class="tech-card glass reveal"><div class="tech-icon">Py</div><h3>Python</h3><p>Exploring Python and its fundamentals.</p><span class="learning">Currently learning</span></article>
+          <article class="tech-card glass reveal"><div class="tech-icon">〈〉</div><h3>HTML</h3><p>Structuring content for the web.</p></article>
+          <article class="tech-card glass reveal"><div class="tech-icon">✦</div><h3>CSS</h3><p>Exploring layouts, styling, and responsive design.</p></article>
+          <article class="tech-card glass reveal"><div class="tech-icon">◎</div><h3>Problem Solving</h3><p>Practising logical thinking and step-by-step solutions.</p></article>
+          <article class="tech-card glass reveal"><div class="tech-icon">⌘</div><h3>Programming Fundamentals</h3><p>Building a foundation in computational thinking.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interests">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">04 / AI & TECHNOLOGY</span><h2>Areas that spark my <span class="gradient-text">curiosity</span></h2><p>Fields I am interested in exploring as my knowledge grows.</p></div>
+        <div class="interest-grid">
+          <article class="interest-card glass reveal"><div class="big-icon">✧</div><h3>Artificial Intelligence</h3><p>Understanding intelligent systems and how they learn.</p></article>
+          <article class="interest-card glass reveal"><div class="big-icon">◉</div><h3>Machine Learning</h3><p>Exploring how patterns in data can support predictions.</p></article>
+          <article class="interest-card glass reveal"><div class="big-icon">⌘</div><h3>Software Development</h3><p>Learning to design and build useful digital solutions.</p></article>
+          <article class="interest-card glass reveal"><div class="big-icon">♡</div><h3>Healthcare Applications of AI</h3><p>Interested in technology that can support better healthcare experiences.</p></article>
+          <article class="interest-card glass reveal"><div class="big-icon">⌁</div><h3>Data Structures & Algorithms</h3><p>Discovering efficient ways to organise information and solve problems.</p></article>
+          <article class="interest-card glass reveal"><div class="big-icon">⟡</div><h3>Emerging Technologies</h3><p>Keeping curious about new ideas shaping the future.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vision">
+      <div class="container">
+        <div class="vision-panel glass reveal">
+          <div class="vision-mark">✧</div><span class="eyebrow">05 / FUTURE VISION</span>
+          <h2>Beyond the code.<br><span class="gradient-text">Towards meaningful innovation.</span></h2>
+          <p>My vision is to develop a strong foundation in computer science, explore the possibilities of artificial intelligence, and create meaningful technology-driven solutions. I aspire to use innovation and intelligent systems to solve real-world challenges and contribute to a smarter future.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section identity-section" id="profile">
+      <div class="container">
+        <div class="section-heading reveal" style="text-align:center;margin-inline:auto"><span class="eyebrow">DIGITAL IDENTITY</span><h2>My <span class="gradient-text">profile card</span></h2><p>A compact snapshot of my academic identity.</p></div>
+        <div class="id-card reveal">
+          <div class="id-head"><div class="id-logo"><span class="id-seal">DH</span><span>DIGITAL IDENTITY<br><small style="font-weight:500;color:#94a3b8">STUDENT PROFILE</small></span></div><div class="id-label">PERSONAL PORTFOLIO<br>ACADEMIC PROFILE</div></div>
+          <div class="id-body">
+            <div class="id-field"><small>Full Name</small><strong>Mylavarapu Durga Hasini</strong></div>
+            <div class="id-field"><small>Roll Number</small><strong>261FA04E97</strong></div>
+            <div class="id-field"><small>Degree</small><strong>Bachelor of Technology</strong></div>
+            <div class="id-field"><small>Branch</small><strong>Computer Science & Engineering</strong></div>
+            <div class="id-field"><small>Institution</small><strong>Vignan University</strong></div>
+            <div class="id-field"><small>Academic Year</small><strong>First Year</strong></div>
+          </div>
+          <div class="id-foot"><span>LEARNING • CREATING • EXPLORING</span><span class="id-code">ID // 261FA04E97</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">Designed as a personal digital space by <span class="footer-glow">Mylavarapu Durga Hasini</span> · 2026</div></footer>
+  <button id="topBtn" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    // Reveal sections when they enter the viewport
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal, .reveal-left').forEach(el => revealObserver.observe(el));
+
+    // Navbar, back-to-top and active section indicator
+    const navbar = document.getElementById('navbar');
+    const topBtn = document.getElementById('topBtn');
+    const sections = document.querySelectorAll('main section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+    function updateScrollUI() {
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+      topBtn.classList.toggle('show', window.scrollY > 450);
+      let current = 'home';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 170) current = section.id;
+      });
+      navItems.forEach(item => item.classList.toggle('active', item.getAttribute('href') === '#' + current));
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Lightweight animated particle field for the hero background
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [], width = 0, height = 0, frame;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width; height = rect.height;
+      canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(65, Math.floor(width / 16));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32,
+        r: Math.random() * 1.5 + .5
+      }));
+      if (reduceMotion) drawParticles();
+    }
+    function drawParticles() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach((p, i) => {
+        if (!reduceMotion) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+        }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,245,255,.68)'; ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j], dx = p.x - q.x, dy = p.y - q.y, dist = Math.hypot(dx, dy);
+          if (dist < 105) {
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(37,99,235,${(1 - dist / 105) * .22})`; ctx.lineWidth = .7; ctx.stroke();
+          }
+        }
+      });
+      if (!reduceMotion) frame = requestAnimationFrame(drawParticles);
+    }
+    resizeCanvas();
+    if (!reduceMotion) frame = requestAnimationFrame(drawParticles);
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && frame) cancelAnimationFrame(frame);
+      else if (!document.hidden && !reduceMotion) frame = requestAnimationFrame(drawParticles);
+    });
+
+    // Subtle cursor-follow light on devices with a fine pointer
+    if (window.matchMedia('(pointer:fine)').matches && !reduceMotion) {
+      document.querySelectorAll('.tech-card, .interest-card, .edu-card').forEach(card => {
+        card.addEventListener('pointermove', event => {
+          const rect = card.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 100;
+          const y = ((event.clientY - rect.top) / rect.height) * 100;
+          card.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(0,245,255,.09), transparent 48%), linear-gradient(145deg, rgba(15,30,63,.78), rgba(7,13,31,.75))`;
+        });
+        card.addEventListener('pointerleave', () => card.style.background = '');
+      });
+    }
+  </script>
+</body>
+</html>

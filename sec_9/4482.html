@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b18">
+<title>Niswith Sai | Personal Portfolio</title>
+<style>
+:root{--bg:#070b18;--panel:rgba(15,25,49,.72);--cyan:#55f6ff;--purple:#a78bfa;--pink:#ff63c3;--text:#edf7ff;--muted:#9eb0ca}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none}
+a,button{color:inherit}
+a{text-decoration:none}
+button{font:inherit}
+#universe{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 15% 20%,rgba(85,246,255,.13),transparent 28%),radial-gradient(circle at 85% 75%,rgba(167,139,250,.15),transparent 30%),linear-gradient(120deg,#070b18,#0b1024 55%,#080b19)}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(85,246,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(85,246,255,.12) 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.cursor-dot,.cursor-ring,.mouse-light{position:fixed;pointer-events:none;z-index:1000;transform:translate(-50%,-50%)}
+.cursor-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.cursor-ring{width:32px;height:32px;border:1px solid rgba(85,246,255,.7);border-radius:50%;transition:width .2s,height .2s,border-color .2s}
+.cursor-ring.hover{width:52px;height:52px;border-color:var(--pink)}
+.mouse-light{width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(85,246,255,.09),transparent 68%);z-index:-1}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 7%;background:rgba(7,11,24,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(85,246,255,.13)}
+.logo{font-weight:800;letter-spacing:2px;color:var(--cyan);font-size:1.05rem}
+.nav-links{display:flex;gap:25px}
+.nav-links a{font-size:.85rem;color:var(--muted);transition:.25s}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;border:1px solid #35516b;border-radius:8px;color:var(--cyan);padding:7px 11px}
+section{padding:110px 8%;max-width:1400px;margin:auto}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;padding-top:130px}
+.eyebrow{color:var(--cyan);letter-spacing:4px;text-transform:uppercase;font-size:.76rem;margin-bottom:20px}
+h1{font-size:clamp(3rem,7vw,6.3rem);line-height:.98;letter-spacing:-4px;margin-bottom:24px}
+.gradient{background:linear-gradient(90deg,var(--cyan),#b9a5ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.section-intro{color:var(--muted);line-height:1.8;max-width:650px}
+.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;border:1px solid var(--cyan);color:var(--cyan);background:rgba(85,246,255,.07);font-weight:700;transition:.25s;cursor:none}
+.btn.primary{background:linear-gradient(100deg,#38dbe8,#8b83ff);color:#07101c;border:0}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 28px rgba(85,246,255,.25)}
+.holo-wrap{display:grid;place-items:center;min-height:390px;position:relative}
+.holo{width:min(310px,70vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;border:1px solid rgba(85,246,255,.7);box-shadow:0 0 45px rgba(85,246,255,.18),inset 0 0 45px rgba(85,246,255,.12);animation:float 5s ease-in-out infinite}
+.holo:before,.holo:after{content:"";position:absolute;inset:-24px;border:1px dashed rgba(167,139,250,.65);border-radius:50%;animation:spin 24s linear infinite}
+.holo:after{inset:-48px;border-color:rgba(255,99,195,.35);animation-direction:reverse;animation-duration:32s}
+.holo-core{width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e4ffff,#56dce9 18%,#6356b9 55%,#10152e 75%);box-shadow:0 0 70px rgba(85,246,255,.45);display:grid;place-items:center;color:#07101c;font-size:3rem;font-weight:900}
+.orbit-label{position:absolute;bottom:2%;right:0;color:var(--cyan);font-size:.72rem;letter-spacing:2px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-14px)}}
+.section-head{margin-bottom:38px}
+.section-head h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:12px}
+.section-head p{color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.glass{background:var(--panel);border:1px solid rgba(85,246,255,.17);border-radius:18px;padding:26px;backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.18);transition:border-color .25s,box-shadow .25s;transform-style:preserve-3d}
+.glass:hover{border-color:rgba(85,246,255,.55);box-shadow:0 18px 45px rgba(40,190,220,.12)}
+.card-icon{font-size:1.7rem;margin-bottom:17px}
+.glass h3{margin-bottom:10px;font-size:1.15rem}
+.glass p{color:var(--muted);font-size:.93rem;line-height:1.7}
+.skill{margin:20px 0}
+.skill-top{display:flex;justify-content:space-between;color:#dceeff;font-size:.9rem;margin-bottom:9px}
+.track{height:7px;background:#1a2942;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));border-radius:20px;transition:width 1.5s ease}
+.timeline{border-left:1px solid rgba(85,246,255,.5);padding-left:25px;margin-left:8px}
+.timeline-item{position:relative;margin:0 0 26px}
+.timeline-item:before{content:"";position:absolute;left:-31px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
+.timeline-item small{color:var(--cyan);letter-spacing:1px}
+.timeline-item h3{margin:7px 0}
+.project-tag{display:inline-block;margin-top:15px;padding:6px 10px;border-radius:20px;color:var(--cyan);border:1px solid rgba(85,246,255,.3);font-size:.72rem}
+.ai-panel{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:20px}
+.ai-panel input{min-width:0;background:#0b1429;border:1px solid #29435e;color:white;border-radius:10px;padding:14px;outline:none}
+.ai-panel button{background:var(--cyan);border:0;border-radius:10px;padding:0 18px;color:#06101b;font-weight:800;cursor:none}
+#ai-response{margin-top:15px;min-height:48px;color:var(--muted);line-height:1.6}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact-link{display:block;color:var(--cyan);margin-top:12px;word-break:break-word}
+footer{text-align:center;padding:30px 15px;color:#7588a6;border-top:1px solid rgba(85,246,255,.12);font-size:.82rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#click-effects{position:fixed;inset:0;pointer-events:none;z-index:999}
+.ripple{position:absolute;width:12px;height:12px;border:1px solid var(--cyan);border-radius:50%;transform:translate(-50%,-50%);animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{width:90px;height:90px;opacity:0}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:140px}.hero p{margin:auto}.actions{justify-content:center}.holo-wrap{min-height:340px}.cards{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}}
+@media(max-width:600px){body{cursor:auto}.cursor-dot,.cursor-ring,.mouse-light{display:none}nav{padding:16px 5%}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:20px;background:#0b1227;flex-direction:column}.nav-links.open{display:flex}section{padding:85px 6%}.hero{min-height:auto;padding-bottom:55px}h1{letter-spacing:-2px}.cards{grid-template-columns:1fr}.btn,button{cursor:pointer}.ai-panel{grid-template-columns:1fr}.ai-panel button{padding:13px}}
+@media(hover:none),(pointer:coarse){body{cursor:auto}.cursor-dot,.cursor-ring,.mouse-light{display:none}.btn,button{cursor:pointer}}
+</style>
+</head>
+<body>
+<canvas id="universe"></canvas><div class="grid-bg"></div>
+<div class="cursor-dot"></div><div class="cursor-ring"></div><div class="mouse-light"></div><div id="click-effects"></div>
+<nav><a class="logo" href="#home">NS<span class="gradient">.PORTFOLIO</span></a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button><div class="nav-links" id="navLinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+<main>
+<section class="hero" id="home">
+ <div class="reveal">
+  <div class="eyebrow">Personal portfolio</div>
+  <h1>Hi, I'm<br><span class="gradient">Niswith Sai</span></h1>
+  <p>A curious learner exploring technology, creativity and the digital future. Welcome to my personal space on the web.</p>
+  <div class="actions"><a class="btn primary" href="#projects">Explore my work ↗</a><a class="btn" href="#contact">Connect with me</a></div>
+ </div>
+ <div class="holo-wrap reveal"><div class="holo"><div class="holo-core">NS</div></div><div class="orbit-label">DIGITAL IDENTITY / ONLINE</div></div>
+</section>
+<section id="about">
+ <div class="section-head reveal"><div class="eyebrow">01 // Profile</div><h2>About <span class="gradient">Me</span></h2><p>Building ideas, learning every day and looking forward to what comes next.</p></div>
+ <div class="cards"><article class="glass reveal"><div class="card-icon">✦</div><h3>Curious Mind</h3><p>I enjoy discovering how things work and learning new concepts across technology and design.</p></article><article class="glass reveal"><div class="card-icon">⌘</div><h3>Creative Thinker</h3><p>I like turning ideas into clear, useful and engaging digital experiences.</p></article><article class="glass reveal"><div class="card-icon">◎</div><h3>Future Focused</h3><p>My goal is to keep improving my skills and create work that makes a positive impact.</p></article></div>
+</section>
+<section id="skills">
+ <div class="section-head reveal"><div class="eyebrow">02 // Capabilities</div><h2>My <span class="gradient">Skills</span></h2><p>Edit these sample skills and percentages to match your real experience.</p></div>
+ <div class="glass reveal">
+  <div class="skill"><div class="skill-top"><span>HTML & CSS</span><span>80%</span></div><div class="track"><div class="fill" data-width="80%"></div></div></div>
+  <div class="skill"><div class="skill-top"><span>JavaScript</span><span>65%</span></div><div class="track"><div class="fill" data-width="65%"></div></div></div>
+  <div class="skill"><div class="skill-top"><span>Creative Design</span><span>75%</span></div><div class="track"><div class="fill" data-width="75%"></div></div></div>
+  <div class="skill"><div class="skill-top"><span>Problem Solving</span><span>70%</span></div><div class="track"><div class="fill" data-width="70%"></div></div></div>
+ </div>
+</section>
+<section id="education">
+ <div class="section-head reveal"><div class="eyebrow">03 // Journey</div><h2>My <span class="gradient">Education</span></h2><p>A snapshot of my learning journey. Replace the placeholders with your details.</p></div>
+ <div class="glass reveal timeline">
+  <div class="timeline-item"><small>YOUR SCHOOL YEARS</small><h3>School Education</h3><p>Add your school name, location and years of study here.</p></div>
+  <div class="timeline-item"><small>CURRENT / RECENT</small><h3>College Education</h3><p>Add your college name, course and expected graduation year here.</p></div>
+ </div>
+</section>
+<section id="projects">
+ <div class="section-head reveal"><div class="eyebrow">04 // Selected work</div><h2>Featured <span class="gradient">Projects</span></h2><p>A place to showcase the projects and experiments you are proud of.</p></div>
+ <div class="cards"><article class="glass reveal"><div class="card-icon">◈</div><h3>Personal Portfolio</h3><p>A futuristic website introducing my interests, skills and work.</p><span class="project-tag">WEB DESIGN</span></article><article class="glass reveal"><div class="card-icon">▦</div><h3>Data Visualisation</h3><p>Presenting information through clear charts, graphs and visual stories.</p><span class="project-tag">CREATIVITY</span></article><article class="glass reveal"><div class="card-icon">⌁</div><h3>Future Concept</h3><p>Add a short description of another project, experiment or achievement.</p><span class="project-tag">EXPERIMENT</span></article></div>
+ <div class="glass reveal" style="margin-top:22px"><h3>Mini AI-style interface</h3><p>Try a sample prompt. This is a local demo with preset replies, not a connected AI service.</p><div class="ai-panel"><input id="aiInput" placeholder="Ask: What are your goals?" aria-label="Ask a sample question"><button id="aiButton">Send ↗</button></div><div id="ai-response">Awaiting your prompt…</div></div>
+</section>
+<section id="contact">
+ <div class="section-head reveal"><div class="eyebrow">05 // Get in touch</div><h2>Let's <span class="gradient">Connect</span></h2><p>Have an idea, question or opportunity? Feel free to reach out.</p></div>
+ <div class="contact-grid"><div class="glass reveal"><div class="card-icon">✉</div><h3>Email</h3><p>Replace this sample address with your email.</p><a class="contact-link" href="mailto:your-email@example.com">your-email@example.com</a></div><div class="glass reveal"><div class="card-icon">⌖</div><h3>Social / Location</h3><p>Add your preferred social profile or general location here.</p><a class="contact-link" href="#home">Back to top ↑</a></div></div>
+</section>
+</main>
+<footer>© <span id="year"></span> Niswith Sai · Designed with creativity.</footer>
+<script>
+const $=(s)=>document.querySelector(s);
+$('#year').textContent=new Date().getFullYear();
+$('#menuBtn').addEventListener('click',()=>$('#navLinks').classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('open')));
+
+// Custom desktop cursor, trailing ring and click pulse
+const dot=$('.cursor-dot'),ring=$('.cursor-ring'),light=$('.mouse-light');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';light.style.left=mx+'px';light.style.top=my+'px'});
+function cursorLoop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(cursorLoop)}cursorLoop();
+document.querySelectorAll('a,button,.glass,input').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('hover'));el.addEventListener('mouseleave',()=>ring.classList.remove('hover'))});
+addEventListener('click',e=>{if(matchMedia('(pointer:coarse)').matches)return;const r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';$('#click-effects').appendChild(r);setTimeout(()=>r.remove(),700)});
+
+// Gentle 3D card tilt
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.glass').forEach(card=>{card.addEventListener('mousemove',e=>{const b=card.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;card.style.transform=`perspective(900px) rotateX(${-y*4}deg) rotateY(${x*5}deg) translateY(-3px)`});card.addEventListener('mouseleave',()=>card.style.transform='')})}
+
+// Scroll reveal and animated skill meters
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');entry.target.querySelectorAll?.('.fill').forEach(bar=>bar.style.width=bar.dataset.width);observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const skillObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.width=entry.target.dataset.width;skillObserver.unobserve(entry.target)}}),{threshold:.3});
+document.querySelectorAll('.fill').forEach(el=>skillObserver.observe(el));
+
+// Local sample responses only; no external AI connection
+$('#aiButton').addEventListener('click',()=>{const q=$('#aiInput').value.trim().toLowerCase();let answer='Thanks for exploring my portfolio! Add your own project details and goals to personalise this demo.';if(!q)answer='Type a question first.';else if(q.includes('goal'))answer='My goal is to keep learning, build useful projects and grow through new challenges.';else if(q.includes('skill'))answer='I am developing my web, creative and problem-solving skills. See the Skills section for sample levels.';else if(q.includes('project'))answer='Visit the Featured Projects section to explore sample work and add your own projects.';$('#ai-response').textContent=answer});
+$('#aiInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#aiButton').click()});
+
+// Animated star particles
+const canvas=$('#universe'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(130,Math.floor(innerWidth/9))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,v:Math.random()*.35+.08,a:Math.random()*.7+.2}))}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.y-=s.v;if(s.y<0){s.y=innerHeight;s.x=Math.random()*innerWidth}ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(151,226,255,${s.a})`;ctx.fill()});requestAnimationFrame(animate)}
+addEventListener('resize',resize);resize();animate();
+</script>
+</body>
+</html>

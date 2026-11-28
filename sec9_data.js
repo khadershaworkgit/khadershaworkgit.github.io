@@ -6,15 +6,6 @@
 
 window.SEC9_STUDENTS = [
   {
-    "roll": "482",
-    "file": "482.html",
-    "name": "Niswith Sai",
-    "title": "Future 2030 Interface",
-    "is_link": false,
-    "target_url": "./sec_9/482.html",
-    "size_kb": 16.8
-  },
-  {
     "roll": "4001",
     "name": "Nalla Rupak Sahan",
     "title": "RUPAK SAHAN \u2014 Beyond the Future",
@@ -22,7 +13,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4001.html",
     "is_link": false,
     "size_kb": 11.9,
-    "reg": "261FA04001"
+    "reg": "261FA04001",
+    "section": "9"
   },
   {
     "roll": "4153",
@@ -31,7 +23,8 @@ window.SEC9_STUDENTS = [
     "title": "Digital Portfolio & AI Showcase",
     "is_link": false,
     "target_url": "./sec_9/4153.html",
-    "size_kb": 11.8
+    "size_kb": 11.8,
+    "section": "9"
   },
   {
     "roll": "4173",
@@ -41,7 +34,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4173.html",
     "is_link": false,
     "size_kb": 15.6,
-    "reg": "261FA04173"
+    "reg": "261FA04173",
+    "section": "9"
   },
   {
     "roll": "4191",
@@ -51,7 +45,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4191.html",
     "is_link": false,
     "size_kb": 5.5,
-    "reg": "261FA04191"
+    "reg": "261FA04191",
+    "section": "9"
   },
   {
     "roll": "4370",
@@ -61,7 +56,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4370.html",
     "is_link": false,
     "size_kb": 17.7,
-    "reg": "261FA04370"
+    "reg": "261FA04370",
+    "section": "9"
   },
   {
     "roll": "4394",
@@ -70,7 +66,8 @@ window.SEC9_STUDENTS = [
     "title": "Software Developer Portfolio",
     "is_link": false,
     "target_url": "./sec_9/4394.html",
-    "size_kb": 27.5
+    "size_kb": 27.5,
+    "section": "9"
   },
   {
     "roll": "4400",
@@ -79,7 +76,8 @@ window.SEC9_STUDENTS = [
     "title": "Interactive Web Portfolio",
     "is_link": false,
     "target_url": "./sec_9/4400.html",
-    "size_kb": 10.2
+    "size_kb": 10.2,
+    "section": "9"
   },
   {
     "roll": "4466",
@@ -88,7 +86,19 @@ window.SEC9_STUDENTS = [
     "title": "Fullstack Portfolio & Projects",
     "is_link": false,
     "target_url": "./sec_9/4466.html",
-    "size_kb": 8.4
+    "size_kb": 8.4,
+    "section": "9"
+  },
+  {
+    "roll": "4482",
+    "file": "4482.html",
+    "name": "Niswith Sai",
+    "title": "Niswith Sai | Personal Portfolio",
+    "is_link": false,
+    "target_url": "./sec_9/4482.html",
+    "size_kb": 17.5,
+    "section": "9",
+    "reg": "261FA04482"
   },
   {
     "roll": "4506",
@@ -98,7 +108,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4506.html",
     "is_link": false,
     "size_kb": 13.5,
-    "reg": "261FA04506"
+    "reg": "261FA04506",
+    "section": "9"
   },
   {
     "roll": "4523",
@@ -108,7 +119,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4523.html",
     "is_link": false,
     "size_kb": 9.1,
-    "reg": "261FA04523"
+    "reg": "261FA04523",
+    "section": "9"
   },
   {
     "roll": "4538",
@@ -117,7 +129,8 @@ window.SEC9_STUDENTS = [
     "title": "Cyberpunk Portfolio & Systems",
     "is_link": false,
     "target_url": "./sec_9/4538.html",
-    "size_kb": 7.7
+    "size_kb": 7.7,
+    "section": "9"
   },
   {
     "roll": "4551",
@@ -127,7 +140,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4551.html",
     "is_link": false,
     "size_kb": 26.3,
-    "reg": "261FA04551"
+    "reg": "261FA04551",
+    "section": "9"
   },
   {
     "roll": "4554",
@@ -136,7 +150,8 @@ window.SEC9_STUDENTS = [
     "title": "Student Developer Showcase",
     "is_link": false,
     "target_url": "./sec_9/4554.html",
-    "size_kb": 5.4
+    "size_kb": 5.4,
+    "section": "9"
   },
   {
     "roll": "4556",
@@ -145,7 +160,8 @@ window.SEC9_STUDENTS = [
     "title": "AI & Prompt Engineering Portal",
     "is_link": false,
     "target_url": "./sec_9/4556.html",
-    "size_kb": 15.3
+    "size_kb": 15.3,
+    "section": "9"
   },
   {
     "roll": "4559",
@@ -155,7 +171,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4559.html",
     "is_link": false,
     "size_kb": 10.8,
-    "reg": "261FA04559"
+    "reg": "261FA04559",
+    "section": "9"
   },
   {
     "roll": "4567",
@@ -164,7 +181,8 @@ window.SEC9_STUDENTS = [
     "title": "Google Cloud Hosted Portfolio",
     "is_link": true,
     "target_url": "https://share.google/bT2O4CoOScqnOo8nc",
-    "size_kb": 0.0
+    "size_kb": 0.0,
+    "section": "9"
   },
   {
     "roll": "4568",
@@ -174,7 +192,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4568.html",
     "is_link": false,
     "size_kb": 20.6,
-    "reg": "261FA04568"
+    "reg": "261FA04568",
+    "section": "9"
   },
   {
     "roll": "4591",
@@ -184,7 +203,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4591.html",
     "is_link": false,
     "size_kb": 13.7,
-    "reg": "261FA04591"
+    "reg": "261FA04591",
+    "section": "9"
   },
   {
     "roll": "4592",
@@ -193,7 +213,8 @@ window.SEC9_STUDENTS = [
     "title": "Interactive Developer Portfolio",
     "is_link": false,
     "target_url": "./sec_9/4592.html",
-    "size_kb": 1.2
+    "size_kb": 1.2,
+    "section": "9"
   },
   {
     "roll": "4594",
@@ -202,7 +223,8 @@ window.SEC9_STUDENTS = [
     "title": "Future Software Engineer",
     "is_link": false,
     "target_url": "./sec_9/4594.html",
-    "size_kb": 23.2
+    "size_kb": 23.2,
+    "section": "9"
   },
   {
     "roll": "4628",
@@ -211,7 +233,8 @@ window.SEC9_STUDENTS = [
     "title": "Web & Systems Portfolio",
     "is_link": false,
     "target_url": "./sec_9/4628.html",
-    "size_kb": 8.7
+    "size_kb": 8.7,
+    "section": "9"
   },
   {
     "roll": "4637",
@@ -221,7 +244,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4637.html",
     "is_link": false,
     "size_kb": 3.9,
-    "reg": "261FA04637"
+    "reg": "261FA04637",
+    "section": "9"
   },
   {
     "roll": "4699",
@@ -230,7 +254,8 @@ window.SEC9_STUDENTS = [
     "title": "Futuristic Web Experience",
     "is_link": false,
     "target_url": "./sec_9/4699.html",
-    "size_kb": 8.5
+    "size_kb": 8.5,
+    "section": "9"
   },
   {
     "roll": "4749",
@@ -239,7 +264,8 @@ window.SEC9_STUDENTS = [
     "title": "Google Cloud Hosted Portal",
     "is_link": true,
     "target_url": "https://share.google/PyIDV576uDmsIOaCW",
-    "size_kb": 0.0
+    "size_kb": 0.0,
+    "section": "9"
   },
   {
     "roll": "4A52",
@@ -248,7 +274,8 @@ window.SEC9_STUDENTS = [
     "title": "Future Developer Showcase",
     "is_link": false,
     "target_url": "./sec_9/4A52.html",
-    "size_kb": 8.5
+    "size_kb": 8.5,
+    "section": "9"
   },
   {
     "roll": "4A64",
@@ -258,7 +285,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4A64.html",
     "is_link": false,
     "size_kb": 6.1,
-    "reg": "261FA04A64"
+    "reg": "261FA04A64",
+    "section": "9"
   },
   {
     "roll": "4A65",
@@ -268,7 +296,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4A65.html",
     "is_link": false,
     "size_kb": 9.3,
-    "reg": "261FA04A65"
+    "reg": "261FA04A65",
+    "section": "9"
   },
   {
     "roll": "4A83",
@@ -277,7 +306,8 @@ window.SEC9_STUDENTS = [
     "title": "Futuristic Interactive App",
     "is_link": false,
     "target_url": "./sec_9/4A83.html",
-    "size_kb": 8.6
+    "size_kb": 8.6,
+    "section": "9"
   },
   {
     "roll": "4B44",
@@ -287,7 +317,8 @@ window.SEC9_STUDENTS = [
     "target_url": "./sec_9/4B44.html",
     "is_link": false,
     "size_kb": 25.3,
-    "reg": "261FA04B44"
+    "reg": "261FA04B44",
+    "section": "9"
   },
   {
     "roll": "4B59",
@@ -296,7 +327,8 @@ window.SEC9_STUDENTS = [
     "title": "NARENDRA.exe \u2014 Future Interface",
     "is_link": false,
     "target_url": "./sec_9/4B59.html",
-    "size_kb": 16.3
+    "size_kb": 16.3,
+    "section": "9"
   },
   {
     "roll": "4B89",
@@ -305,7 +337,8 @@ window.SEC9_STUDENTS = [
     "title": "Digital Portfolio & Designs",
     "is_link": false,
     "target_url": "./sec_9/4B89.html",
-    "size_kb": 16.5
+    "size_kb": 16.5,
+    "section": "9"
   },
   {
     "roll": "4B99",
@@ -314,7 +347,8 @@ window.SEC9_STUDENTS = [
     "title": "Web Engineering Portfolio",
     "is_link": false,
     "target_url": "./sec_9/4B99.html",
-    "size_kb": 11.2
+    "size_kb": 11.2,
+    "section": "9"
   },
   {
     "roll": "4C05",
@@ -323,7 +357,8 @@ window.SEC9_STUDENTS = [
     "title": "Web Projects Showcase",
     "is_link": false,
     "target_url": "./sec_9/4c05.html",
-    "size_kb": 9.2
+    "size_kb": 9.2,
+    "section": "9"
   },
   {
     "roll": "4C16",
@@ -332,7 +367,8 @@ window.SEC9_STUDENTS = [
     "title": "Futuristic Web Engineering",
     "is_link": false,
     "target_url": "./sec_9/4c16.html",
-    "size_kb": 7.1
+    "size_kb": 7.1,
+    "section": "9"
   },
   {
     "roll": "4C49",
@@ -341,7 +377,8 @@ window.SEC9_STUDENTS = [
     "title": "Fullstack Engineering Portfolio",
     "is_link": false,
     "target_url": "./sec_9/4C49.html",
-    "size_kb": 7.1
+    "size_kb": 7.1,
+    "section": "9"
   },
   {
     "roll": "4C50",
@@ -350,6 +387,7 @@ window.SEC9_STUDENTS = [
     "title": "Futuristic Portfolio & Systems",
     "is_link": false,
     "target_url": "./sec_9/4C50.html",
-    "size_kb": 7.7
+    "size_kb": 7.7,
+    "section": "9"
   }
 ];

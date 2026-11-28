@@ -498,6 +498,10 @@ code, pre {
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0.3) 100%), #1E3A8A;
 }
 
+.grand-volume-inner.volume-active.volume-sec53::before {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0.3) 100%), #047857;
+}
+
 .volume-header {
   padding-left: 0.85rem;
   margin-bottom: 1.25rem;
@@ -608,6 +612,50 @@ code, pre {
   padding: 4.5rem 0 5rem;
   position: relative;
   background: var(--bg-page);
+}
+
+/* Section Switcher Tabs */
+.section-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-switch-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--ink-primary);
+  transform: translateY(-2px);
+}
+
+.section-switch-btn.active {
+  background: var(--accent-navy);
+  color: #FFFFFF;
+  border-color: var(--accent-navy);
+  box-shadow: var(--shadow-md);
+}
+
+.section-switch-btn[data-section="53"].active {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
 }
 
 /* Search & Filter Toolbar */

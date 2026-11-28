@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K. Sanjana | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101012;--surface:#19191d;--gold:#d9b878;--gold-light:#f0d9a6;--text:#f5f1e9;--muted:#aaa5a0;--border:rgba(217,184,120,.2)}
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    .background-glow{position:fixed;width:420px;height:420px;border-radius:50%;background:rgba(217,184,120,.08);filter:blur(110px);pointer-events:none;z-index:-1;animation:float 9s ease-in-out infinite alternate}
+    .glow-one{top:-150px;left:-150px}.glow-two{right:-180px;bottom:-150px;animation-delay:2s}
+    @keyframes float{from{transform:translate(0,0)}to{transform:translate(80px,60px)}}
+    nav{width:100%;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;position:absolute;top:0;z-index:10}
+    .logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:25px;font-weight:700;letter-spacing:2px}
+    nav span{color:var(--muted);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 70px;position:relative}
+    .hero-tag{color:var(--gold);text-transform:uppercase;letter-spacing:5px;font-size:12px;margin-bottom:25px;animation:fadeUp 1s ease both}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,9vw,100px);font-weight:600;line-height:1.12;margin-bottom:18px;animation:fadeUp 1s .2s ease both}
+    .hero h1 span{color:var(--gold);font-style:italic}
+    .hero-description{color:var(--muted);font-size:17px;letter-spacing:1px;animation:fadeUp 1s .4s ease both}
+    .typing{color:var(--gold-light);font-family:'Outfit',sans-serif;font-size:19px;margin-top:15px;min-height:30px;animation:fadeUp 1s .6s ease both}
+    .scroll-indicator{position:absolute;bottom:35px;color:var(--gold);font-size:11px;letter-spacing:3px;animation:pulse 2s infinite}
+    @keyframes pulse{50%{opacity:.4;transform:translateY(7px)}}
+    section{padding:95px 9%}
+    .section-heading{text-align:center;margin-bottom:55px}
+    .section-heading p{color:var(--gold);text-transform:uppercase;letter-spacing:4px;font-size:11px;margin-bottom:12px}
+    .section-heading h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,49px);font-weight:500}
+    .section-heading h2 span{color:var(--gold)}
+    .about-card{max-width:850px;margin:auto;padding:45px;background:linear-gradient(135deg,#202025,#17171b);border:1px solid var(--border);border-radius:22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2);transition:.4s ease}
+    .about-card:hover{transform:translateY(-8px);border-color:rgba(217,184,120,.55);box-shadow:0 25px 70px rgba(217,184,120,.08)}
+    .about-card p{color:#c3bfba;font-size:16px;line-height:2}.about-card strong{color:var(--gold-light);font-weight:600}
+    .education{background:rgba(255,255,255,.015)}
+    .education-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .edu-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:30px 25px;min-height:245px;position:relative;overflow:hidden;transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease;transform-style:preserve-3d}
+    .edu-card::before{content:"";position:absolute;width:120px;height:120px;background:rgba(217,184,120,.08);border-radius:50%;right:-50px;top:-50px;transition:.5s}
+    .edu-card:hover{transform:translateY(-10px);border-color:var(--gold);box-shadow:0 20px 45px rgba(0,0,0,.3)}
+    .edu-card:hover::before{transform:scale(1.8)}
+    .edu-number{color:var(--gold);font-family:'Playfair Display',serif;font-size:32px;margin-bottom:18px}
+    .edu-card h3{font-family:'Outfit',sans-serif;font-size:21px;margin-bottom:12px;position:relative}
+    .edu-card .institution{color:var(--muted);font-size:14px;line-height:1.7;min-height:45px;position:relative}
+    .percentage{color:var(--gold-light);font-size:25px;font-weight:700;margin-top:20px;font-family:'Outfit',sans-serif;position:relative}
+    .status{display:inline-block;margin-top:18px;padding:7px 13px;border:1px solid var(--border);border-radius:30px;color:var(--gold-light);font-size:11px;letter-spacing:1px;text-transform:uppercase;position:relative}
+    .profile-section{padding-top:65px}
+    .profile-card{max-width:650px;margin:auto;padding:35px;border:1px solid var(--border);background:linear-gradient(145deg,#222228,#17171b);border-radius:20px}
+    .profile-row{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+    .profile-row:last-child{border-bottom:none}.profile-row span:first-child{color:var(--muted)}
+    .profile-row span:last-child{color:var(--gold-light);font-weight:600;text-align:right}
+    footer{text-align:center;padding:35px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;letter-spacing:1px}
+    footer span{color:var(--gold);font-family:'Playfair Display',serif}
+    .reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.active{opacity:1;transform:translateY(0)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:850px){.education-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){nav{padding:20px 6%}nav span{font-size:9px;letter-spacing:2px}section{padding:75px 6%}.education-grid{grid-template-columns:1fr}.edu-card{min-height:220px}.about-card{padding:30px 22px}.profile-card{padding:22px}.profile-row{font-size:13px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="background-glow glow-one"></div><div class="background-glow glow-two"></div>
+  <nav><div class="logo">KS.</div><span>Personal Portfolio</span></nav>
+  <header class="hero">
+    <p class="hero-tag">Welcome to my world</p>
+    <h1>K. <span>Sanjana</span></h1>
+    <p class="hero-description">First Year Computer Science Engineering Student</p>
+    <div class="typing" id="typing"></div>
+    <div class="scroll-indicator">SCROLL TO EXPLORE ↓</div>
+  </header>
+  <section id="about">
+    <div class="section-heading reveal"><p>Get to know me</p><h2>About <span>Me</span></h2></div>
+    <div class="about-card reveal"><p>Hello! I'm <strong>K. Sanjana</strong>, a Computer Science Engineering student with a growing interest in technology and innovation. I'm currently exploring programming and Artificial Intelligence, and continuously learning new skills to build my future in the world of technology.</p></div>
+  </section>
+  <section class="education" id="education">
+    <div class="section-heading reveal"><p>My academic journey</p><h2>My <span>Education</span></h2></div>
+    <div class="education-grid">
+      <div class="edu-card reveal"><div class="edu-number">01</div><h3>10th Class</h3><p class="institution">Sri Prakash Vidya Niketan<br>CBSE Board</p><div class="percentage">95%</div><span class="status">Completed</span></div>
+      <div class="edu-card reveal"><div class="edu-number">02</div><h3>Intermediate</h3><p class="institution">Sasi Educational Institutions<br>CBSE Board</p><div class="percentage">91%</div><span class="status">Completed</span></div>
+      <div class="edu-card reveal"><div class="edu-number">03</div><h3>B.Tech – CSE</h3><p class="institution">Vignan University</p><div class="percentage">Pursuing</div><span class="status">Currently Studying</span></div>
+    </div>
+  </section>
+  <section class="profile-section" id="profile">
+    <div class="section-heading reveal"><p>A little more about me</p><h2>Personal <span>Profile</span></h2></div>
+    <div class="profile-card reveal">
+      <div class="profile-row"><span>Name</span><span>K. Sanjana</span></div>
+      <div class="profile-row"><span>Roll Number</span><span>261FA04E86</span></div>
+      <div class="profile-row"><span>Branch</span><span>Computer Science Engineering</span></div>
+      <div class="profile-row"><span>University</span><span>Vignan University</span></div>
+      <div class="profile-row"><span>Current Year</span><span>1st Year B.Tech</span></div>
+    </div>
+  </section>
+  <footer>Designed with <span>passion</span> by K. Sanjana</footer>
+  <script>
+    const phrases=["Aspiring AI Engineer","CSE Student","Always Learning & Growing"];
+    const typingElement=document.getElementById("typing");
+    let phraseIndex=0,charIndex=0,deleting=false;
+    function typeEffect(){
+      const currentPhrase=phrases[phraseIndex];
+      charIndex+=deleting?-1:1;
+      typingElement.textContent=currentPhrase.substring(0,charIndex);
+      let delay=deleting?45:90;
+      if(!deleting&&charIndex===currentPhrase.length){deleting=true;delay=1400}
+      else if(deleting&&charIndex===0){deleting=false;phraseIndex=(phraseIndex+1)%phrases.length;delay=400}
+      setTimeout(typeEffect,delay);
+    }
+    typeEffect();
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add("active");observer.unobserve(entry.target)}
+      });
+    },{threshold:.15});
+    document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
+  </script>
+</body>
+</html>

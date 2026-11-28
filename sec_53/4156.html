@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>HEM CHAITANYA | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #080d1b;
+      --panel: rgba(255,255,255,.065);
+      --text: #f4f2ff;
+      --muted: #a9b0c8;
+      --accent: #9b8cff;
+      --accent2: #69d9d0;
+      --line: rgba(255,255,255,.13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(115,91,255,.22), transparent 32rem),
+        radial-gradient(circle at 90% 78%, rgba(50,210,196,.13), transparent 28rem),
+        linear-gradient(145deg, #080d1b 0%, #10172b 52%, #090e1d 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 0; position: relative; z-index: 1;
+    }
+    .brand { letter-spacing: .18em; font-size: .78rem; font-weight: 800; color: var(--accent2); }
+    .nav-tag { color: var(--muted); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    main { position: relative; z-index: 1; }
+    .hero {
+      min-height: 76vh; display: grid; align-items: center;
+      grid-template-columns: 1.3fr .7fr; gap: 54px; padding: 50px 0 80px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--accent2); font-size: .75rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 16px var(--accent2); }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.8rem); line-height: .94; letter-spacing: -.075em; margin: 24px 0 22px; }
+    h1 span {
+      display: block;
+      background: linear-gradient(100deg, #fff 8%, #b9adff 53%, #72e1d5 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .intro { max-width: 560px; color: var(--muted); font-size: 1.08rem; line-height: 1.8; }
+    .hero-card {
+      position: relative; padding: 30px; border: 1px solid var(--line);
+      border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.025));
+      box-shadow: 0 24px 80px rgba(0,0,0,.28); backdrop-filter: blur(18px);
+    }
+    .orb {
+      width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 28px;
+      background: radial-gradient(circle at 32% 28%, #e8e2ff, #9b8cff 32%, #4b4b9d 63%, #18223d 75%);
+      box-shadow: 0 0 70px rgba(155,140,255,.35), inset -15px -18px 35px rgba(0,0,0,.28);
+      position: relative;
+    }
+    .orb::after { content:""; position:absolute; inset:18px 30px auto auto; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.65); filter:blur(9px); }
+    .card-label { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .18em; }
+    .card-value { margin-top: 8px; font-size: 1.35rem; font-weight: 700; }
+    .mini-line { height: 1px; background: var(--line); margin: 22px 0; }
+    .section { padding: 35px 0 78px; }
+    .section-heading { display:flex; align-items: end; justify-content:space-between; gap:20px; margin-bottom: 25px; }
+    h2 { margin:0; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing:-.05em; }
+    .section-kicker { color:var(--muted); font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; }
+    .grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:16px; }
+    .info {
+      padding: 25px; border:1px solid var(--line); border-radius:20px;
+      background:var(--panel); backdrop-filter:blur(12px);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .info:hover { transform:translateY(-4px); border-color:rgba(155,140,255,.55); }
+    .info small { display:block; color:var(--muted); text-transform:uppercase; letter-spacing:.15em; font-size:.68rem; margin-bottom:12px; }
+    .info strong { font-size:1.08rem; font-weight:650; overflow-wrap:anywhere; }
+    .skill-card { grid-column:1 / -1; }
+    .skill-card p { color:var(--muted); line-height:1.8; margin:12px 0 0; max-width:720px; }
+    .pill { display:inline-flex; margin-top:18px; padding:9px 13px; border-radius:999px; border:1px solid rgba(105,217,208,.35); color:var(--accent2); font-size:.76rem; letter-spacing:.04em; }
+    footer { border-top:1px solid var(--line); padding:25px 0 35px; color:var(--muted); font-size:.8rem; display:flex; justify-content:space-between; gap:15px; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns:1fr; gap:30px; padding-top:45px; min-height:auto; }
+      .hero-card { max-width:460px; }
+      .grid { grid-template-columns:1fr; }
+      .skill-card { grid-column:auto; }
+      footer { flex-direction:column; }
+      .nav-tag { display:none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">HC / PORTFOLIO</div>
+      <div class="nav-tag">Personal profile · 2026</div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Student · Learner · Future-focused</div>
+          <h1>HEM <span>CHAITANYA</span></h1>
+          <p class="intro">
+            Welcome to my personal space on the web. I’m a first-year B.Tech student
+            exploring technology, learning new ideas, and building my understanding
+            of the world of Artificial Intelligence.
+          </p>
+        </div>
+
+        <aside class="hero-card" aria-label="Student summary">
+          <div class="orb" aria-hidden="true"></div>
+          <div class="card-label">Current journey</div>
+          <div class="card-value">B.Tech · First Year</div>
+          <div class="mini-line"></div>
+          <div class="card-label">Focus</div>
+          <div class="card-value">Computer Science & Engineering</div>
+        </aside>
+      </section>
+
+      <section class="section" id="profile">
+        <div class="section-heading">
+          <h2>Profile details</h2>
+          <div class="section-kicker">01 — About me</div>
+        </div>
+        <div class="grid">
+          <div class="info">
+            <small>Full name</small>
+            <strong>HEM CHAITANYA</strong>
+          </div>
+          <div class="info">
+            <small>Education</small>
+            <strong>B.Tech · 1st Year</strong>
+          </div>
+          <div class="info">
+            <small>Section</small>
+            <strong>53</strong>
+          </div>
+          <div class="info">
+            <small>Branch</small>
+            <strong>Computer Science & Engineering (CSE)</strong>
+          </div>
+          <div class="info">
+            <small>Registration number</small>
+            <strong>261FA04156</strong>
+          </div>
+          <div class="info skill-card">
+            <small>Skills & interests</small>
+            <strong>Exploring Agentic AI Tools</strong>
+            <p>
+              I’m exploring agentic AI tools to gain better knowledge, understand
+              how intelligent systems work, and keep learning about emerging
+              technologies.
+            </p>
+            <span class="pill">Always learning · AI exploration</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 HEM CHAITANYA</span>
+      <span>Curiosity today. Possibilities tomorrow.</span>
+    </footer>
+  </div>
+</body>
+</html>

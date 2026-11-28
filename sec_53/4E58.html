@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. Rama Kusumitha | Student Portfolio</title>
+
+  <!-- Google Fonts: Orbitron (Headings) & Poppins (Body Text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & COLOR SYSTEM
+       Primary: Dark Brown (#3E2723)
+       Secondary: Deep Purple (#4A148C)
+       Accent: Neon Purple (#B388FF)
+       Highlight: Electric Blue (#00E5FF)
+       Text: White (#FFFFFF)
+       ===================================================================== */
+    :root {
+      --brown-primary: #3E2723;
+      --brown-dark: #1B0E0C;
+      --brown-deep: #291613;
+      --purple-secondary: #4A148C;
+      --purple-dark: #210642;
+      --purple-neon: #B388FF;
+      --blue-electric: #00E5FF;
+      --text-white: #FFFFFF;
+      --text-soft: rgba(255, 255, 255, 0.8);
+
+      --font-heading: 'Orbitron', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+
+      --ease-cyber: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-fast: 0.25s var(--ease-cyber);
+      --transition-smooth: 0.45s var(--ease-cyber);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-white);
+      background-color: var(--brown-dark);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--purple-secondary), var(--blue-electric));
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       2. ANIMATED GRADIENT, GRID, HEX PATTERN, CIRCUITS & PARTICLE CANVAS
+       ===================================================================== */
+    .bg-animated-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(74, 20, 140, 0.72) 0%, transparent 48%),
+        radial-gradient(circle at 88% 22%, rgba(0, 229, 255, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 76% 84%, rgba(179, 136, 255, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 20% 88%, rgba(62, 39, 35, 0.92) 0%, transparent 56%),
+        linear-gradient(135deg, #21100D 0%, #3E2723 36%, #2A0C4E 72%, #17062E 100%);
+      background-size: 170% 170%;
+      animation: gradientShift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 60% 50%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    .bg-digital-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(179, 136, 255, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.065) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.22) 85%);
+      animation: gridScroll 24s linear infinite;
+    }
+
+    @keyframes gridScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(54px, 54px, 0); }
+    }
+
+    .bg-hex-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='110.85' viewBox='0 0 96 110.85'%3E%3Cpath d='M48 2.5L93.5 28.77V81.3L48 107.57L2.5 81.3V28.77L48 2.5Z' fill='none' stroke='%23B388FF' stroke-opacity='0.3' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 96px 110.85px;
+    }
+
+    .bg-circuits-svg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.58;
+    }
+
+    .circuit-line {
+      fill: none;
+      stroke: rgba(179, 136, 255, 0.24);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .circuit-signal-blue {
+      fill: none;
+      stroke: var(--blue-electric);
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 26 230;
+      filter: drop-shadow(0 0 7px var(--blue-electric));
+      animation: signalFlowA 7.5s linear infinite;
+    }
+
+    .circuit-signal-purple {
+      fill: none;
+      stroke: var(--purple-neon);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 22 210;
+      filter: drop-shadow(0 0 7px var(--purple-neon));
+      animation: signalFlowB 9s linear infinite;
+    }
+
+    @keyframes signalFlowA {
+      0% { stroke-dashoffset: 256; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes signalFlowB {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 232; }
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       3. SCROLL PROGRESS & TOP NAVIGATION BAR (NO CONTACT LINKS)
+       ===================================================================== */
+    .scroll-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .scroll-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-electric), var(--purple-neon));
+      box-shadow: 0 0 12px var(--blue-electric);
+      transition: width 0.08s linear;
+    }
+
+    .top-nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: min(94%, 1140px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(34, 15, 24, 0.75);
+      border: 1px solid rgba(179, 136, 255, 0.34);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48), inset 0 0 18px rgba(74, 20, 140, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-white);
+      font-family: var(--font-heading);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .nav-pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue-electric);
+      box-shadow: 0 0 12px var(--blue-electric), 0 0 22px var(--purple-neon);
+      animation: dotPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.72; }
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-menu::-webkit-scrollbar { display: none; }
+
+    .nav-menu a {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--text-white);
+      background: linear-gradient(135deg, rgba(74, 20, 140, 0.78), rgba(0, 229, 255, 0.22));
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+    }
+
+    @media (max-width: 768px) {
+      .top-nav {
+        top: 10px;
+        width: 95%;
+        padding: 8px 12px;
+      }
+      .nav-logo .logo-label { display: none; }
+      .nav-menu a {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+      }
+    }
+
+    /* =====================================================================
+       4. SECTION CONTAINERS, HEADINGS & SCROLL REVEAL
+       ===================================================================== */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-wrap {
+      width: min(92%, 1200px);
+      margin: 0 auto;
+      padding: 96px 0;
+    }
+
+    .section-head {
+      margin-bottom: 52px;
+    }
+
+    .section-head.right-aligned {
+      text-align: right;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.34);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.18;
+      background: linear-gradient(90deg, #FFFFFF 0%, var(--purple-neon) 55%, var(--blue-electric) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-desc {
+      margin-top: 10px;
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      max-width: 620px;
+    }
+
+    .section-head.right-aligned .section-desc {
+      margin-left: auto;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s var(--ease-cyber), transform 0.8s var(--ease-cyber);
+    }
+
+    .reveal.from-left { transform: translateX(-34px); }
+    .reveal.from-right { transform: translateX(34px); }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* =====================================================================
+       5. SECTION 1: HERO SECTION (ASYMMETRICAL + ROBOT SVG + TYPING)
+       ===================================================================== */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 96px;
+      padding-bottom: 64px;
+    }
+
+    .hero-asym-grid {
+      width: min(92%, 1220px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(62, 39, 35, 0.78);
+      border: 1px solid rgba(179, 136, 255, 0.45);
+      color: var(--purple-neon);
+      box-shadow: 0 0 18px rgba(74, 20, 140, 0.42);
+    }
+
+    .tag-chip.cyan {
+      border-color: rgba(0, 229, 255, 0.45);
+      color: var(--blue-electric);
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.3rem, 5.5vw, 4.3rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, #FFFFFF 15%, var(--purple-neon) 52%, var(--blue-electric) 95%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleGradient 6s linear infinite, titleFloat 4.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(179, 136, 255, 0.3));
+    }
+
+    @keyframes titleGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes titleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-sub {
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 2.1vw, 1.42rem);
+      font-weight: 600;
+      color: #F3E5F5;
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-sub::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue-electric), var(--purple-neon));
+      box-shadow: 0 0 10px var(--blue-electric);
+      flex-shrink: 0;
+    }
+
+    .typing-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(25, 11, 24, 0.74);
+      border: 1px solid rgba(0, 229, 255, 0.36);
+      box-shadow: inset 0 0 20px rgba(74, 20, 140, 0.35), 0 10px 26px rgba(0, 0, 0, 0.35);
+      font-family: var(--font-heading);
+      font-size: clamp(0.84rem, 1.5vw, 1rem);
+      color: var(--blue-electric);
+      margin-bottom: 30px;
+      max-width: 100%;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.15em;
+      background: var(--blue-electric);
+      box-shadow: 0 0 10px var(--blue-electric);
+      animation: cursorBlink 0.9s steps(1) infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-grad {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-white);
+      transition: var(--transition-fast);
+    }
+
+    .btn-grad.primary {
+      background: linear-gradient(135deg, var(--purple-secondary) 0%, #7B1FA2 48%, var(--blue-electric) 135%);
+      box-shadow: 0 0 24px rgba(179, 136, 255, 0.4), 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-grad.primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.55), 0 14px 30px rgba(74, 20, 140, 0.65);
+    }
+
+    .btn-grad.secondary {
+      background: rgba(62, 39, 35, 0.68);
+      border: 1px solid rgba(179, 136, 255, 0.5);
+      box-shadow: inset 0 0 16px rgba(179, 136, 255, 0.14);
+    }
+
+    .btn-grad.secondary:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue-electric);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    }
+
+    /* Futuristic Robotic AI Illustration */
+    .robot-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 410px;
+      padding: 16px;
+    }
+
+    .robot-glow-orb {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.24) 0%, rgba(179, 136, 255, 0.18) 45%, transparent 72%);
+      filter: blur(18px);
+      animation: orbPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .robot-orbit-outer {
+      position: absolute;
+      width: 356px;
+      height: 356px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(0, 229, 255, 0.45);
+      animation: spinCW 24s linear infinite;
+    }
+
+    .robot-orbit-inner {
+      position: absolute;
+      width: 312px;
+      height: 312px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: var(--purple-neon);
+      border-right-color: var(--blue-electric);
+      animation: spinCCW 13s linear infinite;
+    }
+
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .robot-artwork {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 18px rgba(0, 229, 255, 0.22));
+      animation: robotBob 4.8s ease-in-out infinite;
+    }
+
+    @keyframes robotBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .visor-sweep {
+      animation: sweepBeam 2.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes sweepBeam {
+      0% { transform: translateX(-26px); opacity: 0.35; }
+      50% { opacity: 0.95; }
+      100% { transform: translateX(26px); opacity: 0.35; }
+    }
+
+    .reactor-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: reactorBeat 2.2s ease-in-out infinite;
+    }
+
+    @keyframes reactorBeat {
+      0%, 100% { transform: scale(0.92); opacity: 0.85; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-asym-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-tags, .hero-sub, .hero-actions {
+        justify-content: center;
+      }
+      .hero-sub::before { display: none; }
+      .robot-visual { min-height: 330px; }
+      .robot-orbit-outer { width: 298px; height: 298px; }
+      .robot-orbit-inner { width: 260px; height: 260px; }
+      .robot-artwork { max-width: 296px; }
+    }
+
+    /* =====================================================================
+       6. SECTION 2: STUDENT INFORMATION (GLOWING HEXAGON CARDS)
+       ===================================================================== */
+    .student-hex-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .student-hex-slot {
+      grid-column: span 4;
+      display: flex;
+      justify-content: center;
+    }
+
+    .student-hex-slot:nth-child(1) { transform: translateY(-14px); }
+    .student-hex-slot:nth-child(2) { transform: translateY(18px); }
+    .student-hex-slot:nth-child(3) { transform: translateY(-8px); }
+
+    .hex-card {
+      position: relative;
+      width: 300px;
+      height: 336px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .hex-card:hover {
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .hex-frame {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+      background: linear-gradient(145deg, var(--blue-electric), var(--purple-neon), var(--purple-secondary), var(--brown-primary));
+      animation: hexGlow 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes hexGlow {
+      0% { filter: drop-shadow(0 0 10px rgba(179, 136, 255, 0.45)); }
+      100% { filter: drop-shadow(0 0 22px rgba(0, 229, 255, 0.65)); }
+    }
+
+    .hex-body {
+      position: relative;
+      z-index: 2;
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+      background:
+        radial-gradient(circle at 50% 22%, rgba(0, 229, 255, 0.16), transparent 60%),
+        radial-gradient(circle at 50% 82%, rgba(74, 20, 140, 0.68), rgba(34, 16, 14, 0.94));
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 46px 26px;
+      text-align: center;
+    }
+
+    .hex-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--blue-electric);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+    }
+
+    .hex-key {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--purple-neon);
+      margin-bottom: 8px;
+    }
+
+    .hex-val {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-white);
+      line-height: 1.3;
+      text-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+      word-break: break-word;
+    }
+
+    @media (max-width: 1024px) {
+      .student-hex-slot {
+        grid-column: span 6;
+        transform: none !important;
+      }
+      .student-hex-slot:nth-child(3) {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .student-hex-slot { grid-column: span 12; }
+      .hex-card { width: 276px; height: 310px; }
+    }
+
+    /* =====================================================================
+       7. SECTION 3: EDUCATIONAL DETAILS (TIMELINE + GEOMETRIC SHAPES)
+       ===================================================================== */
+    .edu-timeline {
+      position: relative;
+      padding: 16px 0;
+    }
+
+    .edu-spine {
+      position: absolute;
+      left: 34px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--blue-electric), var(--purple-neon), var(--purple-secondary), var(--brown-primary));
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.55);
+    }
+
+    @media (min-width: 860px) {
+      .edu-spine {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .edu-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 54px;
+      padding-left: 76px;
+    }
+
+    @media (min-width: 860px) {
+      .edu-row {
+        grid-template-columns: 1fr 72px 1fr;
+        padding-left: 0;
+        align-items: center;
+      }
+    }
+
+    .edu-node-marker {
+      position: absolute;
+      left: 20px;
+      top: 28px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1C0B16;
+      border: 2.5px solid var(--blue-electric);
+      box-shadow: 0 0 18px var(--blue-electric);
+      display: grid;
+      place-items: center;
+      z-index: 4;
+    }
+
+    .edu-node-marker::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--purple-neon);
+      box-shadow: 0 0 10px var(--purple-neon);
+    }
+
+    @media (min-width: 860px) {
+      .edu-node-marker {
+        position: relative;
+        left: auto;
+        top: auto;
+        grid-column: 2;
+        margin: 0 auto;
+      }
+      .edu-row.left-side .edu-card-col { grid-column: 1; }
+      .edu-row.left-side .edu-gap-col { grid-column: 3; }
+      .edu-row.right-side .edu-gap-col { grid-column: 1; }
+      .edu-row.right-side .edu-card-col { grid-column: 3; }
+    }
+
+    /* Trapezium Panel (School) */
+    .edu-trapezium {
+      padding: 30px 36px;
+      background: linear-gradient(135deg, rgba(62, 39, 35, 0.86), rgba(74, 20, 140, 0.54));
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      border-radius: 18px;
+      clip-path: polygon(2% 0%, 100% 4%, 98% 100%, 0% 96%);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(0, 229, 255, 0.1);
+      transition: var(--transition-smooth);
+    }
+
+    .edu-trapezium:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue-electric);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55), 0 0 26px rgba(0, 229, 255, 0.3);
+    }
+
+    /* Cut-Corner Polygon Panel (Intermediate) */
+    .edu-polygon {
+      padding: 30px 36px;
+      background: linear-gradient(135deg, rgba(74, 20, 140, 0.64), rgba(44, 25, 21, 0.88));
+      border-left: 4px solid var(--purple-neon);
+      border-right: 4px solid var(--blue-electric);
+      clip-path: polygon(24px 0%, calc(100% - 24px) 0%, 100% 24px, 100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0% calc(100% - 24px), 0% 24px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), inset 0 0 24px rgba(179, 136, 255, 0.14);
+      transition: var(--transition-smooth);
+    }
+
+    .edu-polygon:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.58), 0 0 28px rgba(179, 136, 255, 0.36);
+    }
+
+    /* Hexagon-Accented Glassmorphism Panel (B.Tech) */
+    .edu-glass-hex {
+      position: relative;
+      padding: 32px 36px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(0, 229, 255, 0.18), transparent 55%),
+        linear-gradient(145deg, rgba(62, 39, 35, 0.86), rgba(36, 7, 73, 0.86));
+      border: 1.5px solid rgba(179, 136, 255, 0.52);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 229, 255, 0.22);
+      transition: var(--transition-smooth);
+    }
+
+    .edu-glass-hex::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 34px;
+      height: 38px;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      background: linear-gradient(135deg, var(--blue-electric), var(--purple-neon));
+      opacity: 0.8;
+    }
+
+    .edu-glass-hex:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue-electric);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65), 0 0 34px rgba(0, 229, 255, 0.35);
+    }
+
+    .edu-level {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+      margin-bottom: 8px;
+    }
+
+    .edu-school-name {
+      font-family: var(--font-heading);
+      font-size: clamp(1.12rem, 2.2vw, 1.46rem);
+      font-weight: 700;
+      color: var(--text-white);
+      line-height: 1.3;
+    }
+
+    /* =====================================================================
+       8. SECTION 4: SKILLS (ROBOTIC NEURAL-NETWORK HEXAGONS + SVG LINKS)
+       ===================================================================== */
+    .neural-panel {
+      position: relative;
+      padding: 32px 18px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 50% 50%, rgba(74, 20, 140, 0.36), rgba(26, 12, 18, 0.74));
+      border: 1px solid rgba(179, 136, 255, 0.28);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .neural-links-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .neural-path {
+      stroke: rgba(179, 136, 255, 0.28);
+      stroke-width: 2;
+      stroke-dasharray: 6 6;
+      transition: stroke 0.35s ease, filter 0.35s ease;
+    }
+
+    .neural-path.lit {
+      stroke: var(--blue-electric);
+      stroke-width: 2.8;
+      stroke-dasharray: none;
+      filter: drop-shadow(0 0 8px var(--blue-electric));
+    }
+
+    .skills-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px 16px;
+      justify-items: center;
+      align-items: center;
+    }
+
+    @media (max-width: 1024px) {
+      .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 10px;
+      }
+    }
+
+    .skill-hex {
+      position: relative;
+      width: 176px;
+      height: 198px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-cyber);
+    }
+
+    @media (max-width: 640px) {
+      .skill-hex { width: 148px; height: 166px; }
+    }
+
+    .skill-hex:hover {
+      transform: translateY(-8px) scale(1.06);
+    }
+
+    .skill-hex-ring {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      background: linear-gradient(150deg, rgba(0, 229, 255, 0.78), rgba(179, 136, 255, 0.78), rgba(74, 20, 140, 0.92));
+      transition: var(--transition-fast);
+    }
+
+    .skill-hex:hover .skill-hex-ring {
+      background: linear-gradient(150deg, var(--blue-electric), #FFFFFF, var(--purple-neon));
+      filter: drop-shadow(0 0 18px var(--blue-electric));
+    }
+
+    .skill-hex-core {
+      position: relative;
+      z-index: 2;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      background: linear-gradient(160deg, rgba(62, 39, 35, 0.92), rgba(34, 8, 66, 0.92));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+      text-align: center;
+    }
+
+    .skill-title {
+      font-family: var(--font-heading);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-white);
+      line-height: 1.28;
+    }
+
+    @media (max-width: 640px) {
+      .skill-title { font-size: 0.76rem; }
+    }
+
+    .skill-node-led {
+      margin-top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--purple-neon);
+      box-shadow: 0 0 8px var(--purple-neon);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-hex:hover .skill-node-led {
+      background: var(--blue-electric);
+      box-shadow: 0 0 12px var(--blue-electric);
+    }
+
+    /* =====================================================================
+       9. SECTION 5: CAREER GOALS (AI HOLOGRAM PANEL)
+       ===================================================================== */
+    .hologram-panel {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 46px 38px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.16), transparent 65%),
+        linear-gradient(160deg, rgba(74, 20, 140, 0.44), rgba(24, 12, 22, 0.85));
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 0 42px rgba(0, 229, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 36px rgba(179, 136, 255, 0.16);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .hologram-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 229, 255, 0.055) 0px,
+        rgba(0, 229, 255, 0.055) 1px,
+        transparent 1px,
+        transparent 5px
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hologram-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--blue-electric), var(--purple-neon), transparent);
+      box-shadow: 0 0 16px var(--blue-electric);
+      opacity: 0.78;
+      z-index: 3;
+      pointer-events: none;
+      animation: holoSweep 5.5s linear infinite;
+    }
+
+    @keyframes holoSweep {
+      0% { top: -4px; }
+      100% { top: 100%; }
+    }
+
+    .holo-bracket {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--blue-electric);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+      z-index: 4;
+    }
+    .holo-bracket.tl { top: 12px; left: 12px; border-top: 2.5px solid; border-left: 2.5px solid; }
+    .holo-bracket.tr { top: 12px; right: 12px; border-top: 2.5px solid; border-right: 2.5px solid; }
+    .holo-bracket.bl { bottom: 12px; left: 12px; border-bottom: 2.5px solid; border-left: 2.5px solid; }
+    .holo-bracket.br { bottom: 12px; right: 12px; border-bottom: 2.5px solid; border-right: 2.5px solid; }
+
+    .holo-top-bar {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(179, 136, 255, 0.25);
+    }
+
+    .holo-label {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+    }
+
+    .holo-statement {
+      position: relative;
+      z-index: 4;
+      font-family: var(--font-heading);
+      font-size: clamp(1.15rem, 2.5vw, 1.72rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-white);
+      text-shadow: 0 0 18px rgba(0, 229, 255, 0.35), 0 0 32px rgba(179, 136, 255, 0.25);
+    }
+
+    /* =====================================================================
+       10. SECTION 6: ACHIEVEMENTS (EDITABLE PLACEHOLDER GLOWING CARDS)
+       ===================================================================== */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    @media (max-width: 920px) {
+      .achievements-grid { grid-template-columns: 1fr; }
+    }
+
+    .achievement-card {
+      padding: 28px 26px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(62, 39, 35, 0.82), rgba(42, 13, 78, 0.78));
+      border: 1px dashed rgba(179, 136, 255, 0.55);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 0 22px rgba(0, 229, 255, 0.08);
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-8px);
+      border-style: solid;
+      border-color: var(--blue-electric);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58), 0 0 26px rgba(0, 229, 255, 0.28);
+    }
+
+    .achievement-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .editable-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+    }
+
+    .achievement-num {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--purple-neon);
+    }
+
+    .achievement-placeholder {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.58;
+    }
+
+    .achievement-note {
+      font-size: 0.76rem;
+      color: var(--purple-neon);
+      border-top: 1px solid rgba(179, 136, 255, 0.22);
+      padding-top: 12px;
+    }
+
+    /* =====================================================================
+       11. SECTION 7: FOOTER
+       ===================================================================== */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 32px;
+      padding: 36px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(30, 14, 24, 0.35), rgba(20, 9, 16, 0.92));
+      border-top: 1px solid rgba(179, 136, 255, 0.3);
+      backdrop-filter: blur(12px);
+    }
+
+    .footer-text {
+      font-family: var(--font-heading);
+      font-size: clamp(0.84rem, 1.8vw, 1.05rem);
+      letter-spacing: 0.08em;
+      color: var(--text-white);
+      text-shadow: 0 0 16px rgba(179, 136, 255, 0.35);
+    }
+
+    .footer-sep {
+      color: var(--blue-electric);
+      margin: 0 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-track" aria-hidden="true">
+    <div id="scroll-bar" class="scroll-bar"></div>
+  </div>
+
+  <!-- Layered Cyber-Tech Background -->
+  <div class="bg-animated-gradient" aria-hidden="true"></div>
+  <div class="bg-digital-grid" aria-hidden="true"></div>
+  <div class="bg-hex-pattern" aria-hidden="true"></div>
+
+  <!-- Glowing Robotic Circuit Lines -->
+  <svg class="bg-circuits-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="circuit-line" d="M 0 140 H 240 L 310 210 H 560 L 610 160 H 890" />
+    <path class="circuit-signal-blue" d="M 0 140 H 240 L 310 210 H 560 L 610 160 H 890" />
+
+    <path class="circuit-line" d="M 1440 260 H 1160 L 1090 330 H 820 L 760 390 H 520" />
+    <path class="circuit-signal-purple" d="M 1440 260 H 1160 L 1090 330 H 820 L 760 390 H 520" />
+
+    <path class="circuit-line" d="M 120 900 V 660 L 190 590 V 420 L 260 350" />
+    <path class="circuit-signal-blue" d="M 120 900 V 660 L 190 590 V 420 L 260 350" />
+
+    <path class="circuit-line" d="M 1310 900 V 690 L 1230 610 V 470 L 1150 390" />
+    <path class="circuit-signal-purple" d="M 1310 900 V 690 L 1230 610 V 470 L 1150 390" />
+
+    <circle cx="310" cy="210" r="4.5" fill="#00E5FF" />
+    <circle cx="610" cy="160" r="4.5" fill="#B388FF" />
+    <circle cx="1090" cy="330" r="4.5" fill="#00E5FF" />
+    <circle cx="190" cy="590" r="4.5" fill="#B388FF" />
+    <circle cx="1230" cy="610" r="4.5" fill="#00E5FF" />
+  </svg>
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation Bar (No Contact Links) -->
+  <nav class="top-nav" aria-label="Portfolio Navigation">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-pulse-dot"></span>
+      <span class="logo-label">KUSUMITHA // CSE EM</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#hero" class="active">Hero</a></li>
+      <li><a href="#student-info">Student Info</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#career-goals">Career Goals</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ===================================================================
+         1. HERO SECTION
+         =================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-asym-grid">
+        <div class="reveal from-left is-visible">
+          <div class="hero-tags">
+            <span class="tag-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="7" y="7" width="10" height="10" rx="2" />
+                <path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4" />
+              </svg>
+              AI &amp; Cyber Profile
+            </span>
+            <span class="tag-chip cyan">Roll: 261FA04E58</span>
+          </div>
+
+          <h1 class="hero-title">M. Rama Kusumitha</h1>
+          <p class="hero-sub">Computer Science Engineering (CSE EM) Student</p>
+
+          <div class="typing-box" aria-live="polite">
+            <span>&gt;_</span>
+            <span id="typing-output"></span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#student-info" class="btn-grad primary">Explore Profile</a>
+            <a href="#skills" class="btn-grad secondary">Neural Skills</a>
+          </div>
+        </div>
+
+        <!-- Custom SVG Futuristic Robotic Illustration -->
+        <div class="robot-visual reveal from-right is-visible">
+          <div class="robot-glow-orb" aria-hidden="true"></div>
+          <div class="robot-orbit-outer" aria-hidden="true"></div>
+          <div class="robot-orbit-inner" aria-hidden="true"></div>
+
+          <svg class="robot-artwork" viewBox="0 0 380 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Futuristic robotic AI illustration">
+            <defs>
+              <linearGradient id="armorGrad" x1="60" y1="30" x2="320" y2="390" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#5E3B34" />
+                <stop offset="50%" stop-color="#3E2723" />
+                <stop offset="100%" stop-color="#240749" />
+              </linearGradient>
+              <linearGradient id="visorGrad" x1="95" y1="115" x2="285" y2="175" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1A0836" />
+                <stop offset="55%" stop-color="#2E0F57" />
+                <stop offset="100%" stop-color="#09293A" />
+              </linearGradient>
+              <linearGradient id="trimGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00E5FF" />
+                <stop offset="100%" stop-color="#B388FF" />
+              </linearGradient>
+            </defs>
+
+            <!-- Antenna -->
+            <line x1="190" y1="24" x2="190" y2="66" stroke="url(#trimGrad)" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="190" cy="20" r="8" fill="#00E5FF" />
+            <circle cx="190" cy="20" r="14" stroke="#B388FF" stroke-opacity="0.55" stroke-width="1.5" />
+
+            <!-- Side Sensors -->
+            <polygon points="62,126 84,114 84,174 62,162" fill="#2B1424" stroke="#B388FF" stroke-width="2" />
+            <polygon points="318,126 296,114 296,174 318,162" fill="#2B1424" stroke="#00E5FF" stroke-width="2" />
+
+            <!-- Robotic Head -->
+            <path d="M110 66 H270 L296 104 V188 L264 222 H116 L84 188 V104 L110 66 Z"
+                  fill="url(#armorGrad)" stroke="url(#trimGrad)" stroke-width="2.6" />
+
+            <!-- Forehead Node -->
+            <polygon points="190,82 204,96 190,110 176,96" fill="#240749" stroke="#00E5FF" stroke-width="1.8" />
+            <circle class="reactor-pulse" cx="190" cy="96" r="4" fill="#00E5FF" />
+
+            <!-- Visor & Scanner Beam -->
+            <path d="M102 122 H278 V168 L262 180 H118 L102 168 V122 Z"
+                  fill="url(#visorGrad)" stroke="#00E5FF" stroke-width="2" />
+            <rect class="visor-sweep" x="165" y="125" width="28" height="50" rx="6" fill="#00E5FF" fill-opacity="0.22" />
+
+            <!-- Eyes -->
+            <polygon points="122,144 166,138 172,154 128,158" fill="#00E5FF" />
+            <polygon points="258,144 214,138 208,154 252,158" fill="#00E5FF" />
+            <circle cx="147" cy="148" r="4" fill="#FFFFFF" />
+            <circle cx="233" cy="148" r="4" fill="#FFFFFF" />
+
+            <!-- Vocalizer -->
+            <path d="M142 194 H238 L226 212 H154 L142 194 Z" fill="#1A0C16" stroke="#B388FF" stroke-width="1.6" />
+            <line x1="164" y1="203" x2="216" y2="203" stroke="#00E5FF" stroke-width="2" stroke-dasharray="6 5" />
+
+            <!-- Neck & Struts -->
+            <rect x="162" y="222" width="56" height="38" fill="#2A151B" stroke="#B388FF" stroke-width="2" />
+            <line x1="146" y1="224" x2="136" y2="262" stroke="#00E5FF" stroke-width="3" />
+            <line x1="234" y1="224" x2="244" y2="262" stroke="#00E5FF" stroke-width="3" />
+
+            <!-- Torso -->
+            <path d="M54 316 C54 274 96 258 144 258 H236 C284 258 326 274 326 316 L342 396 H38 L54 316 Z"
+                  fill="url(#armorGrad)" stroke="url(#trimGrad)" stroke-width="2.6" />
+
+            <!-- AI Core -->
+            <polygon points="190,282 224,302 224,342 190,362 156,342 156,302"
+                     fill="#1C0933" stroke="#00E5FF" stroke-width="2.2" />
+            <circle class="reactor-pulse" cx="190" cy="322" r="14" fill="#B388FF" fill-opacity="0.35" stroke="#00E5FF" stroke-width="2" />
+            <circle cx="190" cy="322" r="6" fill="#00E5FF" />
+
+            <!-- Circuit Lines -->
+            <path d="M92 304 H134 L152 322" stroke="#B388FF" stroke-width="2" />
+            <path d="M288 304 H246 L228 322" stroke="#00E5FF" stroke-width="2" />
+            <circle cx="92" cy="304" r="4" fill="#B388FF" />
+            <circle cx="288" cy="304" r="4" fill="#00E5FF" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. STUDENT INFORMATION (GLOWING HEXAGON CARDS)
+         =================================================================== -->
+    <section id="student-info" class="section-wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">01 // Identity Node</span>
+        <h2 class="section-heading">Student Information</h2>
+        <p class="section-desc">Core student identity records displayed inside glowing hexagonal cyber cards.</p>
+      </div>
+
+      <div class="student-hex-grid">
+        <div class="student-hex-slot reveal from-left">
+          <div class="hex-card">
+            <div class="hex-frame"></div>
+            <div class="hex-body">
+              <div class="hex-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <div class="hex-key">Name</div>
+              <div class="hex-val">M. Rama Kusumitha</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-hex-slot reveal">
+          <div class="hex-card">
+            <div class="hex-frame"></div>
+            <div class="hex-body">
+              <div class="hex-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M7 8h10M7 12h6M7 16h8" />
+                </svg>
+              </div>
+              <div class="hex-key">Roll Number</div>
+              <div class="hex-val">261FA04E58</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-hex-slot reveal from-right">
+          <div class="hex-card">
+            <div class="hex-frame"></div>
+            <div class="hex-body">
+              <div class="hex-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <div class="hex-key">Branch</div>
+              <div class="hex-val">CSE EM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. EDUCATIONAL DETAILS (TIMELINE WITH DISTINCT GEOMETRIC SHAPES)
+         =================================================================== -->
+    <section id="education" class="section-wrap">
+      <div class="section-head right-aligned reveal">
+        <span class="section-kicker">02 // Academic Timeline</span>
+        <h2 class="section-heading">Educational Details</h2>
+        <p class="section-desc">Academic progression across School, Intermediate, and B.Tech stages.</p>
+      </div>
+
+      <div class="edu-timeline">
+        <div class="edu-spine" aria-hidden="true"></div>
+
+        <!-- School: Trapezium -->
+        <div class="edu-row left-side">
+          <div class="edu-card-col reveal from-left">
+            <div class="edu-trapezium">
+              <span class="edu-level">School</span>
+              <h3 class="edu-school-name">Kamala Concept School</h3>
+            </div>
+          </div>
+          <div class="edu-node-marker" aria-hidden="true"></div>
+          <div class="edu-gap-col"></div>
+        </div>
+
+        <!-- Intermediate: Cut-Corner Polygon -->
+        <div class="edu-row right-side">
+          <div class="edu-gap-col"></div>
+          <div class="edu-node-marker" aria-hidden="true"></div>
+          <div class="edu-card-col reveal from-right">
+            <div class="edu-polygon">
+              <span class="edu-level">Intermediate</span>
+              <h3 class="edu-school-name">Kamala Junior College</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- B.Tech: Glassmorphism Panel with Hexagon Accent -->
+        <div class="edu-row left-side">
+          <div class="edu-card-col reveal from-left">
+            <div class="edu-glass-hex">
+              <span class="edu-level">B.Tech</span>
+              <h3 class="edu-school-name">Vignan Foundation for Science and Technology</h3>
+            </div>
+          </div>
+          <div class="edu-node-marker" aria-hidden="true"></div>
+          <div class="edu-gap-col"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. SKILLS (ROBOTIC NEURAL-NETWORK HEXAGONS + SVG CONNECTIONS)
+         =================================================================== -->
+    <section id="skills" class="section-wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">03 // Neural Network</span>
+        <h2 class="section-heading">Skills</h2>
+        <p class="section-desc">Interconnected glowing skill hexagons linked by neural pathways.</p>
+      </div>
+
+      <div class="neural-panel reveal">
+        <svg class="neural-links-svg" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+          <line class="neural-path" x1="120" y1="145" x2="360" y2="145" />
+          <line class="neural-path" x1="360" y1="145" x2="600" y2="145" />
+          <line class="neural-path" x1="600" y1="145" x2="840" y2="145" />
+          <line class="neural-path" x1="840" y1="145" x2="1080" y2="145" />
+
+          <line class="neural-path" x1="120" y1="375" x2="360" y2="375" />
+          <line class="neural-path" x1="360" y1="375" x2="600" y2="375" />
+          <line class="neural-path" x1="600" y1="375" x2="840" y2="375" />
+          <line class="neural-path" x1="840" y1="375" x2="1080" y2="375" />
+
+          <line class="neural-path" x1="120" y1="145" x2="360" y2="375" />
+          <line class="neural-path" x1="360" y1="145" x2="600" y2="375" />
+          <line class="neural-path" x1="600" y1="145" x2="840" y2="375" />
+          <line class="neural-path" x1="840" y1="145" x2="1080" y2="375" />
+          <line class="neural-path" x1="600" y1="145" x2="360" y2="375" />
+        </svg>
+
+        <div class="skills-grid">
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">C Programming</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">HTML</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">CSS</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">JavaScript</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">Python</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">Problem Solving</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">Communication Skills</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">Teamwork</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">Critical Thinking</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+
+          <div class="skill-hex">
+            <div class="skill-hex-ring"></div>
+            <div class="skill-hex-core">
+              <div class="skill-title">Creativity</div>
+              <span class="skill-node-led"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. CAREER GOALS (AI HOLOGRAM PANEL)
+         =================================================================== -->
+    <section id="career-goals" class="section-wrap">
+      <div class="section-head right-aligned reveal">
+        <span class="section-kicker">04 // Hologram Projection</span>
+        <h2 class="section-heading">Career Goals</h2>
+      </div>
+
+      <div class="hologram-panel reveal">
+        <div class="hologram-beam" aria-hidden="true"></div>
+        <span class="holo-bracket tl" aria-hidden="true"></span>
+        <span class="holo-bracket tr" aria-hidden="true"></span>
+        <span class="holo-bracket bl" aria-hidden="true"></span>
+        <span class="holo-bracket br" aria-hidden="true"></span>
+
+        <div class="holo-top-bar">
+          <span class="holo-label">AI Hologram Stream // Active</span>
+          <span class="tag-chip cyan">Vision</span>
+        </div>
+
+        <p class="holo-statement">
+          &ldquo;To become a skilled software engineer and contribute to innovative technologies that solve real-world problems.&rdquo;
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. ACHIEVEMENTS (EDITABLE PLACEHOLDER GLOWING CARDS)
+         =================================================================== -->
+    <section id="achievements" class="section-wrap">
+      <div class="section-head reveal">
+        <span class="section-kicker">05 // Milestones</span>
+        <h2 class="section-heading">Achievements</h2>
+        <p class="section-desc">Placeholder cards ready to be edited later with future accomplishments.</p>
+      </div>
+
+      <div class="achievements-grid">
+        <!-- EDITABLE PLACEHOLDER 1: Replace this text later -->
+        <article class="achievement-card reveal from-left">
+          <div class="achievement-header">
+            <span class="editable-pill">Editable Placeholder</span>
+            <span class="achievement-num">#01</span>
+          </div>
+          <p class="achievement-placeholder">
+            [Placeholder Achievement 1 — Edit later with academic or coding milestone]
+          </p>
+          <div class="achievement-note">Editable slot in index.html</div>
+        </article>
+
+        <!-- EDITABLE PLACEHOLDER 2: Replace this text later -->
+        <article class="achievement-card reveal">
+          <div class="achievement-header">
+            <span class="editable-pill">Editable Placeholder</span>
+            <span class="achievement-num">#02</span>
+          </div>
+          <p class="achievement-placeholder">
+            [Placeholder Achievement 2 — Edit later with project or hackathon award]
+          </p>
+          <div class="achievement-note">Editable slot in index.html</div>
+        </article>
+
+        <!-- EDITABLE PLACEHOLDER 3: Replace this text later -->
+        <article class="achievement-card reveal from-right">
+          <div class="achievement-header">
+            <span class="editable-pill">Editable Placeholder</span>
+            <span class="achievement-num">#03</span>
+          </div>
+          <p class="achievement-placeholder">
+            [Placeholder Achievement 3 — Edit later with certification or competition honor]
+          </p>
+          <div class="achievement-note">Editable slot in index.html</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <p class="footer-text">
+      Designed with Innovation <span class="footer-sep">|</span> Futuristic Student Portfolio
+    </p>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       TYPING ANIMATION
+       ===================================================================== */
+    (function setupTyping() {
+      const el = document.getElementById('typing-output');
+      if (!el) return;
+
+      const lines = [
+        'Computer Science Engineering (CSE EM)',
+        'Software Engineering & AI Innovation',
+        'Problem Solving & Future Technologies'
+      ];
+
+      let lineIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+
+      function runType() {
+        const current = lines[lineIndex];
+        if (!deleting) {
+          charIndex++;
+          el.textContent = current.slice(0, charIndex);
+          if (charIndex === current.length) {
+            deleting = true;
+            setTimeout(runType, 1800);
+            return;
+          }
+          setTimeout(runType, 65);
+        } else {
+          charIndex--;
+          el.textContent = current.slice(0, charIndex);
+          if (charIndex === 0) {
+            deleting = false;
+            lineIndex = (lineIndex + 1) % lines.length;
+            setTimeout(runType, 350);
+            return;
+          }
+          setTimeout(runType, 35);
+        }
+      }
+
+      runType();
+    })();
+
+    /* =====================================================================
+       SCROLL PROGRESS & ACTIVE NAV LINK
+       ===================================================================== */
+    (function setupScrollSync() {
+      const bar = document.getElementById('scroll-bar');
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const links = Array.from(document.querySelectorAll('.nav-menu a'));
+
+      function onScroll() {
+        const top = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = maxScroll > 0 ? Math.min(100, Math.max(0, (top / maxScroll) * 100)) : 0;
+        if (bar) bar.style.width = ratio + '%';
+
+        let activeId = sections[0] ? sections[0].id : '';
+        const threshold = window.innerHeight * 0.35;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= threshold) {
+            activeId = sec.id;
+          }
+        }
+
+        links.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    /* =====================================================================
+       SCROLL FADE-IN OBSERVER
+       ===================================================================== */
+    (function setupReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      items.forEach((el) => observer.observe(el));
+    })();
+
+    /* =====================================================================
+       NEURAL PATHWAY SYNAPSE PULSES
+       ===================================================================== */
+    (function setupSynapses() {
+      const hexNodes = Array.from(document.querySelectorAll('.skill-hex'));
+      const paths = Array.from(document.querySelectorAll('.neural-path'));
+      if (!hexNodes.length || !paths.length) return;
+
+      function firePulse(n) {
+        paths.forEach((p) => p.classList.remove('lit'));
+        for (let i = 0; i < n; i++) {
+          paths[Math.floor(Math.random() * paths.length)].classList.add('lit');
+        }
+      }
+
+      hexNodes.forEach((node) => {
+        node.addEventListener('mouseenter', () => firePulse(4));
+        node.addEventListener('click', () => firePulse(4));
+        node.addEventListener('touchstart', () => firePulse(4), { passive: true });
+      });
+
+      setInterval(() => firePulse(2), 2600);
+    })();
+
+    /* =====================================================================
+       FLOATING PARTICLES CANVAS
+       ===================================================================== */
+    (function setupParticles() {
+      const canvas = document.getElementById('particles-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let w = 0;
+      let h = 0;
+      let dots = [];
+      const colors = [
+        'rgba(0, 229, 255, 0.72)',
+        'rgba(179, 136, 255, 0.72)',
+        'rgba(255, 255, 255, 0.45)'
+      ];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(75, Math.max(24, Math.floor((w * h) / 24000)));
+        dots = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.2 + Math.random() * 2.4,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -0.2 - Math.random() * 0.55,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          d.x += d.vx;
+          d.y += d.vy;
+          d.phase += 0.025;
+          if (d.y < -12) d.y = h + 12;
+          if (d.x < -12) d.x = w + 12;
+          if (d.x > w + 12) d.x = -12;
+
+          ctx.globalAlpha = 0.65 + Math.sin(d.phase) * 0.35;
+          ctx.fillStyle = d.color;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+  </script>
+</body>
+</html>

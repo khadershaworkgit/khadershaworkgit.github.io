@@ -143,7 +143,7 @@
                   <li><span>✦</span> <strong>Interactive 3D Books with Magic Chime</strong></li>
                 </ul>
               </div>
-              <a href="#bookshelf-sec9" class="volume-action-btn btn-open-active">
+              <a href="#bookshelf-sec9" class="volume-action-btn btn-open-active" data-open-section="9">
                 <span>📖</span> <span>Open Section 9 Bookshelf ↓</span>
               </a>
             </div>
@@ -176,27 +176,27 @@
           </div>
         </div>
 
-        <!-- VOLUME LIII: SECTION 53 (SUBMISSION OPEN) -->
+        <!-- VOLUME LIII: SECTION 53 (ACTIVE & POPULATED) -->
         <div class="col-12 col-md-6 col-lg-4">
           <div class="grand-volume-card">
-            <div class="grand-volume-inner">
+            <div class="grand-volume-inner volume-active volume-sec53">
               <div class="volume-header">
                 <div class="volume-number-roman" style="color: var(--accent-emerald);">VOL. LIII</div>
                 <h3 class="volume-title">Section 53: The Architect Hall</h3>
-                <span class="volume-badge badge-upcoming">🟡 Submissions Active</span>
+                <span class="volume-badge badge-active">🟢 Active • 35 Books Available</span>
               </div>
               <div class="volume-body">
                 <p>
-                  Archive for Section 53 students dedicated to advanced prompt-based program logic, distributed algorithms, concurrency throttles, and automated test suites.
+                  Archive for Section 53 student portfolios, 3D futuristic interfaces, interactive profiles, and prompt-engineered web applications organized by roll number.
                 </p>
                 <ul class="volume-meta-list">
-                  <li><span>✦</span> <strong>Directory:</strong> <code>./sec_53/</code></li>
-                  <li><span>✦</span> <strong>Format:</strong> <code>[RollNumber].html</code></li>
-                  <li><span>✦</span> <strong>Starter Template:</strong> Ready for deployment</li>
+                  <li><span>✦</span> <strong>32 Local HTML &amp; PDF Folios</strong></li>
+                  <li><span>✦</span> <strong>3 Special Cloud-Hosted Portals</strong></li>
+                  <li><span>✦</span> <strong>Interactive 3D Books with Magic Chime</strong></li>
                 </ul>
               </div>
-              <a href="./sec_53/template.html" target="_blank" class="volume-action-btn btn-open-template">
-                <span>📄</span> <span>View Section 53 Template ↗</span>
+              <a href="#bookshelf-sec9" class="volume-action-btn btn-open-active" data-open-section="53" style="background: var(--accent-emerald);">
+                <span>📖</span> <span>Open Section 53 Bookshelf ↓</span>
               </a>
             </div>
           </div>
@@ -205,22 +205,35 @@
     </div>
   </section>
 
-  <!-- ==================== 3. SECTION 9 STUDENT BOOKSHELF ==================== -->
+  <!-- ==================== 3. STUDENT BOOKSHELF (SECTIONS 9 & 53) ==================== -->
   <section class="bookshelf-section" id="bookshelf-sec9">
     <div class="container">
-      <div class="section-header-block">
+      <div class="section-header-block" id="bookshelf-sec53">
         <div class="section-label">Interactive Student Library</div>
-        <h2 class="section-heading">Section IX: Books with Roll Numbers</h2>
+        <h2 class="section-heading" id="bookshelf-dynamic-heading">Section IX: Books with Roll Numbers</h2>
         <p class="section-subheading">
-          Click on any student's book to trigger the <strong>magic sound and animation</strong>, opening their live digital portfolio or hosted web application in the Athenaeum Reader.
+          Select a section below and click on any student's book to trigger the <strong>magic sound and animation</strong>, opening their live digital portfolio or web app in the Athenaeum Reader.
         </p>
+      </div>
+
+      <!-- Section Switcher Bar -->
+      <div class="section-switcher-bar" role="tablist" aria-label="Select Student Section">
+        <button class="section-switch-btn active" data-section="9" role="tab" aria-selected="true">
+          <span>📕</span> <span>Section IX (37 Books)</span>
+        </button>
+        <button class="section-switch-btn" data-section="53" role="tab" aria-selected="false">
+          <span>📗</span> <span>Section LIII (35 Books)</span>
+        </button>
+        <button class="section-switch-btn" data-section="all" role="tab" aria-selected="false">
+          <span>🏛️</span> <span>All Sections (72 Books)</span>
+        </button>
       </div>
 
       <!-- Bookshelf Controls (Search & Category Filtering) -->
       <div class="bookshelf-controls">
         <div class="bookshelf-search-box">
           <span class="search-icon-pos">🔍</span>
-          <input type="text" id="bookshelf-search" class="bookshelf-search-input" placeholder="Search by Roll Number (e.g., 4556, 4A, 4B) or Student Name..." aria-label="Search student books">
+          <input type="text" id="bookshelf-search" class="bookshelf-search-input" placeholder="Search by Roll Number (e.g., 4556, 4E96, 4B) or Student Name..." aria-label="Search student books">
         </div>
 
         <div class="bookshelf-filter-pills" role="tablist" aria-label="Filter books by type">
@@ -1354,8 +1367,9 @@ async def fetch_all(urls, results=[]):
   <!-- Bootstrap 5.3 Bundle JS via CDN -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Student Data Manifest -->
+  <!-- Student Data Manifests -->
   <script src="./sec9_data.js"></script>
+  <script src="./sec53_data.js"></script>
 
   <!-- Athenaeum Controller Script -->
   <script src="./script.js" defer></script>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Mahima | Student Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #f7f4ef;
+      --muted: #b9b6c5;
+      --accent: #d6b8ff;
+      --accent2: #a9d9d0;
+      --panel: rgba(255,255,255,.075);
+      --line: rgba(255,255,255,.14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(126, 91, 177, .34), transparent 36%),
+        radial-gradient(ellipse at 85% 75%, rgba(69, 139, 132, .24), transparent 35%),
+        linear-gradient(135deg, #101321 0%, #19182a 52%, #101d25 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(2px); pointer-events:none; z-index:-1; }
+    .orb.one { width: 240px; height: 240px; top: 9%; right: -90px; border: 1px solid rgba(214,184,255,.22); box-shadow: 0 0 80px rgba(174,132,230,.12) inset; }
+    .orb.two { width: 130px; height: 130px; bottom: 10%; left: -55px; background: rgba(169,217,208,.07); }
+    nav {
+      width: min(1100px, calc(100% - 40px)); margin: auto; padding: 27px 0;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .brand { letter-spacing:.18em; font-size:.78rem; font-weight:700; color:var(--accent); text-transform:uppercase; }
+    nav a { color:var(--muted); text-decoration:none; font-size:.9rem; margin-left:25px; transition:color .2s; }
+    nav a:hover { color:white; }
+    main { width:min(1100px, calc(100% - 40px)); margin:auto; }
+    .hero { min-height: 75vh; display:grid; grid-template-columns:1.35fr .65fr; align-items:center; gap:55px; padding:55px 0 80px; }
+    .eyebrow { color:var(--accent2); letter-spacing:.22em; text-transform:uppercase; font-size:.72rem; font-weight:700; }
+    h1 { font:600 clamp(3.5rem, 9vw, 7rem)/.98 "Playfair Display", serif; margin:20px 0 18px; letter-spacing:-.045em; }
+    h1 span { color:var(--accent); font-style:italic; }
+    .intro { color:var(--muted); max-width:570px; font-size:1.05rem; line-height:1.85; }
+    .actions { display:flex; gap:13px; flex-wrap:wrap; margin-top:32px; }
+    .btn { padding:13px 20px; border-radius:999px; text-decoration:none; font-size:.88rem; font-weight:700; transition:transform .2s, background .2s; }
+    .btn:hover { transform:translateY(-3px); }
+    .primary { color:#171323; background:linear-gradient(110deg, #e2caff, #b8e4dc); }
+    .secondary { color:var(--ink); border:1px solid var(--line); background:rgba(255,255,255,.04); }
+    .profile-wrap { position:relative; display:grid; place-items:center; }
+    .profile-card {
+      width:min(100%, 310px); aspect-ratio: .82; border:1px solid var(--line);
+      border-radius:180px 180px 28px 28px; background:linear-gradient(155deg, rgba(214,184,255,.18), rgba(169,217,208,.07));
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+      box-shadow:0 30px 90px rgba(0,0,0,.25); backdrop-filter:blur(15px); position:relative; overflow:hidden;
+    }
+    .profile-card::before { content:""; position:absolute; width:230px; height:230px; border:1px solid rgba(255,255,255,.18); border-radius:50%; top:36px; }
+    .monogram { font:600 5.7rem "Playfair Display",serif; color:#eadcff; text-shadow:0 8px 35px rgba(214,184,255,.3); z-index:1; }
+    .profile-caption { color:var(--muted); font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; margin-top:12px; z-index:1; }
+    .spark { position:absolute; color:var(--accent2); font-size:1.3rem; }
+    .spark.a { top:23%; right:16%; } .spark.b { bottom:22%; left:15%; font-size:.9rem; }
+    section { padding:35px 0 75px; }
+    .section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:25px; }
+    h2 { font:600 clamp(2rem, 4vw, 3rem) "Playfair Display",serif; margin:8px 0 0; }
+    .section-note { color:var(--muted); font-size:.85rem; }
+    .details-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .detail {
+      padding:25px; border:1px solid var(--line); border-radius:20px; background:var(--panel);
+      backdrop-filter:blur(14px); min-height:135px; transition:transform .25s,border-color .25s;
+    }
+    .detail:hover { transform:translateY(-4px); border-color:rgba(214,184,255,.5); }
+    .detail .label { color:var(--accent2); font-size:.7rem; text-transform:uppercase; letter-spacing:.17em; font-weight:700; }
+    .detail .value { font-size:1.12rem; font-weight:600; margin-top:13px; line-height:1.5; }
+    .detail .sub { color:var(--muted); font-size:.86rem; margin-top:5px; }
+    .about {
+      padding:30px; border-radius:24px; border:1px solid var(--line);
+      background:linear-gradient(120deg, rgba(214,184,255,.11), rgba(169,217,208,.07));
+      color:var(--muted); line-height:1.9; font-size:.98rem;
+    }
+    footer { border-top:1px solid var(--line); padding:25px 0 35px; color:#9996a7; font-size:.78rem; display:flex; justify-content:space-between; gap:15px; }
+    @media (max-width:700px) {
+      nav { padding:20px 0; } nav a { margin-left:14px; font-size:.82rem; }
+      .hero { grid-template-columns:1fr; padding:55px 0 50px; gap:45px; }
+      .hero-copy { text-align:center; } .intro { margin:auto; } .actions { justify-content:center; }
+      .profile-card { width:230px; }
+      .details-grid { grid-template-columns:1fr; }
+      .section-heading { align-items:start; flex-direction:column; }
+      footer { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div>
+  <nav>
+    <div class="brand">Student Portfolio</div>
+    <div><a href="#profile">Profile</a><a href="#education">Education</a></div>
+  </nav>
+
+  <main>
+    <header class="hero" id="profile">
+      <div class="hero-copy">
+        <div class="eyebrow">Welcome to my portfolio</div>
+        <h1>Hello,<br>I'm <span>Mahima.</span></h1>
+        <p class="intro">A student at Vignan University, Guntur, building knowledge, exploring ideas, and taking one step at a time toward a bright future.</p>
+        <div class="actions">
+          <a class="btn primary" href="#education">Explore my profile ↗</a>
+          <a class="btn secondary" href="#about">A little about me</a>
+        </div>
+      </div>
+      <div class="profile-wrap">
+        <div class="profile-card">
+          <span class="spark a">✧</span><span class="spark b">✦</span>
+          <div class="monogram">M.</div>
+          <div class="profile-caption">Curious · Creative · Growing</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="education">
+      <div class="section-heading">
+        <div><div class="eyebrow">The essentials</div><h2>My Academic Profile</h2></div>
+        <div class="section-note">A snapshot of my student details</div>
+      </div>
+      <div class="details-grid">
+        <article class="detail">
+          <div class="label">Student name</div>
+          <div class="value">Mahima</div>
+          <div class="sub">Student portfolio</div>
+        </article>
+        <article class="detail">
+          <div class="label">Roll number</div>
+          <div class="value">261FA04B77</div>
+          <div class="sub">University identification</div>
+        </article>
+        <article class="detail">
+          <div class="label">University</div>
+          <div class="value">Vignan University</div>
+          <div class="sub">Guntur, Andhra Pradesh</div>
+        </article>
+        <article class="detail">
+          <div class="label">Academic focus</div>
+          <div class="value">Computer Science &amp; Engineering</div>
+          <div class="sub">Learning, problem-solving and innovation</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading">
+        <div><div class="eyebrow">Beyond the classroom</div><h2>A little about me</h2></div>
+      </div>
+      <div class="about">
+        I believe every new skill begins with curiosity. This portfolio is a small introduction to my academic journey at Vignan University. I look forward to learning, creating meaningful projects, and growing through new experiences.
+      </div>
+    </section>
+    <footer>
+      <span>© 2026 Mahima · Student Portfolio</span>
+      <span>Designed with creativity &amp; purpose ✦</span>
+    </footer>
+  </main>
+</body>
+</html>

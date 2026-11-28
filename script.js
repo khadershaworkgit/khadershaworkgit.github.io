@@ -277,34 +277,84 @@
   }
 
   /* ==========================================================================
-     4. SECTION 9 STUDENT BOOKSHELF ENGINE
+     4. MULTI-SECTION STUDENT BOOKSHELF ENGINE (SECTIONS 9 & 53)
      ========================================================================== */
   const bookThemes = ['theme-navy', 'theme-burgundy', 'theme-forest', 'theme-slate', 'theme-amber'];
+  let activeSectionFilter = '9';
+
+  function getAllSectionStudents(secFilter) {
+    const sec9 = (window.SEC9_STUDENTS || []).map(s => ({ ...s, section: s.section || '9' }));
+    const sec53 = (window.SEC53_STUDENTS || []).map(s => ({ ...s, section: s.section || '53' }));
+    if (secFilter === '9') return sec9;
+    if (secFilter === '53') return sec53;
+    return [...sec9, ...sec53];
+  }
 
   function initSection9Bookshelf() {
     const grid = document.getElementById('books-shelf-grid');
     if (!grid) return;
 
-    const students = window.SEC9_STUDENTS || [];
-    if (!students || students.length === 0) {
+    const sec9 = window.SEC9_STUDENTS || [];
+    const sec53 = window.SEC53_STUDENTS || [];
+    const totalAll = sec9.length + sec53.length;
+
+    if (totalAll === 0) {
       grid.innerHTML = '<div class="col-12 text-center text-muted py-5">Loading Student Volumes...</div>';
       return;
     }
 
-    renderBooks(students);
+    // Update Section Switcher Counts dynamically
+    const switchBtns = document.querySelectorAll('.section-switch-btn');
+    switchBtns.forEach(btn => {
+      const sec = btn.getAttribute('data-section');
+      if (sec === '9') btn.innerHTML = `<span>📕</span> <span>Section IX (${sec9.length} Books)</span>`;
+      else if (sec === '53') btn.innerHTML = `<span>📗</span> <span>Section LIII (${sec53.length} Books)</span>`;
+      else if (sec === 'all') btn.innerHTML = `<span>🏛️</span> <span>All Sections (${totalAll} Books)</span>`;
 
-    // Dynamic Pill Count Updater
-    const totalCount = students.length;
-    const hostedCount = students.filter(s => s.is_link).length;
-    const htmlCount = students.filter(s => !s.is_link).length;
-    const pillAll = document.querySelector('.filter-pill-btn[data-filter="all"]');
-    const pillHosted = document.querySelector('.filter-pill-btn[data-filter="hosted"]');
-    const pillHtml = document.querySelector('.filter-pill-btn[data-filter="html"]');
-    const countLabel = document.getElementById('bookshelf-count');
-    if (pillAll) pillAll.innerHTML = `📚 All Books (${totalCount})`;
-    if (pillHosted) pillHosted.innerHTML = `✦ Hosted Portals (${hostedCount})`;
-    if (pillHtml) pillHtml.innerHTML = `💻 HTML Web Apps (${htmlCount})`;
-    if (countLabel) countLabel.textContent = `Showing ${totalCount} of ${totalCount} Books`;
+      btn.addEventListener('click', function () {
+        selectSection(this.getAttribute('data-section'));
+      });
+    });
+
+    // Grand Volume Card buttons linking to a specific section
+    document.querySelectorAll('[data-open-section]').forEach(el => {
+      el.addEventListener('click', function () {
+        const targetSec = this.getAttribute('data-open-section');
+        if (targetSec) selectSection(targetSec);
+      });
+    });
+
+    function selectSection(secCode) {
+      activeSectionFilter = secCode || '9';
+      switchBtns.forEach(b => {
+        const isActive = b.getAttribute('data-section') === activeSectionFilter;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      const dynHeading = document.getElementById('bookshelf-dynamic-heading');
+      if (dynHeading) {
+        if (activeSectionFilter === '9') dynHeading.textContent = 'Section IX: Books with Roll Numbers';
+        else if (activeSectionFilter === '53') dynHeading.textContent = 'Section LIII: Books with Roll Numbers';
+        else dynHeading.textContent = 'All Sections: Books with Roll Numbers';
+      }
+
+      const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+      updateCategoryPillCounts(getAllSectionStudents(activeSectionFilter));
+      filterAndRender(query, getActiveFilterCategory());
+    }
+
+    function updateCategoryPillCounts(sectionStudents) {
+      const totalCount = sectionStudents.length;
+      const hostedCount = sectionStudents.filter(s => s.is_link).length;
+      const htmlCount = sectionStudents.filter(s => !s.is_link).length;
+      const pillAll = document.querySelector('.filter-pill-btn[data-filter="all"]');
+      const pillHosted = document.querySelector('.filter-pill-btn[data-filter="hosted"]');
+      const pillHtml = document.querySelector('.filter-pill-btn[data-filter="html"]');
+      if (pillAll) pillAll.innerHTML = `All Books (${totalCount})`;
+      if (pillHosted) pillHosted.innerHTML = `✨ Special Hosted Portals (${hostedCount})`;
+      if (pillHtml) pillHtml.innerHTML = `💻 HTML Web Apps (${htmlCount})`;
+    }
 
     // Search Input Listener
     const searchInput = document.getElementById('bookshelf-search');
@@ -325,6 +375,9 @@
         filterAndRender(query, this.getAttribute('data-filter'));
       });
     });
+
+    // Initial render
+    selectSection('9');
   }
 
   function getActiveFilterCategory() {
@@ -333,7 +386,7 @@
   }
 
   function filterAndRender(query, category) {
-    const students = window.SEC9_STUDENTS || [];
+    const students = getAllSectionStudents(activeSectionFilter);
     const filtered = students.filter(s => {
       const matchQuery = !query || 
         s.roll.toLowerCase().includes(query) || 
@@ -379,6 +432,8 @@
     studentList.forEach((s, index) => {
       const themeClass = bookThemes[index % bookThemes.length];
       const isHosted = s.is_link === true;
+      const volLabel = s.section === '53' ? 'VOL. LIII' : 'VOL. IX';
+      const typeBadgeLabel = isHosted ? '🌐 Live Cloud' : (s.doc_type === 'pdf' ? '📑 PDF Folio' : '📄 HTML App');
 
       const bookItem = document.createElement('div');
       bookItem.className = 'book-item-container';
@@ -412,7 +467,7 @@
             <div class="parchment-sheet">
               <div class="parchment-corner-fold"></div>
               <div class="parchment-folio-header">
-                <span class="folio-dept">VOL. IX</span>
+                <span class="folio-dept">${volLabel}</span>
                 <span class="folio-seal">❦</span>
                 <span class="folio-class">ATHENAEUM</span>
               </div>
@@ -463,7 +518,7 @@
             <div class="book-cover-front">
               <div class="book-foil-border">
                 <div class="book-top-crest">
-                  <span>VOL. IX</span>
+                  <span>${volLabel}</span>
                   <span>🏛️ ATHENAEUM</span>
                 </div>
 
@@ -479,7 +534,7 @@
                 </div>
 
                 <div class="book-bottom-footer">
-                  <span class="book-type-badge">${isHosted ? '🌐 Live Cloud' : '📄 HTML App'}</span>
+                  <span class="book-type-badge">${typeBadgeLabel}</span>
                   <span>${s.size_kb} KB</span>
                 </div>
               </div>

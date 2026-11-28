@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <title>Pallavi — Academic Profile</title>
+  <meta name="description" content="Academic profile of Pallavi, studying Computer Science and Engineering at Vignan University, Guntur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf9f6;
+      --surface: #fffefa;
+      --ink: #18181b;
+      --muted: #686873;
+      --line: #e8e5df;
+      --accent: #5146a8;
+      --accent-soft: #eeecf8;
+      --shadow: 0 18px 55px rgba(34, 30, 57, .055);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #17171b;
+      --surface: #202026;
+      --ink: #f4f1eb;
+      --muted: #b2afba;
+      --line: #373640;
+      --accent: #b6adff;
+      --accent-soft: #302d43;
+      --shadow: 0 18px 55px rgba(0, 0, 0, .22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background .3s ease, color .3s ease;
+    }
+    .shell { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      height: 82px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .topbar-right { display: flex; align-items: center; gap: 22px; }
+    .top-label { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .theme-toggle {
+      width: 40px; height: 40px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%; background: var(--surface);
+      color: var(--ink); cursor: pointer; transition: transform .2s ease, border-color .2s ease;
+    }
+    .theme-toggle:hover { transform: rotate(12deg); border-color: var(--accent); }
+    .theme-toggle svg { width: 17px; height: 17px; }
+    main { padding: 86px 0 92px; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; color: var(--accent);
+      font-size: 11px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .hero { display: grid; grid-template-columns: 1.35fr .65fr; gap: 64px; align-items: end; }
+    h1 {
+      margin: 24px 0 18px; font: 600 clamp(4.1rem, 10vw, 8.6rem)/.92 "Playfair Display", serif;
+      letter-spacing: -.065em;
+    }
+    .intro {
+      max-width: 550px; margin: 0; color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px); line-height: 1.75;
+    }
+    .reg-card {
+      position: relative; overflow: hidden; padding: 25px 26px 27px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+      box-shadow: var(--shadow);
+    }
+    .reg-card::after {
+      content: "P"; position: absolute; right: -8px; bottom: -52px;
+      color: var(--accent-soft); font: 700 150px/1 "Playfair Display", serif; pointer-events: none;
+    }
+    .reg-label { position: relative; z-index: 1; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .reg-number {
+      position: relative; z-index: 1; display: block; margin-top: 15px;
+      font: 500 clamp(18px, 2.2vw, 23px)/1.4 "DM Mono", monospace; letter-spacing: -.045em;
+    }
+    .branch-tag {
+      position: relative; z-index: 1; display: inline-flex; margin-top: 23px; padding: 8px 11px;
+      border-radius: 2px; background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .rule { height: 1px; margin: 78px 0 68px; background: var(--line); }
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 30px; }
+    h2 { margin: 0; font: 600 clamp(2.2rem, 5vw, 3.5rem)/1.08 "Playfair Display", serif; letter-spacing: -.045em; }
+    .section-index { color: var(--muted); font: 12px "DM Mono", monospace; }
+    .education-card {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 260px;
+      border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow);
+    }
+    .education-main { padding: 39px 42px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-kicker { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    h3 { margin: 25px 0 9px; font: 600 clamp(1.8rem, 4vw, 2.65rem)/1.12 "Playfair Display", serif; letter-spacing: -.035em; }
+    .location { margin: 0; color: var(--muted); font-size: 15px; }
+    .education-side {
+      padding: 39px 42px; border-left: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(135deg, var(--surface), var(--accent-soft));
+    }
+    .side-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .discipline { margin: 13px 0 0; max-width: 330px; font-size: 19px; line-height: 1.5; font-weight: 600; }
+    .discipline span { color: var(--accent); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 30px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+    .footer-mark { color: var(--ink); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .reveal { animation: rise .75s both; }
+    .delay { animation-delay: .12s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 36px, 560px); }
+      .topbar { height: 70px; }
+      .top-label { display: none; }
+      main { padding: 65px 0 70px; }
+      .hero { grid-template-columns: 1fr; gap: 35px; }
+      h1 { margin-top: 22px; font-size: clamp(4rem, 19vw, 6.5rem); }
+      .reg-card { max-width: 430px; }
+      .rule { margin: 58px 0 50px; }
+      .education-card { grid-template-columns: 1fr; }
+      .education-main, .education-side { padding: 29px 27px; }
+      .education-side { border-left: 0; border-top: 1px solid var(--line); min-height: 170px; }
+      .footer-inner { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <div class="wordmark">Academic Profile</div>
+    <div class="topbar-right">
+      <span class="top-label">Personal academic overview</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="profile-name">
+      <div class="reveal">
+        <div class="eyebrow">Student profile</div>
+        <h1 id="profile-name">Pallavi<span style="color:var(--accent)">.</span></h1>
+        <p class="intro">Computer Science and Engineering student at Vignan University, Guntur.</p>
+      </div>
+      <aside class="reg-card reveal delay" aria-label="Academic identification">
+        <div class="reg-label">Registration number</div>
+        <span class="reg-number">261FA04B72</span>
+        <span class="branch-tag">CSE · Undergraduate</span>
+      </aside>
+    </section>
+
+    <div class="rule" role="presentation"></div>
+
+    <section aria-labelledby="education-title" class="reveal">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow" style="margin-bottom:16px">Academic background</div>
+          <h2 id="education-title">Education</h2>
+        </div>
+        <span class="section-index">01 / 01</span>
+      </div>
+      <article class="education-card">
+        <div class="education-main">
+          <div class="card-kicker">University</div>
+          <div>
+            <h3>Vignan University</h3>
+            <p class="location">Guntur</p>
+          </div>
+        </div>
+        <div class="education-side">
+          <div class="side-label">Branch of study</div>
+          <p class="discipline"><span>CSE</span> — Computer Science and Engineering</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span class="footer-mark">Pallavi · Academic Profile</span>
+      <span>Learning in Computer Science &amp; Engineering</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+    toggle.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") !== "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      toggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    });
+  </script>
+</body>
+</html>

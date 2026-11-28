@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of A. Harshith Roshan Reddy, B.Tech CSE-Core student.">
+  <title>A. Harshith Roshan Reddy | Portfolio</title>
+  <style>
+    :root {
+      --cream: #f5f0df;
+      --paper: #fbf8ee;
+      --ink: #26382d;
+      --muted: #687568;
+      --green: #456b4c;
+      --deep: #294a35;
+      --sage: #dce5d3;
+      --line: #d8ddca;
+      --gold: #b58b50;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 88% 8%, rgba(190, 205, 166, .30), transparent 28rem),
+        var(--cream);
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header { padding: 24px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; letter-spacing: .02em; }
+    .brand span { color: var(--green); }
+    nav { display: flex; gap: 26px; color: var(--muted); font-size: .92rem; }
+    nav a:hover { color: var(--deep); }
+    .hero {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 54px;
+      padding: 64px 0 86px;
+    }
+    .eyebrow {
+      color: var(--green); text-transform: uppercase; letter-spacing: .18em;
+      font-size: .74rem; font-weight: 700;
+    }
+    h1 {
+      font: 500 clamp(2.8rem, 6vw, 5.25rem)/1.04 Georgia, "Times New Roman", serif;
+      letter-spacing: -.045em; margin: 18px 0 20px;
+    }
+    h1 em { color: var(--green); font-style: italic; }
+    .intro { max-width: 560px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 19px; border-radius: 999px; font-size: .9rem; font-weight: 650;
+      border: 1px solid var(--green); transition: .2s ease;
+    }
+    .btn.primary { background: var(--green); color: #fffdf4; }
+    .btn.primary:hover { background: var(--deep); transform: translateY(-2px); }
+    .btn.secondary { color: var(--green); }
+    .btn.secondary:hover { background: var(--sage); }
+    .art {
+      min-height: 400px; position: relative; overflow: hidden; border-radius: 48% 48% 18px 18px;
+      background: linear-gradient(155deg, #dce7d2, #a9c09f 60%, #829d7b);
+      box-shadow: 0 24px 60px rgba(48, 76, 51, .13);
+      isolation: isolate;
+    }
+    .art::before, .art::after {
+      content: ""; position: absolute; bottom: -8%; width: 13px; height: 120%;
+      border-radius: 99px; background: rgba(49, 91, 58, .78); transform-origin: bottom;
+    }
+    .art::before { left: 28%; transform: rotate(7deg); box-shadow: 48px 8px 0 -3px rgba(49,91,58,.6), 100px -12px 0 -2px rgba(49,91,58,.55); }
+    .art::after { right: 22%; transform: rotate(-8deg); box-shadow: -60px 12px 0 -3px rgba(49,91,58,.55), -112px -8px 0 -2px rgba(49,91,58,.45); }
+    .leaf {
+      position: absolute; width: 105px; height: 35px; border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, #6f936b, #355d40); opacity: .9;
+      transform-origin: left center;
+    }
+    .l1 { top: 22%; left: 19%; transform: rotate(25deg); }
+    .l2 { top: 38%; left: 30%; transform: rotate(-25deg) scaleX(-1); }
+    .l3 { top: 18%; right: 15%; transform: rotate(155deg); }
+    .l4 { top: 48%; right: 24%; transform: rotate(195deg) scaleX(-1); }
+    .l5 { top: 63%; left: 12%; transform: rotate(5deg); width: 130px; }
+    .art-note {
+      position: absolute; z-index: 2; bottom: 22px; left: 22px; right: 22px;
+      padding: 14px 17px; border: 1px solid rgba(255,255,255,.55);
+      background: rgba(250, 248, 237, .78); backdrop-filter: blur(8px);
+      border-radius: 14px; color: var(--deep); font: italic 1.05rem Georgia, serif;
+    }
+    section { padding: 74px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    h2 { margin: 8px 0 0; font: 500 clamp(2rem, 4vw, 3rem)/1.1 Georgia, serif; letter-spacing: -.03em; }
+    .section-desc { max-width: 390px; color: var(--muted); margin: 0; font-size: .95rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel {
+      background: rgba(251, 248, 238, .82); border: 1px solid var(--line);
+      border-radius: 18px; padding: 28px;
+    }
+    .panel h3 { margin: 0 0 10px; font: 600 1.35rem Georgia, serif; }
+    .panel p { margin: 0; color: var(--muted); }
+    .details { display: grid; gap: 14px; }
+    .detail { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .detail:last-child { border: 0; padding-bottom: 0; }
+    .detail span:first-child { color: var(--muted); font-size: .9rem; }
+    .detail strong { text-align: right; font-weight: 650; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill {
+      min-height: 145px; padding: 22px; border-radius: 16px;
+      background: var(--sage); border: 1px solid #cbd8c3;
+    }
+    .skill .number { color: var(--gold); font: italic 1.1rem Georgia, serif; }
+    .skill h3 { margin: 12px 0 5px; font: 600 1.2rem Georgia, serif; }
+    .skill p { margin: 0; color: #637363; font-size: .9rem; }
+    .note { margin-top: 18px; color: var(--muted); font-size: .88rem; }
+    .contact {
+      background: var(--deep); color: #f7f2e3; border-radius: 24px; padding: 42px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .contact h2 { margin-bottom: 10px; }
+    .contact p { color: #d5dfd0; margin: 0; }
+    .contact .btn { border-color: #e5e8d8; color: var(--deep); background: #f5f0df; white-space: nowrap; }
+    footer { padding: 28px 0 36px; color: var(--muted); font-size: .83rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      nav { gap: 18px; flex-wrap: wrap; }
+      .hero { grid-template-columns: 1fr; padding: 50px 0 64px; gap: 34px; }
+      .art { min-height: 330px; max-width: 520px; width: 100%; margin: auto; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 14px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr; }
+      .skill { min-height: auto; }
+      .contact { align-items: flex-start; flex-direction: column; padding: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <div class="nav">
+      <a class="brand" href="#home">Harshith<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" id="home">
+      <div>
+        <div class="eyebrow">Student portfolio · CSE Core</div>
+        <h1>A. Harshith<br><em>Roshan Reddy</em></h1>
+        <p class="intro">A curious learner exploring the world of computer science, technology and creative problem-solving. Growing one idea, one experiment and one line of code at a time.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#about">Explore my portfolio</a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="art" aria-label="Stylised bamboo forest illustration">
+        <span class="leaf l1"></span><span class="leaf l2"></span>
+        <span class="leaf l3"></span><span class="leaf l4"></span><span class="leaf l5"></span>
+        <div class="art-note">“Stay grounded. Keep growing.”</div>
+      </div>
+    </section>
+
+    <section class="shell" id="about">
+      <div class="section-head">
+        <div><div class="eyebrow">A little introduction</div><h2>About me</h2></div>
+        <p class="section-desc">A simple space to share my academic journey, interests and the skills I’m building along the way.</p>
+      </div>
+      <div class="about-grid">
+        <article class="panel">
+          <h3>Learning with curiosity</h3>
+          <p>I’m a Computer Science student interested in understanding how technology works and how it can be used to create useful things. I enjoy learning, exploring new concepts and improving through practice.</p>
+        </article>
+        <article class="panel" id="education">
+          <h3>Education & details</h3>
+          <div class="details">
+            <div class="detail"><span>Name</span><strong>A. Harshith Roshan Reddy</strong></div>
+            <div class="detail"><span>Registration No.</span><strong>261FA04E94</strong></div>
+            <div class="detail"><span>Programme</span><strong>B.Tech · CSE (Core)</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell" id="skills">
+      <div class="section-head">
+        <div><div class="eyebrow">What I’m building</div><h2>Skills & interests</h2></div>
+        <p class="section-desc">A growing collection of capabilities and areas I’m exploring.</p>
+      </div>
+      <div class="skills">
+        <article class="skill"><div class="number">01</div><h3>Programming</h3><p>Add your programming languages and tools here.</p></article>
+        <article class="skill"><div class="number">02</div><h3>Web Development</h3><p>Add the web technologies you know or are learning.</p></article>
+        <article class="skill"><div class="number">03</div><h3>Technology & Robotics</h3><p>Exploring how ideas become practical solutions.</p></article>
+      </div>
+      <p class="note">Tip: Replace the skill descriptions with your actual skills and proficiency levels before publishing.</p>
+    </section>
+
+    <section class="shell" id="contact">
+      <div class="contact">
+        <div>
+          <div class="eyebrow" style="color:#c9d8bd">Let’s connect</div>
+          <h2>Thanks for stopping by.</h2>
+          <p>Interested in collaborating, learning or sharing ideas? Feel free to reach out.</p>
+        </div>
+        <!-- Replace the email address below with your preferred contact email. -->
+        <a class="btn" href="mailto:your.email@example.com">Contact me ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div class="footer-inner">
+      <span>© 2026 A. Harshith Roshan Reddy</span>
+      <span>Designed with a little calm and a lot of curiosity.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,968 +3,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NISWITH SAI | FUTURE 2030</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+<meta name="theme-color" content="#070b18">
+<title>Niswith Sai | Personal Portfolio</title>
 <style>
-:root{
- --bg:#040711;
- --panel:rgba(13,25,48,.68);
- --cyan:#00eeff;
- --blue:#377dff;
- --purple:#a855f7;
- --white:#effaff;
- --muted:#91a7c3;
-}
-
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
-
-html{scroll-behavior:smooth}
-
-body{
- background:var(--bg);
- color:var(--white);
- font-family:Inter,sans-serif;
- overflow-x:hidden;
-}
-
-a{text-decoration:none;color:inherit}
-
-#universe{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- z-index:-5;
-}
-
-.ambient{
- position:fixed;
- width:450px;
- height:450px;
- border-radius:50%;
- filter:blur(150px);
- opacity:.15;
- pointer-events:none;
- z-index:-4;
-}
-
-.ambient.one{
- background:var(--cyan);
- top:5%;
- left:-200px;
-}
-
-.ambient.two{
- background:var(--purple);
- bottom:0;
- right:-200px;
-}
-
-body:before{
- content:"";
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:5;
- opacity:.2;
- background:repeating-linear-gradient(
- transparent 0px,
- rgba(0,238,255,.04) 1px,
- transparent 2px,
- transparent 5px
- );
-}
-
-header{
- position:fixed;
- top:0;
- width:100%;
- padding:18px 7%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- z-index:100;
- background:rgba(4,7,17,.78);
- backdrop-filter:blur(22px);
- border-bottom:1px solid rgba(0,238,255,.15);
-}
-
-.logo{
- font-family:Orbitron,sans-serif;
- font-size:23px;
- font-weight:900;
- letter-spacing:3px;
- color:var(--cyan);
- text-shadow:0 0 20px var(--cyan);
-}
-
-.logo span{color:white}
-
-nav{
- display:flex;
- gap:26px;
-}
-
-nav a{
- font-size:11px;
- letter-spacing:2px;
- color:#b5c7da;
- transition:.3s;
-}
-
-nav a:hover{color:var(--cyan)}
-
-.system{
- font-size:10px;
- color:#00ffab;
- letter-spacing:2px;
-}
-
-.system i{
- display:inline-block;
- width:7px;
- height:7px;
- background:#00ffab;
- border-radius:50%;
- box-shadow:0 0 12px #00ffab;
- margin-right:7px;
-}
-
-section{
- min-height:100vh;
- padding:130px 10% 80px;
- position:relative;
-}
-
-.eyebrow{
- color:var(--cyan);
- font-family:Orbitron,sans-serif;
- font-size:10px;
- letter-spacing:5px;
- margin-bottom:22px;
-}
-
-.heading{
- font-family:Orbitron,sans-serif;
- font-size:clamp(25px,4vw,40px);
- text-align:center;
- margin-bottom:60px;
-}
-
-.heading span{color:var(--cyan)}
-
-.heading:after{
- content:"";
- display:block;
- width:80px;
- height:2px;
- background:var(--cyan);
- box-shadow:0 0 15px var(--cyan);
- margin:18px auto;
-}
-
-/* HERO */
-
-.home{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:50px;
-}
-
-.hero-text{max-width:650px}
-
-.hero-text h1{
- font-family:Orbitron,sans-serif;
- font-size:clamp(38px,7vw,82px);
- line-height:1.2;
- letter-spacing:-3px;
-}
-
-.hero-text h1 span{
- background:linear-gradient(90deg,#00eeff,#527aff,#bc68ff);
- background-clip:text;
- -webkit-background-clip:text;
- color:transparent;
- filter:drop-shadow(0 0 15px rgba(0,238,255,.4));
-}
-
-.hero-text h2{
- color:#a9c3e5;
- font-size:20px;
- font-weight:400;
- margin:22px 0;
- letter-spacing:3px;
-}
-
-.hero-text p{
- color:var(--muted);
- font-size:16px;
- line-height:2;
- max-width:560px;
- margin-bottom:30px;
-}
-
-.live{
- display:inline-flex;
- align-items:center;
- gap:10px;
- padding:10px 16px;
- border:1px solid rgba(0,238,255,.3);
- border-radius:30px;
- font-size:10px;
- letter-spacing:2px;
- color:var(--cyan);
- margin-bottom:25px;
-}
-
-.live b{
- width:7px;
- height:7px;
- border-radius:50%;
- background:#00ffab;
- box-shadow:0 0 12px #00ffab;
-}
-
-.actions{
- display:flex;
- gap:15px;
- flex-wrap:wrap;
-}
-
-.btn{
- padding:15px 25px;
- border:1px solid var(--cyan);
- color:var(--cyan);
- font-family:Orbitron,sans-serif;
- font-size:10px;
- letter-spacing:2px;
- transition:.3s;
-}
-
-.btn.primary{
- background:var(--cyan);
- color:#03101b;
-}
-
-.btn:hover{
- box-shadow:0 0 30px var(--cyan);
- transform:translateY(-4px);
-}
-
-/* 3D HOLOGRAM */
-
-.holo{
- width:350px;
- height:350px;
- flex-shrink:0;
- position:relative;
- display:grid;
- place-items:center;
- perspective:1000px;
-}
-
-.orbit{
- position:absolute;
- border:1px solid rgba(0,238,255,.55);
- border-radius:50%;
- box-shadow:0 0 15px rgba(0,238,255,.15);
-}
-
-.o1{
- width:100%;
- height:100%;
- border-style:dashed;
- animation:rotate 20s linear infinite;
-}
-
-.o2{
- width:82%;
- height:82%;
- border-color:var(--purple);
- border-style:dotted;
- animation:rotate 15s linear infinite reverse;
-}
-
-.o3{
- width:65%;
- height:65%;
- border-width:3px;
- border-left-color:transparent;
- border-right-color:var(--purple);
- animation:rotate 8s linear infinite;
-}
-
-@keyframes rotate{to{transform:rotate(360deg)}}
-
-.core{
- width:175px;
- height:175px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:radial-gradient(circle at 35% 30%,#1b6c92,#10112d 65%,#030711);
- border:2px solid var(--cyan);
- box-shadow:0 0 30px var(--cyan),inset 0 0 30px #126cba;
- font-family:Orbitron,sans-serif;
- font-size:50px;
- font-weight:900;
- color:var(--cyan);
- text-shadow:0 0 20px var(--cyan);
- animation:levitate 4s ease-in-out infinite;
-}
-
-@keyframes levitate{
- 50%{transform:translateY(-15px)}
-}
-
-.holo-label{
- position:absolute;
- bottom:-35px;
- font-family:Orbitron;
- font-size:9px;
- letter-spacing:4px;
- color:var(--cyan);
-}
-
-/* DASHBOARD */
-
-.dashboard{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:18px;
- max-width:900px;
- margin:55px auto 0;
-}
-
-.stat{
- padding:20px;
- border:1px solid rgba(0,238,255,.15);
- background:rgba(8,24,45,.5);
- text-align:center;
-}
-
-.stat h3{
- color:var(--cyan);
- font-family:Orbitron;
- font-size:23px;
- margin-bottom:7px;
-}
-
-.stat p{
- color:var(--muted);
- font-size:11px;
- letter-spacing:2px;
-}
-
-/* GLASS PANELS */
-
-.glass{
- background:var(--panel);
- border:1px solid rgba(0,238,255,.18);
- border-radius:12px;
- padding:30px;
- backdrop-filter:blur(20px);
- transition:.4s;
-}
-
-.glass:hover{
- border-color:var(--cyan);
- box-shadow:0 0 30px rgba(0,238,255,.12);
- transform:translateY(-7px);
-}
-
-/* ABOUT */
-
-.about-content{
- max-width:850px;
- margin:auto;
- text-align:center;
-}
-
-.about-content p{
- color:var(--muted);
- line-height:2.1;
- font-size:17px;
-}
-
-/* EDUCATION */
-
-.timeline{
- max-width:750px;
- margin:auto;
- border-left:2px solid var(--cyan);
- padding-left:35px;
-}
-
-.timeline .glass{
- margin-bottom:25px;
- position:relative;
-}
-
-.timeline .glass:before{
- content:"";
- position:absolute;
- left:-43px;
- top:30px;
- width:13px;
- height:13px;
- background:var(--cyan);
- border-radius:50%;
- box-shadow:0 0 20px var(--cyan);
-}
-
-.timeline h3{
- font-family:Orbitron;
- color:var(--cyan);
- font-size:15px;
- margin-bottom:12px;
-}
-
-.timeline p{
- color:var(--muted);
- line-height:1.8;
-}
-
-/* SKILLS */
-
-.skills{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:20px;
-}
-
-.skill-icon{
- font-size:32px;
- margin-bottom:18px;
-}
-
-.skill h3{
- font-family:Orbitron;
- font-size:13px;
- margin-bottom:10px;
-}
-
-.skill p{
- color:var(--muted);
- font-size:13px;
-}
-
-.bar{
- height:5px;
- background:#1c2c46;
- margin-top:20px;
- border-radius:10px;
- overflow:hidden;
-}
-
-.fill{
- width:0;
- height:100%;
- background:linear-gradient(90deg,var(--blue),var(--cyan));
- box-shadow:0 0 15px var(--cyan);
- transition:width 1.5s ease;
-}
-
-/* PROJECTS */
-
-.projects{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:25px;
-}
-
-.project-number{
- font-family:Orbitron;
- font-size:38px;
- color:rgba(0,238,255,.3);
- margin-bottom:20px;
-}
-
-.project h3{
- font-family:Orbitron;
- font-size:14px;
- color:var(--cyan);
- margin-bottom:15px;
-}
-
-.project p{
- color:var(--muted);
- line-height:1.8;
- font-size:14px;
-}
-
-/* AI ASSISTANT */
-
-.ai-box{
- max-width:700px;
- margin:auto;
- text-align:center;
- border:1px solid rgba(168,85,247,.5);
- background:rgba(60,25,100,.13);
- padding:35px;
- border-radius:15px;
- box-shadow:0 0 35px rgba(168,85,247,.1);
-}
-
-.ai-box h3{
- font-family:Orbitron;
- color:#c48bff;
- margin-bottom:20px;
-}
-
-.ai-box p{
- color:var(--muted);
- line-height:1.8;
- margin-bottom:25px;
-}
-
-.ai-answer{
- min-height:30px;
- color:var(--cyan);
- margin-top:20px;
- font-size:14px;
-}
-
-/* CONTACT */
-
-.contact{text-align:center}
-
-.contact p{
- color:var(--muted);
- margin-bottom:30px;
- font-size:17px;
-}
-
-.clock{
- color:var(--cyan);
- font-family:Orbitron;
- font-size:17px;
- letter-spacing:3px;
- margin-top:30px;
-}
-
-footer{
- padding:30px;
- text-align:center;
- border-top:1px solid rgba(0,238,255,.15);
- color:#7186a1;
- font-size:11px;
- letter-spacing:3px;
-}
-
-footer span{color:var(--cyan)}
-
-@media(max-width:850px){
- header{
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:15px;
- }
- nav{
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:13px;
- }
- nav a{font-size:9px}
- .system{display:none}
- section{padding:145px 7% 70px}
- .home{
-  flex-direction:column-reverse;
-  text-align:center;
-  justify-content:center;
- }
- .hero-text p{margin-left:auto;margin-right:auto}
- .actions{justify-content:center}
- .holo{width:260px;height:260px}
- .core{width:130px;height:130px;font-size:40px}
- .dashboard{grid-template-columns:1fr}
-}
+:root{--bg:#070b18;--panel:rgba(15,25,49,.72);--cyan:#55f6ff;--purple:#a78bfa;--pink:#ff63c3;--text:#edf7ff;--muted:#9eb0ca}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none}
+a,button{color:inherit}
+a{text-decoration:none}
+button{font:inherit}
+#universe{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 15% 20%,rgba(85,246,255,.13),transparent 28%),radial-gradient(circle at 85% 75%,rgba(167,139,250,.15),transparent 30%),linear-gradient(120deg,#070b18,#0b1024 55%,#080b19)}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(85,246,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(85,246,255,.12) 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.cursor-dot,.cursor-ring,.mouse-light{position:fixed;pointer-events:none;z-index:1000;transform:translate(-50%,-50%)}
+.cursor-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.cursor-ring{width:32px;height:32px;border:1px solid rgba(85,246,255,.7);border-radius:50%;transition:width .2s,height .2s,border-color .2s}
+.cursor-ring.hover{width:52px;height:52px;border-color:var(--pink)}
+.mouse-light{width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(85,246,255,.09),transparent 68%);z-index:-1}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 7%;background:rgba(7,11,24,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(85,246,255,.13)}
+.logo{font-weight:800;letter-spacing:2px;color:var(--cyan);font-size:1.05rem}
+.nav-links{display:flex;gap:25px}
+.nav-links a{font-size:.85rem;color:var(--muted);transition:.25s}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;border:1px solid #35516b;border-radius:8px;color:var(--cyan);padding:7px 11px}
+section{padding:110px 8%;max-width:1400px;margin:auto}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;padding-top:130px}
+.eyebrow{color:var(--cyan);letter-spacing:4px;text-transform:uppercase;font-size:.76rem;margin-bottom:20px}
+h1{font-size:clamp(3rem,7vw,6.3rem);line-height:.98;letter-spacing:-4px;margin-bottom:24px}
+.gradient{background:linear-gradient(90deg,var(--cyan),#b9a5ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.section-intro{color:var(--muted);line-height:1.8;max-width:650px}
+.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;border:1px solid var(--cyan);color:var(--cyan);background:rgba(85,246,255,.07);font-weight:700;transition:.25s;cursor:none}
+.btn.primary{background:linear-gradient(100deg,#38dbe8,#8b83ff);color:#07101c;border:0}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 28px rgba(85,246,255,.25)}
+.holo-wrap{display:grid;place-items:center;min-height:390px;position:relative}
+.holo{width:min(310px,70vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;border:1px solid rgba(85,246,255,.7);box-shadow:0 0 45px rgba(85,246,255,.18),inset 0 0 45px rgba(85,246,255,.12);animation:float 5s ease-in-out infinite}
+.holo:before,.holo:after{content:"";position:absolute;inset:-24px;border:1px dashed rgba(167,139,250,.65);border-radius:50%;animation:spin 24s linear infinite}
+.holo:after{inset:-48px;border-color:rgba(255,99,195,.35);animation-direction:reverse;animation-duration:32s}
+.holo-core{width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e4ffff,#56dce9 18%,#6356b9 55%,#10152e 75%);box-shadow:0 0 70px rgba(85,246,255,.45);display:grid;place-items:center;color:#07101c;font-size:3rem;font-weight:900}
+.orbit-label{position:absolute;bottom:2%;right:0;color:var(--cyan);font-size:.72rem;letter-spacing:2px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-14px)}}
+.section-head{margin-bottom:38px}
+.section-head h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:12px}
+.section-head p{color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.glass{background:var(--panel);border:1px solid rgba(85,246,255,.17);border-radius:18px;padding:26px;backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.18);transition:border-color .25s,box-shadow .25s;transform-style:preserve-3d}
+.glass:hover{border-color:rgba(85,246,255,.55);box-shadow:0 18px 45px rgba(40,190,220,.12)}
+.card-icon{font-size:1.7rem;margin-bottom:17px}
+.glass h3{margin-bottom:10px;font-size:1.15rem}
+.glass p{color:var(--muted);font-size:.93rem;line-height:1.7}
+.skill{margin:20px 0}
+.skill-top{display:flex;justify-content:space-between;color:#dceeff;font-size:.9rem;margin-bottom:9px}
+.track{height:7px;background:#1a2942;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));border-radius:20px;transition:width 1.5s ease}
+.timeline{border-left:1px solid rgba(85,246,255,.5);padding-left:25px;margin-left:8px}
+.timeline-item{position:relative;margin:0 0 26px}
+.timeline-item:before{content:"";position:absolute;left:-31px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
+.timeline-item small{color:var(--cyan);letter-spacing:1px}
+.timeline-item h3{margin:7px 0}
+.project-tag{display:inline-block;margin-top:15px;padding:6px 10px;border-radius:20px;color:var(--cyan);border:1px solid rgba(85,246,255,.3);font-size:.72rem}
+.ai-panel{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:20px}
+.ai-panel input{min-width:0;background:#0b1429;border:1px solid #29435e;color:white;border-radius:10px;padding:14px;outline:none}
+.ai-panel button{background:var(--cyan);border:0;border-radius:10px;padding:0 18px;color:#06101b;font-weight:800;cursor:none}
+#ai-response{margin-top:15px;min-height:48px;color:var(--muted);line-height:1.6}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact-link{display:block;color:var(--cyan);margin-top:12px;word-break:break-word}
+footer{text-align:center;padding:30px 15px;color:#7588a6;border-top:1px solid rgba(85,246,255,.12);font-size:.82rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#click-effects{position:fixed;inset:0;pointer-events:none;z-index:999}
+.ripple{position:absolute;width:12px;height:12px;border:1px solid var(--cyan);border-radius:50%;transform:translate(-50%,-50%);animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{width:90px;height:90px;opacity:0}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:140px}.hero p{margin:auto}.actions{justify-content:center}.holo-wrap{min-height:340px}.cards{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}}
+@media(max-width:600px){body{cursor:auto}.cursor-dot,.cursor-ring,.mouse-light{display:none}nav{padding:16px 5%}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:20px;background:#0b1227;flex-direction:column}.nav-links.open{display:flex}section{padding:85px 6%}.hero{min-height:auto;padding-bottom:55px}h1{letter-spacing:-2px}.cards{grid-template-columns:1fr}.btn,button{cursor:pointer}.ai-panel{grid-template-columns:1fr}.ai-panel button{padding:13px}}
+@media(hover:none),(pointer:coarse){body{cursor:auto}.cursor-dot,.cursor-ring,.mouse-light{display:none}.btn,button{cursor:pointer}}
 </style>
 </head>
-
 <body>
-
-<canvas id="universe"></canvas>
-<div class="ambient one"></div>
-<div class="ambient two"></div>
-
-<header>
- <div class="logo">NS<span>.</span></div>
-
- <nav>
-  <a href="#home">HOME</a>
-  <a href="#about">ABOUT</a>
-  <a href="#education">EDUCATION</a>
-  <a href="#skills">SKILLS</a>
-  <a href="#projects">PROJECTS</a>
-  <a href="#contact">CONTACT</a>
- </nav>
-
- <div class="system"><i></i> SYSTEM ONLINE</div>
-</header>
-
-<!-- HERO -->
-
-<section class="home" id="home">
-
- <div class="hero-text">
-
-  <div class="live">
-   <b></b> DIGITAL IDENTITY VERIFIED
-  </div>
-
-  <div class="eyebrow">WELCOME TO THE FUTURE / 2030</div>
-
-  <h1>NISWITH<br><span>SAI.</span></h1>
-
-  <h2>THE NEXT GENERATION THINKER</h2>
-
-  <p>
-   Exploring the boundaries of technology.
-   Building knowledge, developing creative ideas
-   and preparing for tomorrow's digital world.
-  </p>
-
-  <div class="actions">
-   <a href="#about" class="btn primary">EXPLORE MY WORLD ↗</a>
-   <a href="#projects" class="btn">VIEW PROJECTS</a>
-  </div>
-
+<canvas id="universe"></canvas><div class="grid-bg"></div>
+<div class="cursor-dot"></div><div class="cursor-ring"></div><div class="mouse-light"></div><div id="click-effects"></div>
+<nav><a class="logo" href="#home">NS<span class="gradient">.PORTFOLIO</span></a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button><div class="nav-links" id="navLinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+<main>
+<section class="hero" id="home">
+ <div class="reveal">
+  <div class="eyebrow">Personal portfolio</div>
+  <h1>Hi, I'm<br><span class="gradient">Niswith Sai</span></h1>
+  <p>A curious learner exploring technology, creativity and the digital future. Welcome to my personal space on the web.</p>
+  <div class="actions"><a class="btn primary" href="#projects">Explore my work ↗</a><a class="btn" href="#contact">Connect with me</a></div>
  </div>
-
- <div class="holo">
-  <div class="orbit o1"></div>
-  <div class="orbit o2"></div>
-  <div class="orbit o3"></div>
-  <div class="core">NS</div>
-  <div class="holo-label">HOLOGRAPHIC IDENTITY</div>
- </div>
-
+ <div class="holo-wrap reveal"><div class="holo"><div class="holo-core">NS</div></div><div class="orbit-label">DIGITAL IDENTITY / ONLINE</div></div>
 </section>
-
-<!-- DASHBOARD -->
-
-<div class="dashboard">
-
- <div class="stat">
-  <h3>2030</h3>
-  <p>FUTURE VISION</p>
- </div>
-
- <div class="stat">
-  <h3>∞</h3>
-  <p>LEARNING POTENTIAL</p>
- </div>
-
- <div class="stat">
-  <h3>100%</h3>
-  <p>CREATIVE MINDSET</p>
- </div>
-
-</div>
-
-<!-- ABOUT -->
-
 <section id="about">
-
- <h2 class="heading">DIGITAL <span>IDENTITY</span></h2>
-
- <div class="glass about-content">
-  <p>
-   I am <strong style="color:#00eeff">Niswith Sai</strong>,
-   a passionate technology enthusiast and learner.
-   I am interested in programming, artificial intelligence,
-   web development and modern innovations.
-   My vision is to continuously improve my abilities,
-   explore new technologies and turn imaginative ideas
-   into meaningful digital experiences.
-   I believe the future is created by those who dare to innovate.
-  </p>
- </div>
-
+ <div class="section-head reveal"><div class="eyebrow">01 // Profile</div><h2>About <span class="gradient">Me</span></h2><p>Building ideas, learning every day and looking forward to what comes next.</p></div>
+ <div class="cards"><article class="glass reveal"><div class="card-icon">✦</div><h3>Curious Mind</h3><p>I enjoy discovering how things work and learning new concepts across technology and design.</p></article><article class="glass reveal"><div class="card-icon">⌘</div><h3>Creative Thinker</h3><p>I like turning ideas into clear, useful and engaging digital experiences.</p></article><article class="glass reveal"><div class="card-icon">◎</div><h3>Future Focused</h3><p>My goal is to keep improving my skills and create work that makes a positive impact.</p></article></div>
 </section>
-
-<!-- EDUCATION -->
-
-<section id="education">
-
- <h2 class="heading">ACADEMIC <span>JOURNEY</span></h2>
-
- <div class="timeline">
-
-  <div class="glass">
-   <h3>01 / SCHOOL EDUCATION</h3>
-   <p>Completed school education.</p>
-   <p>School: Add your school name.</p>
-  </div>
-
-  <div class="glass">
-   <h3>02 / HIGHER EDUCATION</h3>
-   <p>Currently pursuing higher education.</p>
-   <p>College: Add your college name.</p>
-  </div>
-
-  <div class="glass">
-   <h3>03 / FUTURE OBJECTIVE</h3>
-   <p>Building advanced knowledge in technology,
-   programming and innovation.</p>
-  </div>
-
- </div>
-
-</section>
-
-<!-- SKILLS -->
-
 <section id="skills">
-
- <h2 class="heading">NEURAL <span>SKILL NETWORK</span></h2>
-
- <div class="skills">
-
-  <div class="glass skill">
-   <div class="skill-icon">💻</div>
-   <h3>WEB DEVELOPMENT</h3>
-   <p>HTML / CSS / Web fundamentals</p>
-   <div class="bar"><div class="fill" data-value="85"></div></div>
-  </div>
-
-  <div class="glass skill">
-   <div class="skill-icon">⚡</div>
-   <h3>PROGRAMMING</h3>
-   <p>Logical thinking and coding</p>
-   <div class="bar"><div class="fill" data-value="70"></div></div>
-  </div>
-
-  <div class="glass skill">
-   <div class="skill-icon">🤖</div>
-   <h3>ARTIFICIAL INTELLIGENCE</h3>
-   <p>AI concepts and exploration</p>
-   <div class="bar"><div class="fill" data-value="75"></div></div>
-  </div>
-
-  <div class="glass skill">
-   <div class="skill-icon">🎨</div>
-   <h3>CREATIVE DESIGN</h3>
-   <p>Creative thinking and design</p>
-   <div class="bar"><div class="fill" data-value="90"></div></div>
-  </div>
-
-  <div class="glass skill">
-   <div class="skill-icon">🧠</div>
-   <h3>PROBLEM SOLVING</h3>
-   <p>Analytical thinking</p>
-   <div class="bar"><div class="fill" data-value="80"></div></div>
-  </div>
-
-  <div class="glass skill">
-   <div class="skill-icon">🚀</div>
-   <h3>INNOVATION</h3>
-   <p>Exploring new ideas</p>
-   <div class="bar"><div class="fill" data-value="85"></div></div>
-  </div>
-
+ <div class="section-head reveal"><div class="eyebrow">02 // Capabilities</div><h2>My <span class="gradient">Skills</span></h2><p>Edit these sample skills and percentages to match your real experience.</p></div>
+ <div class="glass reveal">
+  <div class="skill"><div class="skill-top"><span>HTML & CSS</span><span>80%</span></div><div class="track"><div class="fill" data-width="80%"></div></div></div>
+  <div class="skill"><div class="skill-top"><span>JavaScript</span><span>65%</span></div><div class="track"><div class="fill" data-width="65%"></div></div></div>
+  <div class="skill"><div class="skill-top"><span>Creative Design</span><span>75%</span></div><div class="track"><div class="fill" data-width="75%"></div></div></div>
+  <div class="skill"><div class="skill-top"><span>Problem Solving</span><span>70%</span></div><div class="track"><div class="fill" data-width="70%"></div></div></div>
  </div>
-
 </section>
-
-<!-- PROJECTS -->
-
+<section id="education">
+ <div class="section-head reveal"><div class="eyebrow">03 // Journey</div><h2>My <span class="gradient">Education</span></h2><p>A snapshot of my learning journey. Replace the placeholders with your details.</p></div>
+ <div class="glass reveal timeline">
+  <div class="timeline-item"><small>YOUR SCHOOL YEARS</small><h3>School Education</h3><p>Add your school name, location and years of study here.</p></div>
+  <div class="timeline-item"><small>CURRENT / RECENT</small><h3>College Education</h3><p>Add your college name, course and expected graduation year here.</p></div>
+ </div>
+</section>
 <section id="projects">
-
- <h2 class="heading">DIGITAL <span>CREATIONS</span></h2>
-
- <div class="projects">
-
-  <div class="glass project">
-   <div class="project-number">01</div>
-   <h3>FUTURE PORTFOLIO</h3>
-   <p>A futuristic digital identity showcasing my profile and abilities.</p>
-  </div>
-
-  <div class="glass project">
-   <div class="project-number">02</div>
-   <h3>AI EXPLORATION</h3>
-   <p>Learning intelligent systems and emerging AI technologies.</p>
-  </div>
-
-  <div class="glass project">
-   <div class="project-number">03</div>
-   <h3>WEB INNOVATION</h3>
-   <p>Experimenting with modern website interfaces and designs.</p>
-  </div>
-
- </div>
-
+ <div class="section-head reveal"><div class="eyebrow">04 // Selected work</div><h2>Featured <span class="gradient">Projects</span></h2><p>A place to showcase the projects and experiments you are proud of.</p></div>
+ <div class="cards"><article class="glass reveal"><div class="card-icon">◈</div><h3>Personal Portfolio</h3><p>A futuristic website introducing my interests, skills and work.</p><span class="project-tag">WEB DESIGN</span></article><article class="glass reveal"><div class="card-icon">▦</div><h3>Data Visualisation</h3><p>Presenting information through clear charts, graphs and visual stories.</p><span class="project-tag">CREATIVITY</span></article><article class="glass reveal"><div class="card-icon">⌁</div><h3>Future Concept</h3><p>Add a short description of another project, experiment or achievement.</p><span class="project-tag">EXPERIMENT</span></article></div>
+ <div class="glass reveal" style="margin-top:22px"><h3>Mini AI-style interface</h3><p>Try a sample prompt. This is a local demo with preset replies, not a connected AI service.</p><div class="ai-panel"><input id="aiInput" placeholder="Ask: What are your goals?" aria-label="Ask a sample question"><button id="aiButton">Send ↗</button></div><div id="ai-response">Awaiting your prompt…</div></div>
 </section>
-
-<!-- AI ASSISTANT -->
-
-<section id="assistant">
-
- <h2 class="heading">PERSONAL <span>AI INTERFACE</span></h2>
-
- <div class="ai-box">
-  <h3>◈ NS INTELLIGENCE CORE</h3>
-  <p>
-   Welcome to the digital universe of Niswith Sai.
-   Select a command to explore this portfolio.
-  </p>
-
-  <div class="actions" style="justify-content:center">
-   <button class="btn" onclick="ask('about')">WHO IS NISWITH?</button>
-   <button class="btn" onclick="ask('skills')">SHOW SKILLS</button>
-   <button class="btn" onclick="ask('future')">FUTURE VISION</button>
-  </div>
-
-  <div class="ai-answer" id="answer">
-   SYSTEM READY. AWAITING YOUR COMMAND...
-  </div>
- </div>
-
+<section id="contact">
+ <div class="section-head reveal"><div class="eyebrow">05 // Get in touch</div><h2>Let's <span class="gradient">Connect</span></h2><p>Have an idea, question or opportunity? Feel free to reach out.</p></div>
+ <div class="contact-grid"><div class="glass reveal"><div class="card-icon">✉</div><h3>Email</h3><p>Replace this sample address with your email.</p><a class="contact-link" href="mailto:your-email@example.com">your-email@example.com</a></div><div class="glass reveal"><div class="card-icon">⌖</div><h3>Social / Location</h3><p>Add your preferred social profile or general location here.</p><a class="contact-link" href="#home">Back to top ↑</a></div></div>
 </section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-
- <h2 class="heading">CONNECT TO <span>THE FUTURE</span></h2>
-
- <p>Have an idea? Let's create something extraordinary.</p>
-
- <a href="mailto:your-email@example.com" class="btn primary">
-  INITIATE CONNECTION ↗
- </a>
-
- <div class="clock" id="clock">00:00:00</div>
-
- <p style="font-size:10px;margin-top:10px">
-  LOCAL SYSTEM TIME
- </p>
-
-</section>
-
-<footer>
- NEXUS 2030 // <span>NISWITH SAI</span> // DIGITAL IDENTITY
-</footer>
-
+</main>
+<footer>© <span id="year"></span> Niswith Sai · Designed with creativity.</footer>
 <script>
+const $=(s)=>document.querySelector(s);
+$('#year').textContent=new Date().getFullYear();
+$('#menuBtn').addEventListener('click',()=>$('#navLinks').classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('open')));
 
-// PARTICLE UNIVERSE
+// Custom desktop cursor, trailing ring and click pulse
+const dot=$('.cursor-dot'),ring=$('.cursor-ring'),light=$('.mouse-light');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';light.style.left=mx+'px';light.style.top=my+'px'});
+function cursorLoop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(cursorLoop)}cursorLoop();
+document.querySelectorAll('a,button,.glass,input').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('hover'));el.addEventListener('mouseleave',()=>ring.classList.remove('hover'))});
+addEventListener('click',e=>{if(matchMedia('(pointer:coarse)').matches)return;const r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';$('#click-effects').appendChild(r);setTimeout(()=>r.remove(),700)});
 
-const canvas=document.getElementById("universe");
-const ctx=canvas.getContext("2d");
+// Gentle 3D card tilt
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.glass').forEach(card=>{card.addEventListener('mousemove',e=>{const b=card.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;card.style.transform=`perspective(900px) rotateX(${-y*4}deg) rotateY(${x*5}deg) translateY(-3px)`});card.addEventListener('mouseleave',()=>card.style.transform='')})}
 
-let particles=[];
+// Scroll reveal and animated skill meters
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');entry.target.querySelectorAll?.('.fill').forEach(bar=>bar.style.width=bar.dataset.width);observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const skillObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.width=entry.target.dataset.width;skillObserver.unobserve(entry.target)}}),{threshold:.3});
+document.querySelectorAll('.fill').forEach(el=>skillObserver.observe(el));
 
-function setup(){
- canvas.width=innerWidth;
- canvas.height=innerHeight;
+// Local sample responses only; no external AI connection
+$('#aiButton').addEventListener('click',()=>{const q=$('#aiInput').value.trim().toLowerCase();let answer='Thanks for exploring my portfolio! Add your own project details and goals to personalise this demo.';if(!q)answer='Type a question first.';else if(q.includes('goal'))answer='My goal is to keep learning, build useful projects and grow through new challenges.';else if(q.includes('skill'))answer='I am developing my web, creative and problem-solving skills. See the Skills section for sample levels.';else if(q.includes('project'))answer='Visit the Featured Projects section to explore sample work and add your own projects.';$('#ai-response').textContent=answer});
+$('#aiInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#aiButton').click()});
 
- particles=Array.from({length:130},()=>({
-  x:Math.random()*canvas.width,
-  y:Math.random()*canvas.height,
-  s:Math.random()*2+.4,
-  v:Math.random()*.35+.1
- }));
-}
-
-function render(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
-
- particles.forEach(p=>{
-  ctx.fillStyle="#00eeff";
-  ctx.shadowBlur=10;
-  ctx.shadowColor="#00eeff";
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,p.s,0,Math.PI*2);
-  ctx.fill();
-
-  p.y-=p.v;
-
-  if(p.y<0){
-   p.y=canvas.height;
-   p.x=Math.random()*canvas.width;
-  }
- });
-
- requestAnimationFrame(render);
-}
-
-window.addEventListener("resize",setup);
-setup();
-render();
-
-// SKILL ANIMATION
-
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.style.width=entry.target.dataset.value+"%";
-   observer.unobserve(entry.target);
-  }
- });
-},{threshold:.3});
-
-document.querySelectorAll(".fill").forEach(el=>{
- observer.observe(el);
-});
-
-// DIGITAL CLOCK
-
-function updateClock(){
- document.getElementById("clock").textContent=
- new Intl.DateTimeFormat("en-IN",{
-  timeZone:"Asia/Kolkata",
-  hour:"2-digit",
-  minute:"2-digit",
-  second:"2-digit",
-  hour12:false
- }).format(new Date());
-}
-
-setInterval(updateClock,1000);
-updateClock();
-
-// AI INTERFACE
-
-function ask(command){
-
- const answer=document.getElementById("answer");
-
- const responses={
-  about:"IDENTITY FOUND: NISWITH SAI. A CREATIVE TECHNOLOGY ENTHUSIAST.",
-  skills:"SKILL NETWORK: WEB DEVELOPMENT, PROGRAMMING, AI EXPLORATION AND CREATIVE THINKING.",
-  future:"FUTURE VISION: LEARN MORE, INNOVATE MORE AND BUILD A BETTER DIGITAL WORLD."
- };
-
- answer.textContent="PROCESSING COMMAND...";
-
- setTimeout(()=>{
-  answer.textContent=responses[command];
- },500);
-}
-
-// NAVIGATION
-
-document.querySelectorAll("nav a").forEach(link=>{
- link.addEventListener("click",e=>{
-  const target=document.querySelector(link.getAttribute("href"));
-  if(target){
-   e.preventDefault();
-   target.scrollIntoView({behavior:"smooth"});
-  }
- });
-});
-
+// Animated star particles
+const canvas=$('#universe'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(130,Math.floor(innerWidth/9))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,v:Math.random()*.35+.08,a:Math.random()*.7+.2}))}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.y-=s.v;if(s.y<0){s.y=innerHeight;s.x=Math.random()*innerWidth}ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(151,226,255,${s.a})`;ctx.fill()});requestAnimationFrame(animate)}
+addEventListener('resize',resize);resize();animate();
 </script>
-
 </body>
 </html>

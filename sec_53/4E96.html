@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Student portfolio of Jadda Venkata Sai Praneeth Kumar, B.Tech student and aspiring software developer.">
+  <title>Praneeth | Student Portfolio</title>
+  <style>
+    :root {
+      --bg: #080b14; --surface: rgba(18, 24, 42, .78); --surface-2: #11182a;
+      --text: #f4f7ff; --muted: #aab5cc; --line: rgba(160,180,255,.16);
+      --blue: #52a7ff; --purple: #a879ff; --cyan: #66e5ff;
+      --shadow: 0 20px 60px rgba(0,0,0,.28); --header: rgba(8,11,20,.78);
+    }
+    body.light {
+      --bg: #f4f7ff; --surface: rgba(255,255,255,.82); --surface-2: #fff;
+      --text: #11182a; --muted: #526078; --line: rgba(42,68,120,.16);
+      --shadow: 0 18px 50px rgba(36,57,100,.10); --header: rgba(244,247,255,.84);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      min-height: 100vh; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65; overflow-x: hidden; transition: background .3s, color .3s;
+    }
+    body::before, body::after { content:""; position: fixed; z-index:-1; width: 420px; height:420px; border-radius:50%; filter:blur(100px); opacity:.16; pointer-events:none; }
+    body::before { background:#315dff; top:-170px; left:-160px; }
+    body::after { background:#8a3dff; right:-180px; bottom:-180px; }
+    a { color:inherit; text-decoration:none; }
+    button, input, textarea { font:inherit; }
+    button { cursor:pointer; }
+    .container { width:min(1120px, calc(100% - 40px)); margin:auto; }
+    .topbar { position:sticky; top:0; z-index:100; background:var(--header); backdrop-filter:blur(18px); border-bottom:1px solid var(--line); }
+    .nav { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-size:1.12rem; font-weight:850; letter-spacing:-.04em; }
+    .brand span { color:var(--blue); }
+    .nav-links { display:flex; align-items:center; gap:23px; list-style:none; }
+    .nav-links a { color:var(--muted); font-size:.88rem; font-weight:650; transition:.2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--blue); }
+    .nav-actions { display:flex; gap:9px; align-items:center; }
+    .icon-btn, .menu-btn { width:40px; height:40px; border:1px solid var(--line); color:var(--text); background:var(--surface); border-radius:12px; display:grid; place-items:center; }
+    .menu-btn { display:none; font-size:1.2rem; }
+    .hero { min-height:calc(100vh - 74px); display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:55px; padding:75px 0 90px; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.18em; font-size:.76rem; font-weight:800; }
+    h1 { font-size:clamp(2.8rem, 7vw, 5.7rem); line-height:1.04; letter-spacing:-.065em; margin:17px 0 18px; }
+    .gradient-text { background:linear-gradient(100deg,var(--blue),var(--purple)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero p { max-width:610px; color:var(--muted); font-size:1.08rem; }
+    .typing-line { margin-top:18px; min-height:32px; font-size:1.12rem; font-weight:750; }
+    .cursor { color:var(--cyan); animation:blink .8s infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    .hero-buttons { display:flex; gap:13px; flex-wrap:wrap; margin-top:30px; }
+    .btn { border:1px solid transparent; padding:12px 19px; border-radius:13px; display:inline-flex; align-items:center; justify-content:center; gap:9px; font-weight:750; font-size:.92rem; transition:transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform:translateY(-3px); }
+    .btn-primary { color:white; background:linear-gradient(110deg,#287fe9,#8554e9); box-shadow:0 10px 28px rgba(67,111,255,.25); }
+    .btn-outline { border-color:var(--line); background:var(--surface); color:var(--text); }
+    .reg { display:inline-block; margin-top:25px; color:var(--muted); font-size:.86rem; border:1px solid var(--line); background:var(--surface); padding:7px 12px; border-radius:999px; }
+    .hero-visual { display:grid; place-items:center; position:relative; }
+    .profile-card { width:min(350px,100%); aspect-ratio: .88; border:1px solid rgba(130,160,255,.28); border-radius:34px; background:linear-gradient(145deg,rgba(73,122,255,.17),rgba(161,89,255,.12)),var(--surface); box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .profile-card::before { content:""; position:absolute; width:250px; height:250px; border-radius:50%; background:linear-gradient(130deg,var(--blue),var(--purple)); filter:blur(75px); opacity:.28; }
+    .avatar { position:relative; width:155px; height:155px; border-radius:50%; display:grid; place-items:center; font-size:3rem; font-weight:900; letter-spacing:-.08em; color:white; background:linear-gradient(135deg,#2b8cff,#9a5cff); border:7px solid rgba(255,255,255,.12); box-shadow:0 0 0 12px rgba(89,139,255,.08); }
+    .profile-card h2 { position:relative; margin-top:28px; font-size:1.35rem; }
+    .profile-card p { position:relative; color:var(--muted); font-size:.9rem; }
+    .float-tag { position:absolute; padding:9px 13px; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); font-size:.8rem; font-weight:750; }
+    .tag-one { top:13%; left:-8%; } .tag-two { bottom:14%; right:-7%; }
+    section { padding:88px 0; }
+    .section-head { margin-bottom:34px; }
+    .section-head .eyebrow { margin-bottom:8px; }
+    h2.section-title { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.05em; line-height:1.15; }
+    .section-desc { color:var(--muted); max-width:650px; margin-top:12px; }
+    .glass { background:var(--surface); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow); backdrop-filter:blur(14px); }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:20px; }
+    .about-copy { padding:30px; color:var(--muted); }
+    .about-copy p + p { margin-top:15px; }
+    .about-facts { padding:25px; display:grid; gap:15px; }
+    .fact { padding:15px; border-radius:15px; background:var(--surface-2); border:1px solid var(--line); }
+    .fact strong { display:block; color:var(--text); font-size:.92rem; }
+    .fact span { color:var(--muted); font-size:.85rem; }
+    .skills-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:17px; }
+    .skill { padding:21px; }
+    .skill-top { display:flex; justify-content:space-between; gap:12px; margin-bottom:12px; font-weight:750; }
+    .skill-top span:last-child { color:var(--muted); font-size:.8rem; font-weight:600; }
+    .bar { height:9px; background:rgba(130,150,190,.16); border-radius:99px; overflow:hidden; }
+    .bar span { display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--blue),var(--purple)); transition:width 1.3s cubic-bezier(.2,.8,.2,1); }
+    .timeline { border-left:2px solid var(--line); margin-left:10px; padding-left:28px; display:grid; gap:20px; }
+    .timeline-item { padding:22px 24px; position:relative; }
+    .timeline-item::before { content:""; position:absolute; left:-36px; top:27px; width:13px; height:13px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 5px rgba(82,167,255,.13); }
+    .timeline-item h3 { font-size:1.05rem; }
+    .timeline-item .meta { color:var(--cyan); font-size:.82rem; font-weight:750; margin:4px 0 7px; }
+    .timeline-item p { color:var(--muted); font-size:.91rem; }
+    .project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .project { padding:24px; transition:transform .25s,border-color .25s; }
+    .project:hover { transform:translateY(-7px); border-color:rgba(82,167,255,.55); }
+    .project-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:15px; background:linear-gradient(135deg,rgba(82,167,255,.2),rgba(168,121,255,.2)); font-size:1.4rem; margin-bottom:18px; }
+    .project h3 { margin-bottom:8px; }
+    .project p { color:var(--muted); font-size:.9rem; min-height:76px; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:17px; }
+    .chip { font-size:.72rem; padding:5px 9px; border-radius:999px; color:var(--cyan); background:rgba(82,167,255,.09); border:1px solid var(--line); }
+    .certificate-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .certificate { padding:22px; min-height:170px; display:flex; flex-direction:column; justify-content:space-between; }
+    .certificate .cert-icon { font-size:1.7rem; }
+    .certificate p { color:var(--muted); font-size:.85rem; margin-top:6px; }
+    .achievement-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .achievement { padding:23px; }
+    .achievement strong { display:block; font-size:1rem; margin:10px 0 5px; }
+    .achievement p { color:var(--muted); font-size:.87rem; }
+    .contact-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:20px; }
+    .contact-info, .contact-form { padding:27px; }
+    .contact-row { display:flex; gap:13px; align-items:center; margin:17px 0; color:var(--muted); overflow-wrap:anywhere; }
+    .contact-row b { color:var(--text); display:block; font-size:.9rem; }
+    .contact-row small { font-size:.82rem; }
+    .contact-form label { display:block; font-size:.82rem; font-weight:700; margin:0 0 7px; }
+    .field { margin-bottom:15px; }
+    input, textarea { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); color:var(--text); outline:none; }
+    input:focus, textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(82,167,255,.1); }
+    textarea { resize:vertical; min-height:125px; }
+    .form-note { color:var(--muted); font-size:.77rem; margin-top:10px; }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.84rem; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; }
+    .socials { display:flex; gap:12px; }
+    .socials a { color:var(--muted); font-weight:700; } .socials a:hover { color:var(--blue); }
+    .to-top { position:fixed; right:22px; bottom:22px; width:44px; height:44px; border:0; border-radius:14px; color:white; background:linear-gradient(135deg,#287fe9,#8554e9); box-shadow:var(--shadow); opacity:0; pointer-events:none; transform:translateY(10px); transition:.25s; z-index:90; }
+    .to-top.show { opacity:1; pointer-events:auto; transform:none; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s, transform .7s; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media (max-width:900px) {
+      .nav-links { gap:13px; } .nav-links a { font-size:.8rem; }
+      .hero { gap:30px; } .project-grid,.certificate-grid,.achievement-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:720px) {
+      .menu-btn { display:grid; } .nav-links { display:none; position:absolute; top:74px; left:0; right:0; padding:18px 22px 22px; background:var(--header); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:15px; }
+      .nav-links.open { display:flex; } .nav-links a { font-size:.95rem; }
+      .hero { grid-template-columns:1fr; padding:65px 0 70px; text-align:center; }
+      .hero p { margin:auto; } .hero-buttons { justify-content:center; } .reg { margin-top:20px; }
+      .hero-visual { margin-top:15px; } .profile-card { max-width:300px; }
+      .tag-one { left:-3%; } .tag-two { right:-3%; }
+      section { padding:68px 0; } .about-grid,.contact-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:520px) {
+      .container { width:min(100% - 30px,1120px); }
+      .skills-grid,.project-grid,.certificate-grid,.achievement-grid { grid-template-columns:1fr; }
+      .about-copy,.about-facts,.contact-info,.contact-form { padding:21px; }
+      .hero-buttons .btn { width:100%; } h1 { font-size:2.8rem; }
+      .float-tag { font-size:.72rem; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">P<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">☼</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">Student • Learner • Creator</div>
+        <h1>Hello, I'm<br><span class="gradient-text">Praneeth.</span></h1>
+        <p>I'm a B.Tech student from Andhra Pradesh, India, building my foundation in programming and exploring how technology can solve real-world problems.</p>
+        <div class="typing-line"><span id="typedText">B.Tech Student</span><span class="cursor">|</span></div>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#projects">Explore My Work <span>↗</span></a>
+          <a class="btn btn-outline" href="#contact">Contact Me</a>
+          <button class="btn btn-outline" id="resumeBtn" type="button">↓ Download Resume</button>
+        </div>
+        <div class="reg">REGD: 261FA04E96</div>
+      </div>
+      <div class="hero-visual">
+        <div class="float-tag tag-one">✦ Curious Mind</div>
+        <div class="profile-card">
+          <div class="avatar" aria-label="Initials JK">JK</div>
+          <h2>Praneeth Kumar</h2>
+          <p>Aspiring Software Developer</p>
+        </div>
+        <div class="float-tag tag-two">⌘ Keep Learning</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2 class="section-title">About <span class="gradient-text">Me</span></h2></div>
+        <div class="about-grid">
+          <article class="glass about-copy">
+            <p>I'm <strong>Jadda Venkata Sai Praneeth Kumar</strong>, a first-year B.Tech student with an interest in programming, technology and creative problem-solving.</p>
+            <p>I'm currently strengthening my fundamentals in C programming, Python and web development. I enjoy learning by building small projects and turning classroom concepts into practical experiences.</p>
+            <p>My goal is to keep improving my technical skills, work on meaningful projects and grow into a capable software developer.</p>
+          </article>
+          <aside class="glass about-facts">
+            <div class="fact"><strong>Education</strong><span>B.Tech · First Year</span></div>
+            <div class="fact"><strong>Location</strong><span>Andhra Pradesh, India</span></div>
+            <div class="fact"><strong>Career Interest</strong><span>Software Development</span></div>
+            <div class="fact"><strong>Current Focus</strong><span>Programming fundamentals & projects</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">What I'm learning</div><h2 class="section-title">My <span class="gradient-text">Skills</span></h2><p class="section-desc">A snapshot of the technologies I'm exploring. Update the progress values as your experience grows.</p></div>
+        <div class="skills-grid">
+          <div class="glass skill"><div class="skill-top"><span>C Programming</span><span>Learning</span></div><div class="bar"><span data-width="62%"></span></div></div>
+          <div class="glass skill"><div class="skill-top"><span>Python</span><span>Learning</span></div><div class="bar"><span data-width="58%"></span></div></div>
+          <div class="glass skill"><div class="skill-top"><span>HTML</span><span>Learning</span></div><div class="bar"><span data-width="70%"></span></div></div>
+          <div class="glass skill"><div class="skill-top"><span>CSS</span><span>Learning</span></div><div class="bar"><span data-width="60%"></span></div></div>
+          <div class="glass skill"><div class="skill-top"><span>JavaScript</span><span>Learning</span></div><div class="bar"><span data-width="42%"></span></div></div>
+          <div class="glass skill"><div class="skill-top"><span>MS Excel</span><span>Learning</span></div><div class="bar"><span data-width="55%"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">My learning journey</div><h2 class="section-title">My <span class="gradient-text">Education</span></h2></div>
+        <div class="timeline">
+          <article class="glass timeline-item">
+            <h3>Bachelor of Technology (B.Tech)</h3><div class="meta">First Year · Current</div>
+            <p><strong>[Add your college name]</strong> — Studying engineering and developing a foundation in programming, mathematics and technology.</p>
+          </article>
+          <article class="glass timeline-item">
+            <h3>Previous Education</h3><div class="meta">School / Intermediate · Add dates</div>
+            <p>Add your previous school or intermediate details here to complete your education timeline.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Things I've been building</div><h2 class="section-title">My <span class="gradient-text">Projects</span></h2><p class="section-desc">Project descriptions are starter examples. Add your GitHub links and screenshots when available.</p></div>
+        <div class="project-grid">
+          <article class="glass project"><div class="project-icon">◷</div><h3>Digital Clock</h3><p>A simple digital clock project that displays the current time and helps practise programming logic and time functions.</p><div class="chips"><span class="chip">Python</span><span class="chip">Time</span></div></article>
+          <article class="glass project"><div class="project-icon">＋</div><h3>Calculator</h3><p>A basic calculator concept for performing arithmetic operations with a clear and easy-to-use interface.</p><div class="chips"><span class="chip">C / Python</span><span class="chip">Logic</span></div></article>
+          <article class="glass project"><div class="project-icon">▤</div><h3>Student Management System</h3><p>A beginner project idea to store, view and manage student details such as names, registration numbers and marks.</p><div class="chips"><span class="chip">Programming</span><span class="chip">Data</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Learning milestones</div><h2 class="section-title">My <span class="gradient-text">Certificates</span></h2><p class="section-desc">Replace these placeholders with your real certificate names and images.</p></div>
+        <div class="certificate-grid">
+          <article class="glass certificate"><div class="cert-icon">🏅</div><div><h3>Certificate Title 01</h3><p>Add course, platform and completion date.</p></div></article>
+          <article class="glass certificate"><div class="cert-icon">📜</div><div><h3>Certificate Title 02</h3><p>Add course, platform and completion date.</p></div></article>
+          <article class="glass certificate"><div class="cert-icon">🎓</div><div><h3>Certificate Title 03</h3><p>Add course, platform and completion date.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Progress, not perfection</div><h2 class="section-title">My <span class="gradient-text">Achievements</span></h2></div>
+        <div class="achievement-grid">
+          <article class="glass achievement"><div class="project-icon">📘</div><strong>Academic Growth</strong><p>Building strong foundations through regular study and practice.</p></article>
+          <article class="glass achievement"><div class="project-icon">💻</div><strong>Technical Practice</strong><p>Exploring C, Python and web technologies through beginner exercises.</p></article>
+          <article class="glass achievement"><div class="project-icon">🚀</div><strong>Project Building</strong><p>Turning ideas into small projects and learning from each iteration.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Let's connect</div><h2 class="section-title">Contact <span class="gradient-text">Me</span></h2><p class="section-desc">Have a project idea or want to connect? Send a message.</p></div>
+        <div class="contact-grid">
+          <aside class="glass contact-info">
+            <h3>Contact details</h3>
+            <div class="contact-row"><span>✉️</span><div><b>Email</b><small>[Add your email address]</small></div></div>
+            <div class="contact-row"><span>📍</span><div><b>Location</b><small>Andhra Pradesh, India</small></div></div>
+            <div class="contact-row"><span>📷</span><div><b>Instagram</b><small>[Add your Instagram profile link]</small></div></div>
+            <div class="contact-row"><span>⌘</span><div><b>GitHub / LinkedIn</b><small>[Add your profile links]</small></div></div>
+          </aside>
+          <form class="glass contact-form" id="contactForm">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Enter your name" required></div>
+            <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message..." required></textarea></div>
+            <button class="btn btn-primary" type="submit">Prepare Email ↗</button>
+            <p class="form-note">This form opens your email app. Add your real email address in the script below for it to work.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Praneeth Kumar. Built with curiosity.</span>
+      <div class="socials"><a href="#contact">Instagram</a><a href="#contact">GitHub</a><a href="#contact">LinkedIn</a></div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    // Theme toggle (starts in dark mode)
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+    });
+
+    // Animated typing headline
+    const words = ['B.Tech Student', 'Aspiring Software Developer', 'Python Learner', 'Creative Problem Solver'];
+    const typedText = document.getElementById('typedText');
+    let wordIndex = 0, charIndex = 0, deleting = false;
+    function typeLoop() {
+      const word = words[wordIndex];
+      typedText.textContent = word.slice(0, charIndex);
+      if (!deleting && charIndex < word.length) { charIndex++; setTimeout(typeLoop, 95); }
+      else if (!deleting) { deleting = true; setTimeout(typeLoop, 1250); }
+      else if (charIndex > 0) { charIndex--; setTimeout(typeLoop, 45); }
+      else { deleting = false; wordIndex = (wordIndex + 1) % words.length; setTimeout(typeLoop, 300); }
+    }
+    typeLoop();
+
+    // Reveal sections and animate skill bars when they enter the screen
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.bar span').forEach(bar => bar.style.width = bar.dataset.width);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Back-to-top button
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 450));
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Update footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Download a simple editable resume as a text file.
+    document.getElementById('resumeBtn').addEventListener('click', () => {
+      const resume = `JADDA VENKATA SAI PRANEETH KUMAR
+B.Tech Student | Aspiring Software Developer
+Andhra Pradesh, India
+Registration Number: 261FA04E96
+
+ABOUT
+First-year B.Tech student interested in programming, technology and problem-solving.
+
+SKILLS
+C Programming, Python, HTML, CSS, JavaScript, MS Excel
+
+PROJECTS
+Digital Clock using Python
+Calculator
+Student Management System
+
+EDUCATION
+B.Tech - First Year
+College: [Add your college name]
+
+CONTACT
+Email: [Add your email]
+GitHub: [Add your GitHub link]
+LinkedIn: [Add your LinkedIn link]
+`;
+      const blob = new Blob([resume], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Praneeth_Resume.txt'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Contact form: replace this placeholder with your email address.
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const recipient = 'YOUR_EMAIL@example.com'; // TODO: enter your email address here
+      if (recipient === 'YOUR_EMAIL@example.com') {
+        alert('Please add your email address in the contact form script before using this feature.');
+        return;
+      }
+      const data = new FormData(event.target);
+      const subject = encodeURIComponent('Portfolio message from ' + data.get('name'));
+      const body = encodeURIComponent('From: ' + data.get('name') + ' (' + data.get('email') + ')\n\n' + data.get('message'));
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>

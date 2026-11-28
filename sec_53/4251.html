@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T. Ajay | Futuristic Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080b18;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: #5424c9;
+  filter: blur(180px);
+  opacity: 0.3;
+  top: -150px;
+  left: -150px;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: #007bff;
+  filter: blur(180px);
+  opacity: 0.2;
+  bottom: -100px;
+  right: -100px;
+  z-index: -1;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  position: sticky;
+  top: 0;
+  background: rgba(8,11,24,0.85);
+  backdrop-filter: blur(15px);
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #55cfff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #55cfff;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 60px 8%;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.hero-text {
+  max-width: 550px;
+}
+
+.tag {
+  color: #55cfff;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(48px, 8vw, 85px);
+  line-height: 1.1;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#00d4ff,#a855f7);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-text p {
+  color: #b8c2d8;
+  line-height: 1.8;
+  margin: 25px 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  background: linear-gradient(90deg,#087cf5,#9b4dff);
+  color: white;
+  box-shadow: 0 0 25px #4169e155;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px #00cfff;
+}
+
+.orb {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%,
+    #ffffff,#64d9ff 15%,#6535e8 50%,#10152e 75%);
+  box-shadow: 0 0 70px #5b5bff88,
+              inset -20px -20px 50px #0008;
+  animation: float 5s ease-in-out infinite;
+  position: relative;
+}
+
+.orb::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 90px;
+  border: 2px solid #61d7ff;
+  border-radius: 50%;
+  top: 90px;
+  left: -30px;
+  transform: rotate(-25deg);
+  box-shadow: 0 0 15px #00dfff;
+}
+
+@keyframes float {
+  0%,100% {transform: translateY(0) rotate(0deg);}
+  50% {transform: translateY(-25px) rotate(8deg);}
+}
+
+section {
+  padding: 85px 8%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 45px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(100,180,255,0.2);
+  border-radius: 20px;
+  padding: 30px;
+  backdrop-filter: blur(15px);
+  transition: 0.4s;
+  transform-style: preserve-3d;
+}
+
+.card:hover {
+  transform: perspective(900px) rotateX(5deg)
+             rotateY(-5deg) translateY(-8px);
+  border-color: #55cfff;
+  box-shadow: 0 15px 40px #087cf533;
+}
+
+.about {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  line-height: 2;
+  color: #bdc9dc;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+}
+
+.card h3 {
+  color: #55cfff;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #bdc9dc;
+  line-height: 1.8;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.skills span {
+  display: inline-block;
+  padding: 12px 18px;
+  margin: 7px;
+  border-radius: 25px;
+  border: 1px solid #398fff;
+  color: #a8dcff;
+  background: #10203b;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #8492aa;
+  border-top: 1px solid #26304a;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+
+  .hero {
+    text-align: center;
+    padding-top: 60px;
+  }
+
+  .orb {
+    width: 190px;
+    height: 190px;
+  }
+
+  .orb::after {
+    width: 240px;
+    left: -25px;
+    top: 60px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">T.AJAY</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <div class="hero-text">
+    <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+
+    <h1>
+      I'M <span class="gradient">T. AJAY</span>
+    </h1>
+
+    <p>
+      B.Tech Computer Science Student at Vignan University.
+      Passionate about technology, creativity, programming
+      and exploring the future of Artificial Intelligence.
+    </p>
+
+    <a href="#about" class="btn">Explore My Portfolio →</a>
+  </div>
+
+  <div class="orb"></div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">
+    About <span class="gradient">Me</span>
+  </h2>
+
+  <div class="card about">
+    <p>
+      Hello! I'm T. Ajay, a Computer Science and Engineering
+      student at Vignan University.
+
+      I am passionate about discovering new technologies,
+      understanding how software works and developing
+      creative digital solutions.
+
+      My goal is to improve my technical knowledge,
+      develop real-world skills and become a successful
+      technology professional in the future.
+    </p>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2 class="section-title">
+    My <span class="gradient">Education</span>
+  </h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🎓 B.Tech - CSE</h3>
+      <p><b>University:</b> Vignan University</p>
+      <p><b>Branch:</b> Computer Science and Engineering</p>
+      <p><b>Degree:</b> Bachelor of Technology</p>
+      <p>Learning, growing and building my future.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">
+    My <span class="gradient">Skills</span>
+  </h2>
+
+  <div class="card skills" style="text-align:center">
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>C Programming</span>
+    <span>Python</span>
+    <span>Problem Solving</span>
+    <span>Computer Fundamentals</span>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <h2 class="section-title">
+    My <span class="gradient">Interests</span>
+  </h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600" alt="Artificial Intelligence">
+      <h3>Artificial Intelligence</h3>
+      <p>Exploring intelligent systems and future AI technologies.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600" alt="Programming">
+      <h3>Programming</h3>
+      <p>Learning programming and creating useful digital solutions.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Technology">
+      <h3>Technology</h3>
+      <p>Discovering innovative technologies and digital ideas.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title">
+    Let's <span class="gradient">Connect</span>
+  </h2>
+
+  <div class="card" style="text-align:center">
+    <h3>Thanks for visiting my portfolio!</h3>
+    <p>
+      I'm always interested in learning, creating
+      and exploring new opportunities.
+    </p>
+    <br>
+    <a href="mailto:your-email@example.com" class="btn">
+      Contact Me
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2026 T. Ajay | Designed with Creativity & Technology
+</footer>
+
+</body>
+</html>
