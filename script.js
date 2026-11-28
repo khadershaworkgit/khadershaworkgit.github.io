@@ -381,8 +381,23 @@
       });
     });
 
-    // Initial render
-    selectSection('9');
+    function sectionFromHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      if (h === '#bookshelf-sec17') return '17';
+      if (h === '#bookshelf-sec53') return '53';
+      if (h === '#bookshelf-sec9') return '9';
+      return null;
+    }
+
+    window.addEventListener('hashchange', function () {
+      const hSec = sectionFromHash();
+      if (hSec) selectSection(hSec);
+    });
+
+    // Initial render: honor body data-default-section (standalone pages) or URL hash
+    const bodyDefault = document.body.getAttribute('data-default-section');
+    const initialSec = bodyDefault || sectionFromHash() || '9';
+    selectSection(initialSec);
   }
 
   function getActiveFilterCategory() {
