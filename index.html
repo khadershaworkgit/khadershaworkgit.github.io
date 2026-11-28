@@ -150,27 +150,27 @@
           </div>
         </div>
 
-        <!-- VOLUME XVII: SECTION 17 (SUBMISSION OPEN) -->
+        <!-- VOLUME XVII: SECTION 17 (ACTIVE & POPULATED) -->
         <div class="col-12 col-md-6 col-lg-4">
           <div class="grand-volume-card">
-            <div class="grand-volume-inner">
+            <div class="grand-volume-inner volume-active volume-sec17">
               <div class="volume-header">
-                <div class="volume-number-roman" style="color: var(--accent-navy);">VOL. XVII</div>
+                <div class="volume-number-roman" style="color: #1D4ED8;">VOL. XVII</div>
                 <h3 class="volume-title">Section 17: The Builder Guild</h3>
-                <span class="volume-badge badge-upcoming">🟡 Submissions Active</span>
+                <span class="volume-badge badge-active">🟢 Active • 1 Book Available</span>
               </div>
               <div class="volume-body">
                 <p>
-                  Repository for Section 17 students focusing on AI-assisted web components, decoupled architecture, and defensive validation using vanilla web standards.
+                  Repository for Section 17 students focusing on AI-assisted web components, 3D portfolios, decoupled architecture, and modern responsive web standards.
                 </p>
                 <ul class="volume-meta-list">
+                  <li><span>✦</span> <strong>1 Local HTML Web App</strong></li>
                   <li><span>✦</span> <strong>Directory:</strong> <code>./sec_17/</code></li>
-                  <li><span>✦</span> <strong>Format:</strong> <code>[RollNumber].html</code></li>
-                  <li><span>✦</span> <strong>Starter Template:</strong> Ready for deployment</li>
+                  <li><span>✦</span> <strong>Interactive 3D Book with Magic Chime</strong></li>
                 </ul>
               </div>
-              <a href="./sec_17/template.html" target="_blank" class="volume-action-btn btn-open-template">
-                <span>📄</span> <span>View Section 17 Template ↗</span>
+              <a href="#bookshelf-sec9" class="volume-action-btn btn-open-active" data-open-section="17" style="background: #1D4ED8;">
+                <span>📖</span> <span>Open Section 17 Bookshelf ↓</span>
               </a>
             </div>
           </div>
@@ -221,11 +221,14 @@
         <button class="section-switch-btn active" data-section="9" role="tab" aria-selected="true">
           <span>📕</span> <span>Section IX (37 Books)</span>
         </button>
+        <button class="section-switch-btn" data-section="17" role="tab" aria-selected="false">
+          <span>📘</span> <span>Section XVII (1 Book)</span>
+        </button>
         <button class="section-switch-btn" data-section="53" role="tab" aria-selected="false">
           <span>📗</span> <span>Section LIII (35 Books)</span>
         </button>
         <button class="section-switch-btn" data-section="all" role="tab" aria-selected="false">
-          <span>🏛️</span> <span>All Sections (72 Books)</span>
+          <span>🏛️</span> <span>All Sections (73 Books)</span>
         </button>
       </div>
 
@@ -1369,6 +1372,7 @@ async def fetch_all(urls, results=[]):
 
   <!-- Student Data Manifests -->
   <script src="./sec9_data.js"></script>
+  <script src="./sec17_data.js"></script>
   <script src="./sec53_data.js"></script>
 
   <!-- Athenaeum Controller Script -->

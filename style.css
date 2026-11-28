@@ -502,6 +502,10 @@ code, pre {
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0.3) 100%), #047857;
 }
 
+.grand-volume-inner.volume-active.volume-sec17::before {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0.3) 100%), #1D4ED8;
+}
+
 .volume-header {
   padding-left: 0.85rem;
   margin-bottom: 1.25rem;
@@ -656,6 +660,11 @@ code, pre {
 .section-switch-btn[data-section="53"].active {
   background: var(--accent-emerald);
   border-color: var(--accent-emerald);
+}
+
+.section-switch-btn[data-section="17"].active {
+  background: #1D4ED8;
+  border-color: #1D4ED8;
 }
 
 /* Search & Filter Toolbar */

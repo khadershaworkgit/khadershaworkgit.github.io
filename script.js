@@ -277,17 +277,19 @@
   }
 
   /* ==========================================================================
-     4. MULTI-SECTION STUDENT BOOKSHELF ENGINE (SECTIONS 9 & 53)
+     4. MULTI-SECTION STUDENT BOOKSHELF ENGINE (SECTIONS 9, 17 & 53)
      ========================================================================== */
   const bookThemes = ['theme-navy', 'theme-burgundy', 'theme-forest', 'theme-slate', 'theme-amber'];
   let activeSectionFilter = '9';
 
   function getAllSectionStudents(secFilter) {
     const sec9 = (window.SEC9_STUDENTS || []).map(s => ({ ...s, section: s.section || '9' }));
+    const sec17 = (window.SEC17_STUDENTS || []).map(s => ({ ...s, section: s.section || '17' }));
     const sec53 = (window.SEC53_STUDENTS || []).map(s => ({ ...s, section: s.section || '53' }));
     if (secFilter === '9') return sec9;
+    if (secFilter === '17') return sec17;
     if (secFilter === '53') return sec53;
-    return [...sec9, ...sec53];
+    return [...sec9, ...sec17, ...sec53];
   }
 
   function initSection9Bookshelf() {
@@ -295,8 +297,9 @@
     if (!grid) return;
 
     const sec9 = window.SEC9_STUDENTS || [];
+    const sec17 = window.SEC17_STUDENTS || [];
     const sec53 = window.SEC53_STUDENTS || [];
-    const totalAll = sec9.length + sec53.length;
+    const totalAll = sec9.length + sec17.length + sec53.length;
 
     if (totalAll === 0) {
       grid.innerHTML = '<div class="col-12 text-center text-muted py-5">Loading Student Volumes...</div>';
@@ -308,6 +311,7 @@
     switchBtns.forEach(btn => {
       const sec = btn.getAttribute('data-section');
       if (sec === '9') btn.innerHTML = `<span>📕</span> <span>Section IX (${sec9.length} Books)</span>`;
+      else if (sec === '17') btn.innerHTML = `<span>📘</span> <span>Section XVII (${sec17.length} Book${sec17.length === 1 ? '' : 's'})</span>`;
       else if (sec === '53') btn.innerHTML = `<span>📗</span> <span>Section LIII (${sec53.length} Books)</span>`;
       else if (sec === 'all') btn.innerHTML = `<span>🏛️</span> <span>All Sections (${totalAll} Books)</span>`;
 
@@ -335,6 +339,7 @@
       const dynHeading = document.getElementById('bookshelf-dynamic-heading');
       if (dynHeading) {
         if (activeSectionFilter === '9') dynHeading.textContent = 'Section IX: Books with Roll Numbers';
+        else if (activeSectionFilter === '17') dynHeading.textContent = 'Section XVII: Books with Roll Numbers';
         else if (activeSectionFilter === '53') dynHeading.textContent = 'Section LIII: Books with Roll Numbers';
         else dynHeading.textContent = 'All Sections: Books with Roll Numbers';
       }
@@ -390,6 +395,7 @@
     const filtered = students.filter(s => {
       const matchQuery = !query || 
         s.roll.toLowerCase().includes(query) || 
+        (s.reg && s.reg.toLowerCase().includes(query)) ||
         s.name.toLowerCase().includes(query) || 
         s.title.toLowerCase().includes(query);
 
@@ -432,7 +438,7 @@
     studentList.forEach((s, index) => {
       const themeClass = bookThemes[index % bookThemes.length];
       const isHosted = s.is_link === true;
-      const volLabel = s.section === '53' ? 'VOL. LIII' : 'VOL. IX';
+      const volLabel = s.section === '53' ? 'VOL. LIII' : (s.section === '17' ? 'VOL. XVII' : 'VOL. IX');
       const typeBadgeLabel = isHosted ? '🌐 Live Cloud' : (s.doc_type === 'pdf' ? '📑 PDF Folio' : '📄 HTML App');
 
       const bookItem = document.createElement('div');

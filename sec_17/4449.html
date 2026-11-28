@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>Shiwam Kumar | Premium 3D Portfolio</title>
+<style>
+:root{--bg:#080b16;--panel:rgba(19,25,45,.72);--text:#f4f7ff;--muted:#aab4cc;--mint:#74f0cf;--blue:#8ba7ff;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 15% 15%,rgba(58,91,180,.22),transparent 34%),radial-gradient(ellipse at 85% 35%,rgba(30,190,160,.13),transparent 30%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,11,22,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:900;letter-spacing:2px}.logo b{color:var(--mint)}
+.links{display:flex;gap:25px;color:var(--muted);font-size:.92rem}.links a:hover{color:var(--mint)}
+.hero{min-height:660px;padding:90px 0 75px;display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center;perspective:1000px}
+.tag{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(116,240,207,.28);background:rgba(116,240,207,.07);padding:9px 14px;border-radius:99px;color:var(--mint);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 13px var(--mint)}
+h1{font-size:clamp(3rem,7vw,5.9rem);line-height:.98;letter-spacing:-3px;margin:25px 0 20px}
+.gradient{background:linear-gradient(100deg,#fff 10%,var(--mint) 52%,var(--blue));background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{max-width:610px;color:var(--muted);font-size:1.1rem;line-height:1.85}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;font-weight:750;font-size:.94rem;transition:.25s}
+.primary{background:linear-gradient(120deg,var(--mint),#a8ffe8);color:#07131a;box-shadow:0 9px 30px rgba(116,240,207,.18)}
+.secondary{border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(116,240,207,.18)}
+.scene{height:430px;display:grid;place-items:center;perspective:1000px}
+.orbit{width:min(340px,80vw);aspect-ratio:1;position:relative;display:grid;place-items:center;transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+.ring{position:absolute;inset:7%;border:1px solid rgba(116,240,207,.38);border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg);box-shadow:0 0 35px rgba(116,240,207,.08)}
+.ring.two{inset:0;transform:rotateY(68deg) rotateZ(25deg);border-color:rgba(139,167,255,.4)}
+.ring.three{inset:15%;transform:rotateX(72deg) rotateZ(55deg);border-color:rgba(255,255,255,.18)}
+.core{width:210px;height:245px;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,rgba(38,53,87,.94),rgba(13,20,39,.94));border:1px solid rgba(255,255,255,.23);box-shadow:inset 1px 1px 1px rgba(255,255,255,.22),25px 35px 75px rgba(0,0,0,.48),0 0 55px rgba(116,240,207,.13);transform:rotateY(-13deg) rotateX(8deg);backdrop-filter:blur(16px)}
+.monogram{width:112px;height:112px;border-radius:28px;display:grid;place-items:center;font-size:3rem;font-weight:950;color:#07131a;background:linear-gradient(140deg,var(--mint),var(--blue));box-shadow:0 15px 35px rgba(116,240,207,.22)}
+.core strong{font-size:1.15rem}.core small{color:var(--muted)}
+.float-label{position:absolute;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(18,27,49,.86);backdrop-filter:blur(12px);font-size:.82rem;color:var(--mint);box-shadow:0 15px 35px rgba(0,0,0,.25)}
+.l1{top:12%;right:0;transform:translateZ(60px)}.l2{bottom:13%;left:0;transform:translateZ(80px)}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-4deg)}50%{transform:translateY(-13px) rotateY(4deg)}}
+section{padding:55px 0;scroll-margin-top:85px}
+.kicker{color:var(--mint);font-size:.76rem;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+h2{font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-1px;margin:9px 0}
+.sub{color:var(--muted);margin:0 0 25px;line-height:1.7}
+.glass{background:linear-gradient(145deg,rgba(27,37,65,.78),rgba(14,20,38,.76));border:1px solid var(--line);border-radius:22px;padding:27px;box-shadow:0 18px 55px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(14px);transition:transform .3s,border-color .3s}
+.glass:hover{transform:translateY(-7px) rotateX(2deg);border-color:rgba(116,240,207,.38)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.glass p{color:var(--muted);line-height:1.85;margin-bottom:0}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.detail{padding:15px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);min-width:0}
+.detail small{display:block;color:var(--muted);margin-bottom:5px}.detail strong{font-size:.94rem;overflow-wrap:anywhere}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.skill{min-height:125px;display:flex;flex-direction:column;justify-content:space-between}
+.skill .symbol{font-size:1.65rem;color:var(--mint);font-weight:900}
+.skill strong{font-size:1.04rem}.skill span:last-child{font-size:.8rem;color:var(--muted)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project-num{color:var(--mint);font-size:.78rem;letter-spacing:1px;font-weight:800}
+.project h3{margin:10px 0 7px}.project p{margin:0}
+footer{margin-top:50px;padding:30px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){nav{padding:15px 0;align-items:flex-start;flex-direction:column}.links{gap:15px;flex-wrap:wrap}.hero{grid-template-columns:1fr;padding:65px 0 40px;gap:10px;min-height:auto}.scene{height:360px}.about-grid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){h1{letter-spacing:-1.8px}.projects{grid-template-columns:1fr}.details{grid-template-columns:1fr 1fr}.scene{height:330px}.core{width:180px;height:215px}.monogram{width:95px;height:95px}.float-label{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="logo" href="#home">SHIWAM<b>.</b></a><div class="links"><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a></div></nav></header>
+<main>
+<div class="wrap hero" id="home">
+ <div>
+  <div class="tag"><span class="dot"></span> Computer Science Engineering Student</div>
+  <h1>Building ideas<br>into <span class="gradient">reality.</span></h1>
+  <p class="lead">Hello, I'm <strong>Shiwam Kumar</strong> — a student interested in technology, artificial intelligence, and web development. I enjoy learning new skills and exploring how technology can solve real-world problems.</p>
+  <div class="actions"><a class="btn primary" href="#about">Explore My Profile ↗</a><a class="btn secondary" href="#projects">View My Journey</a></div>
+ </div>
+ <div class="scene" aria-label="Decorative 3D profile card">
+  <div class="orbit"><div class="ring"></div><div class="ring two"></div><div class="ring three"></div>
+   <div class="core"><div class="monogram">SK</div><strong>Shiwam Kumar</strong><small>Student · Section 17</small></div>
+   <div class="float-label l1">✦ Creative Mind</div><div class="float-label l2">AI · Code · Web</div>
+  </div>
+ </div>
+</div>
+<section id="about"><div class="wrap"><div class="kicker">01 / Introduction</div><h2>About Me</h2><p class="sub">Curious mind. Continuous learner. Future-focused.</p>
+ <div class="about-grid"><article class="glass"><h3>My Story</h3><p>I am Shiwam Kumar, a Computer Science Engineering student who is interested in technology, AI, and web development. I am building my knowledge in programming and web technologies, and I look forward to applying what I learn through practical projects.</p></article>
+ <div class="glass details"><div class="detail"><small>Full Name</small><strong>Shiwam Kumar</strong></div><div class="detail"><small>Registration Number</small><strong>261FA04449</strong></div><div class="detail"><small>Course</small><strong>Computer Science Engineering</strong></div><div class="detail"><small>Section</small><strong>17</strong></div></div></div>
+</div></section>
+<section id="education"><div class="wrap"><div class="kicker">02 / Academics</div><h2>Education</h2><p class="sub">My current academic journey.</p><article class="glass"><h3>Computer Science Engineering</h3><p>Currently developing a foundation in computer science, programming, and modern technology. My student roll number is <strong>261FA04449</strong>, and my section is <strong>17</strong>.</p></article></div></section>
+<section id="skills"><div class="wrap"><div class="kicker">03 / What I Learn</div><h2>Skills & Interests</h2><p class="sub">Technologies and areas I am exploring.</p><div class="skills">
+ <article class="glass skill"><span class="symbol">C</span><strong>C Programming</strong><span>Programming fundamentals</span></article>
+ <article class="glass skill"><span class="symbol">〈〉</span><strong>HTML</strong><span>Web page structure</span></article>
+ <article class="glass skill"><span class="symbol">✧</span><strong>CSS</strong><span>Web styling and design</span></article>
+ <article class="glass skill"><span class="symbol">AI</span><strong>Artificial Intelligence</strong><span>Exploring intelligent tools</span></article>
+</div></div></section>
+<section id="projects"><div class="wrap"><div class="kicker">04 / My Journey</div><h2>Projects & Goals</h2><p class="sub">A growing collection of my learning and practical work.</p><div class="projects">
+ <article class="glass project"><span class="project-num">01 / PROGRAMMING</span><h3>C Programming Practice</h3><p>Learning programming fundamentals, including variables, conditions, loops, and problem-solving.</p></article>
+ <article class="glass project"><span class="project-num">02 / WEB</span><h3>Web Development</h3><p>Learning to create structured and styled web pages using HTML and CSS.</p></article>
+ <article class="glass project"><span class="project-num">03 / EXPLORATION</span><h3>Exploring AI</h3><p>Building an understanding of artificial intelligence and its uses in everyday life.</p></article>
+ <article class="glass project"><span class="project-num">04 / FUTURE</span><h3>My Goal</h3><p>To improve my technical skills and create useful projects that solve real-world problems.</p></article>
+</div></div></section>
+</main>
+<footer><div class="wrap">Designed with curiosity by <strong>Shiwam Kumar</strong> · Section 17 · © 2026</div></footer>
+</body>
+</html>
