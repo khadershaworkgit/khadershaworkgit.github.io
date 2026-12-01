@@ -20,6 +20,7 @@
     studentRoll: '',
     startTime: null,
     timerInterval: null,
+    focusWatchdogInterval: null,
     violationCount: 0,
     maxViolations: 3,
     lastViolationTime: 0,
@@ -27,6 +28,7 @@
     isOverlayOpen: false,
     isGracePeriod: false,
     isFullscreenViolationActive: false,
+    isDialogOpen: false,
     incidentLogs: []
   };
 
@@ -117,12 +119,19 @@
     }
   }
 
+  function setPrivacyShield(active) {
+    const wrapper = document.getElementById('proctor-exam-wrapper');
+    if (wrapper) {
+      wrapper.classList.toggle('is-shielded', !!active);
+    }
+  }
+
   /* ==========================================================================
      VIOLATION HANDLING & LOCKOUT
      ========================================================================== */
   function triggerViolation(reason) {
     // Guards: Do not trigger if exam not active, or if overlay is already open, or during grace period
-    if (!state.isExamActive || state.isOverlayOpen || state.isGracePeriod) return;
+    if (!state.isExamActive || state.isOverlayOpen || state.isGracePeriod || state.isDialogOpen) return;
 
     // Minimum 2 seconds debouncing between consecutive violations
     const now = Date.now();
@@ -130,6 +139,9 @@
       return;
     }
     state.lastViolationTime = now;
+
+    // Immediately hide/blackout questions when any violation hits
+    setPrivacyShield(true);
 
     state.violationCount++;
     state.isOverlayOpen = true;
@@ -172,6 +184,8 @@
   function lockoutStudent() {
     state.isExamActive = false;
     clearInterval(state.timerInterval);
+    clearInterval(state.focusWatchdogInterval);
+    setPrivacyShield(true);
 
     // Close violation overlay
     const overlay = document.getElementById('violation-overlay');
@@ -334,42 +348,102 @@
       }
     });
 
-    // 8. Tab Switching / Window Visibility Change (PRIMARY ACCURATE DETECTOR)
-    // Fires ONLY when student actually changes tabs or minimizes browser
+    // 8. Block Drag-and-Drop, Printing & Screenshot Hotkeys
+    document.addEventListener('dragstart', (e) => {
+      if (state.isExamActive) e.preventDefault();
+    });
+    document.addEventListener('drop', (e) => {
+      if (state.isExamActive) e.preventDefault();
+    });
+    window.addEventListener('beforeprint', () => {
+      if (state.isExamActive) {
+        triggerViolation('Print Attempt Detected: Printing exam content is prohibited!');
+      }
+    });
+    document.addEventListener('keyup', (e) => {
+      if (state.isExamActive && e.key === 'PrintScreen') {
+        showCopyBlockToast('🚫 Screenshots are prohibited during assessment.');
+        logIncident('SECURITY ALERT', 'PrintScreen key pressed.', true);
+      }
+    });
+
+    // 9. Tab Switching / Window Visibility Change (Tab switches & minimizing)
     document.addEventListener('visibilitychange', function () {
-      if (state.isExamActive && document.visibilityState === 'hidden' && !state.isGracePeriod) {
+      if (state.isExamActive && document.visibilityState === 'hidden' && !state.isGracePeriod && !state.isDialogOpen) {
+        setPrivacyShield(true);
         triggerViolation('Tab Switch Detected: You navigated away from the assessment tab!');
       }
     });
 
-    // 9. Window Blur with Smart Iframe Filter
-    // In browsers, clicking into an iframe fires window.blur.
-    // We check if document.activeElement is the iframe OR mouse is over iframe.
-    // If so, it is purely answering the quiz -> DO NOT STRIKE!
+    // 10. Floating Window / Split App / Circle-to-Search Focus Guard
+    // IMPORTANT: Clicking inside the cross-origin Google Form keeps document.hasFocus() === true!
+    // Tapping a Floating Window, Split-Screen app, OS Search, or Circle to Search drops document.hasFocus() to false.
+    function checkSystemFocus(reasonLabel) {
+      if (!state.isExamActive || state.isOverlayOpen || state.isGracePeriod || state.isDialogOpen) return;
+      if (!document.hasFocus()) {
+        setPrivacyShield(true);
+        triggerViolation(reasonLabel || 'Window Focus Lost: Floating window, Circle to Search, or external app detected!');
+      }
+    }
+
     window.addEventListener('blur', function () {
-      if (!state.isExamActive || state.isOverlayOpen || state.isGracePeriod) return;
-
+      if (!state.isExamActive || state.isOverlayOpen || state.isGracePeriod || state.isDialogOpen) return;
       setTimeout(() => {
-        const activeEl = document.activeElement;
-        const formIframe = document.getElementById('google-quiz-iframe');
-
-        // Check if user clicked inside Google Form iframe
-        if (activeEl === formIframe || isMouseOverIframe) {
-          // Legitimate interaction inside the quiz form - ignore!
-          return;
-        }
-
-        // Only trigger if document is actually hidden (tab switch/minimize)
-        if (document.visibilityState === 'hidden') {
-          triggerViolation('Window Focus Lost: Navigated away from the exam window!');
-        }
-      }, 250);
+        checkSystemFocus('Floating Window or App Switch Detected: Exam lost system focus!');
+      }, 140);
     });
 
-    // 10. Fullscreen Change Listeners
+    // When focus returns legitimately inside exam (and no violation modal active), clear privacy shield if clean
+    window.addEventListener('focus', function () {
+      if (state.isExamActive && !state.isOverlayOpen && document.hasFocus()) {
+        const isFull = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+        if (isFull) setPrivacyShield(false);
+      }
+    });
+
+    // 11. Android System Gesture / Circle-to-Search Touch Interrupt Guard
+    // Holding the home bar / Circle to Search cancels active touch/pointer streams and steals OS focus.
+    ['touchcancel', 'pointercancel'].forEach(evtName => {
+      window.addEventListener(evtName, function () {
+        if (!state.isExamActive || state.isOverlayOpen || state.isGracePeriod || state.isDialogOpen) return;
+        setTimeout(() => {
+          checkSystemFocus('System Overlay / Circle to Search Gesture Detected!');
+        }, 160);
+      });
+    });
+
+    // 12. Split-Screen & Freeform Window Resize Guard
+    // Checks horizontal width so Android virtual keyboard height changes do NOT cause false strikes.
+    window.addEventListener('resize', function () {
+      if (!state.isExamActive || state.isOverlayOpen || state.isGracePeriod || state.isDialogOpen) return;
+      const availW = window.screen && window.screen.availWidth ? window.screen.availWidth : window.innerWidth;
+      if (availW >= 320 && window.innerWidth < availW * 0.78) {
+        setPrivacyShield(true);
+        triggerViolation('Split-Screen / Floating Window Detected: Exam window was resized below full width!');
+      }
+    });
+
+    // 13. Fullscreen Change Listeners
     document.addEventListener('fullscreenchange', checkFullscreenState);
     document.addEventListener('webkitfullscreenchange', checkFullscreenState);
     document.addEventListener('msfullscreenchange', checkFullscreenState);
+  }
+
+  function startFocusWatchdog() {
+    clearInterval(state.focusWatchdogInterval);
+    state.focusWatchdogInterval = setInterval(() => {
+      if (!state.isExamActive || state.isOverlayOpen || state.isGracePeriod || state.isDialogOpen) return;
+      if (!document.hasFocus()) {
+        setPrivacyShield(true);
+        triggerViolation('Focus Watchdog: Floating window, Circle to Search, or external app focus detected!');
+        return;
+      }
+      const availW = window.screen && window.screen.availWidth ? window.screen.availWidth : window.innerWidth;
+      if (availW >= 320 && window.innerWidth < availW * 0.78) {
+        setPrivacyShield(true);
+        triggerViolation('Split-Screen / Floating Window Resize Detected!');
+      }
+    }, 450);
   }
 
   /* ==========================================================================
@@ -418,6 +492,8 @@
     state.violationCount = 0;
     state.isOverlayOpen = false;
     state.isFullscreenViolationActive = false;
+    state.isDialogOpen = false;
+    setPrivacyShield(false);
 
     // Grace period for initial launch (3 seconds)
     state.isGracePeriod = true;
@@ -434,23 +510,28 @@
     if (onboarding) onboarding.style.display = 'none';
     if (proctorWrapper) proctorWrapper.style.display = 'flex';
 
-    // Enter Fullscreen
+    // Enter Fullscreen & Start Focus Watchdog + Timer
     requestBrowserFullscreen();
-
-    // Start Timer
     startExamTimer();
+    startFocusWatchdog();
 
-    logIncident('EXAM COMMENCED', 'Candidate launched assessment in full-screen mode.');
+    if (window.screen && window.screen.isExtended) {
+      logIncident('MULTI-MONITOR NOTICE', 'Extended secondary display detected on candidate machine.', true);
+    }
+
+    logIncident('EXAM COMMENCED', 'Candidate launched assessment in full-screen mode with floating-window protection.');
   }
 
   function resumeFromViolation() {
     const overlay = document.getElementById('violation-overlay');
     if (overlay) overlay.style.display = 'none';
 
+    setPrivacyShield(false);
+
     // Request fullscreen again
     requestBrowserFullscreen();
 
-    // Add a 3-second grace period so clicking back into the Google Form does NOT trigger blur!
+    // Add a 3-second grace period so clicking back into the Google Form settles cleanly
     state.isGracePeriod = true;
     state.isOverlayOpen = false;
 
@@ -463,11 +544,14 @@
   }
 
   function finishExam() {
+    state.isDialogOpen = true;
     const confirmed = confirm('Are you sure you have submitted the Google Form and wish to conclude this proctored session?');
+    state.isDialogOpen = false;
     if (!confirmed) return;
 
     state.isExamActive = false;
     clearInterval(state.timerInterval);
+    clearInterval(state.focusWatchdogInterval);
 
     if (document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});

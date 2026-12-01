@@ -7,7 +7,7 @@
   <meta name="description" content="Official proctored examination environment for Sections 9, 17, and 53. Mandatory full-screen, tab-switch tracking, and anti-copy protocols.">
 
   <!-- Proctoring Stylesheet -->
-  <link rel="stylesheet" href="./quiz_style.css">
+  <link rel="stylesheet" href="./quiz_style.css?v=20261201">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
           </li>
           <li>
             <span class="bullet">✖</span>
-            <span><strong>Tab-Switch &amp; Focus Tracking:</strong> Navigating away to another browser tab, minimizing the window, or switching applications triggers an immediate alert strike.</span>
+            <span><strong>Tab-Switch, Floating Windows &amp; Circle to Search Blocked:</strong> Opening floating apps, split-screen resizing, OS overlays, Circle to Search, or switching tabs immediately <strong>blacks out questions</strong> and issues a strike.</span>
           </li>
           <li>
             <span class="bullet">✖</span>
@@ -126,7 +126,16 @@
     </header>
 
     <!-- Embedded Google Form Container -->
-    <div class="exam-viewport-container">
+    <div class="exam-viewport-container" id="exam-viewport-container">
+      <div class="privacy-shield-overlay" id="privacy-shield-overlay" aria-hidden="true">
+        <div class="shield-box">
+          <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">🔒</span>
+          <strong>Questions Hidden — Focus Lost</strong>
+          <p style="font-size: 0.85rem; margin-top: 0.35rem; color: #CBD5E1;">
+            Floating windows, split-screen, and Circle to Search overlays are blocked. Return exclusively to full-screen exam mode to continue.
+          </p>
+        </div>
+      </div>
       <iframe 
         id="google-quiz-iframe" 
         class="google-form-iframe" 
@@ -195,6 +204,6 @@
   </aside>
 
   <!-- Proctoring Controller Script -->
-  <script src="./quiz_script.js"></script>
+  <script src="./quiz_script.js?v=20261201"></script>
 </body>
 </html>

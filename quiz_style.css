@@ -61,12 +61,13 @@ body {
   display: flex;
   flex-direction: column;
   
-  /* STRICT ANTI-COPY / ANTI-SELECTION */
+  /* STRICT ANTI-COPY / ANTI-SELECTION / ANTI-CALLOUT */
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+  overscroll-behavior: none;
 }
 
 /* Watermark background when testing */
@@ -426,6 +427,41 @@ body::before {
   border: none;
   background: #FFFFFF;
   box-shadow: 0 0 20px rgba(0,0,0,0.08);
+  transition: opacity 0.12s ease, filter 0.12s ease;
+}
+
+/* Privacy Shield Curtain: Immediately blanks out exam questions if Floating Window / Circle to Search steals focus */
+.proctor-exam-wrapper.is-shielded .google-form-iframe {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  filter: blur(24px);
+  pointer-events: none !important;
+}
+
+.privacy-shield-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.96);
+  color: #F8FAFC;
+  z-index: 9050;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.proctor-exam-wrapper.is-shielded .privacy-shield-overlay {
+  display: flex;
+}
+
+.shield-box {
+  max-width: 440px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 2px solid var(--accent-crimson);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-alert);
 }
 
 /* ==========================================================================
