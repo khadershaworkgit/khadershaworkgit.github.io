@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Official Proctored Assessment | Spreadsheet &amp; AI Tools Quiz</title>
-  <meta name="description" content="Official proctored examination environment for Sections 9, 17, and 53. Mandatory full-screen, tab-switch tracking, and anti-copy protocols.">
+  <title>Official Proctored Assessment | AI Coding &amp; Tools Quiz</title>
+  <meta name="description" content="Official randomized proctored examination environment for Sections 9, 17, and 53 with Canvas anti-copy protection, full-screen lock, and floating-window defense.">
 
   <!-- Proctoring Stylesheet -->
-  <link rel="stylesheet" href="./quiz_style.css?v=20261201">
+  <link rel="stylesheet" href="./quiz_style.css?v=20261205">
 </head>
 <body>
 
   <!-- Toast Notification for Blocked Actions -->
   <div id="copy-toast" class="copy-block-toast" role="alert" aria-live="assertive"></div>
+
+  <!-- Hidden sink iframe for backup silent POST -->
+  <iframe name="gform-hidden-sink" id="gform-hidden-sink" style="display:none;width:0;height:0;border:0;" aria-hidden="true"></iframe>
 
   <!-- ==================== 1. PRE-EXAM ONBOARDING & BRIEFING ==================== -->
   <main class="onboarding-container" id="onboarding-screen">
@@ -27,9 +30,9 @@
         </a>
       </div>
 
-      <h1 class="onboarding-title">Spreadsheet Processing &amp; AI Tools Quiz</h1>
+      <h1 class="onboarding-title">AI Coding Assistants &amp; Automation Quiz</h1>
       <p class="onboarding-desc">
-        Official examination for <strong>Section 9</strong>, <strong>Section 17</strong>, and <strong>Section 53</strong>. Submissions and scores are recorded directly in the official examination database. Please review the security invariants below and enter the session access key to begin.
+        Official randomized assessment for <strong>Section 9</strong>, <strong>Section 17</strong>, and <strong>Section 53</strong>. Clicking launch randomly assigns your paper set and records your answers directly to the official database.
       </p>
 
       <!-- Security Rules Panel -->
@@ -40,26 +43,61 @@
         <ul class="rules-list">
           <li>
             <span class="bullet">✖</span>
-            <span><strong>Full-Screen Lock:</strong> The assessment runs strictly in full-screen mode. Exiting full-screen triggers a security infraction.</span>
+            <span><strong>Randomized Set Assignment:</strong> A random examination set is assigned automatically on launch with shuffled questions presented strictly one at a time.</span>
           </li>
           <li>
             <span class="bullet">✖</span>
-            <span><strong>Anti-Copy &amp; Anti-Paste:</strong> Right-clicking, copying, cutting, pasting, and developer shortcuts (F12, Ctrl+C, Ctrl+V, Ctrl+U) are permanently disabled.</span>
+            <span><strong>Anti-Copy Canvas Shield:</strong> Questions and options are rendered on watermarked graphics—copying, selecting, right-clicking, and browser AI/copy extensions are blocked.</span>
           </li>
           <li>
             <span class="bullet">✖</span>
-            <span><strong>Tab-Switch, Floating Windows &amp; Circle to Search Blocked:</strong> Opening floating apps, split-screen resizing, OS overlays, Circle to Search, or switching tabs immediately <strong>blacks out questions</strong> and issues a strike.</span>
+            <span><strong>Tab-Switch, Sidebars, Floating Windows &amp; Circle to Search Blocked:</strong> Switching tabs, opening extension sidebars, floating apps, split-screen, or Circle to Search immediately <strong>blacks out questions</strong> and records a strike.</span>
           </li>
           <li>
             <span class="bullet">✖</span>
-            <span><strong>3-Strike Rule:</strong> Accumulating 3 security violations will immediately lock your assessment session.</span>
+            <span><strong>3-Strike Lockout &amp; Strike Logging:</strong> Accumulating 3 strikes locks your session. Your final violation strike count is recorded with your submission receipt.</span>
           </li>
         </ul>
       </div>
 
+      <!-- Candidate Details & Exam Track -->
+      <div class="input-grid">
+        <div class="field-group">
+          <label class="field-label" for="student-name">Student Full Name *</label>
+          <input type="text" id="student-name" class="field-input" placeholder="e.g., Adapaka Yogitha" autocomplete="off" required>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="student-roll">Registration / Roll No *</label>
+          <input type="text" id="student-roll" class="field-input" placeholder="e.g., 261FA04449" autocomplete="off" style="text-transform: uppercase;" required>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="student-section">Section *</label>
+          <select id="student-section" class="field-select" required>
+            <option value="">-- Select Section --</option>
+            <option value="9">Section 9</option>
+            <option value="17">Section 17</option>
+            <option value="53">Section 53</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Assessment Pool / Random Set Mode -->
+      <div style="margin-bottom: 1.25rem;">
+        <label class="field-label" for="exam-track" style="display: block; margin-bottom: 0.4rem;">
+          🎲 Assessment Paper Pool (Auto-Randomized Set)
+        </label>
+        <select id="exam-track" class="field-select" style="width: 100%;">
+          <option value="all">🎲 Randomize Across All 4 Sets (Coding Set 1/2 &amp; AI Tools Set 1/2)</option>
+          <option value="coding">💻 AI Coding Assistants Quiz (Randomly assigns Set 1 or Set 2)</option>
+          <option value="tools">⚙️ AI Tools &amp; Automation Quiz (Randomly assigns Set 1 or Set 2)</option>
+        </select>
+      </div>
+
       <!-- Password Gate -->
       <div style="margin-bottom: 1.5rem;">
-        <label class="field-label" for="exam-password" style="display: block; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; color: var(--ink-secondary);">
+        <label class="field-label" for="exam-password" style="display: block; margin-bottom: 0.4rem;">
           🔑 Examination Access Key / Password *
         </label>
         <div style="position: relative;">
@@ -67,13 +105,13 @@
           <button type="button" id="btn-toggle-pwd" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--ink-muted); font-size: 1.1rem;" title="Show/Hide password" aria-label="Toggle password visibility">👁️</button>
         </div>
         <small id="password-feedback" style="color: var(--accent-crimson); font-size: 0.84rem; margin-top: 0.4rem; display: none; font-weight: 600;">
-          ❌ Invalid Access Key! Please enter the key provided by your instructor.
+          ❌ Please fill in all required fields and enter the valid Access Key.
         </small>
       </div>
 
       <!-- Launch Button -->
       <button type="button" class="btn-launch-exam" id="btn-launch-exam">
-        <span>🚀</span> <span>Unlock &amp; Enter Full-Screen Exam</span>
+        <span>🚀</span> <span>Unlock, Assign Random Set &amp; Enter Full Screen</span>
       </button>
     </div>
   </main>
@@ -82,18 +120,17 @@
   <section class="proctor-exam-wrapper" id="proctor-exam-wrapper" aria-label="Proctored assessment session">
     <!-- Heads-Up Display (HUD) Header -->
     <header class="proctor-hud-bar">
-      <!-- Left: Status & Assessment Title -->
       <div class="hud-left">
         <div class="hud-status-pill">
           <span class="hud-status-dot"></span>
           <span>Proctor Active</span>
         </div>
         <div class="hud-student-info" id="hud-student-display">
-          <strong>Spreadsheet Processing &amp; AI Tools Assessment</strong>
+          <strong id="hud-candidate-label">Candidate</strong>
+          <span class="hud-set-badge" id="hud-set-badge">SET --</span>
         </div>
       </div>
 
-      <!-- Center: Timer & Violations Counter -->
       <div class="hud-center">
         <div class="hud-timer-badge" title="Elapsed examination time">
           <span>⏱️</span>
@@ -109,41 +146,79 @@
         </div>
       </div>
 
-      <!-- Right: Controls -->
       <div class="hud-right">
         <button type="button" class="btn-hud" id="btn-toggle-sound" title="Toggle violation alert audio">
           <span>🔊</span> <span>Sound: ON</span>
         </button>
 
         <button type="button" class="btn-hud" id="btn-toggle-logs" title="View real-time incident audit trail">
-          <span>📋</span> <span>Incident Logs</span>
+          <span>📋</span> <span>Logs</span>
         </button>
 
-        <button type="button" class="btn-hud btn-hud-danger" id="btn-finish-exam" title="Conclude assessment">
-          <span>Finish &amp; Exit ↗</span>
+        <button type="button" class="btn-hud btn-hud-danger" id="btn-abort-exam" title="Cancel and exit">
+          <span>Exit ✕</span>
         </button>
       </div>
     </header>
 
-    <!-- Embedded Google Form Container -->
+    <!-- Native Anti-Copy Canvas Quiz Workspace -->
     <div class="exam-viewport-container" id="exam-viewport-container">
       <div class="privacy-shield-overlay" id="privacy-shield-overlay" aria-hidden="true">
         <div class="shield-box">
           <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">🔒</span>
           <strong>Questions Hidden — Focus Lost</strong>
           <p style="font-size: 0.85rem; margin-top: 0.35rem; color: #CBD5E1;">
-            Floating windows, split-screen, and Circle to Search overlays are blocked. Return exclusively to full-screen exam mode to continue.
+            Floating windows, extension sidebars, split-screen, and Circle to Search overlays are blocked. Return exclusively to full-screen exam mode to continue.
           </p>
         </div>
       </div>
-      <iframe 
-        id="google-quiz-iframe" 
-        class="google-form-iframe" 
-        src="https://docs.google.com/forms/d/e/1FAIpQLSfHq-rjAaI2GY-JWEe8vmE-NgnvPesJyOr_hNuT99NVD88UOw/viewform?embedded=true" 
-        allow="fullscreen" 
-        title="Spreadsheet Processing and AI Tools Quiz Form">
-        Loading assessment form...
-      </iframe>
+
+      <div class="quiz-stage-shell" id="quiz-stage-shell">
+        <!-- Top Progress Header -->
+        <div class="quiz-stage-topbar">
+          <div>
+            <div class="quiz-stage-title" id="stage-set-title">Assessment</div>
+            <div class="quiz-stage-sub" id="stage-progress-label">Question 1 of 20 • 0 Answered</div>
+          </div>
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" id="stage-progress-fill" style="width: 5%;"></div>
+          </div>
+        </div>
+
+        <!-- Question Navigation Dots -->
+        <div class="question-dots-bar" id="question-dots-bar" aria-label="Question navigator"></div>
+
+        <!-- Single Question Anti-Copy Card -->
+        <div class="question-stage-card" id="question-stage-card">
+          <div class="question-meta-row">
+            <span class="q-badge" id="q-number-badge">QUESTION 1 / 20</span>
+            <span class="q-watermark-chip" id="q-watermark-chip">PROTECTED CANVAS</span>
+          </div>
+
+          <!-- High-DPI Watermarked Question Canvas (Zero DOM Text!) -->
+          <div class="canvas-question-box">
+            <canvas id="question-canvas" class="anti-copy-canvas"></canvas>
+          </div>
+
+          <!-- Interactive Options / Inputs Area -->
+          <div id="question-options-area" class="question-options-area"></div>
+
+          <!-- Question Navigation Controls -->
+          <div class="stage-nav-footer">
+            <button type="button" class="btn-stage-nav" id="btn-prev-q">
+              ← Previous
+            </button>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <button type="button" class="btn-stage-nav btn-stage-primary" id="btn-next-q">
+                Next Question →
+              </button>
+              <button type="button" class="btn-stage-nav btn-stage-submit" id="btn-submit-exam" style="display: none;">
+                ✅ Submit Exam &amp; Record Score
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -161,7 +236,7 @@
       </div>
 
       <p style="font-size: 0.85rem; color: var(--ink-secondary); margin-bottom: 1.5rem;">
-        All tab switches and focus losses are logged with exact timestamps. Accumulating 3 strikes results in immediate session termination.
+        All tab switches, floating windows, sidebars, and focus losses are logged with timestamps and included in your strike record.
       </p>
 
       <button type="button" class="btn-resume-fullscreen" id="btn-resume-fullscreen">
@@ -180,8 +255,8 @@
       <p style="font-size: 1.05rem; line-height: 1.6; color: #CBD5E1; margin-bottom: 1.25rem;">
         You have exceeded the maximum threshold of <strong>3 security violations</strong>. Further interaction with this examination has been suspended.
       </p>
-      <div style="background: rgba(0,0,0,0.4); padding: 0.85rem; border-radius: 8px; font-family: var(--font-mono); font-size: 0.88rem; color: #F87171; margin-bottom: 1.75rem;">
-        Status: Suspended due to repeated security infractions
+      <div id="lockout-meta-box" style="background: rgba(0,0,0,0.4); padding: 0.85rem; border-radius: 8px; font-family: var(--font-mono); font-size: 0.86rem; color: #F87171; margin-bottom: 1.5rem;">
+        Status: Suspended due to repeated security infractions (Strikes: 3 / 3)
       </div>
       <p style="font-size: 0.85rem; color: #94A3B8; margin-bottom: 1.5rem;">
         Your audit trail has been recorded. Please contact your examination proctor or course instructor immediately.
@@ -192,18 +267,41 @@
     </div>
   </div>
 
-  <!-- ==================== 5. AUDIT LOG DRAWER ==================== -->
+  <!-- ==================== 5. SUBMISSION RECEIPT OVERLAY ==================== -->
+  <div class="lockout-overlay" id="receipt-overlay" role="dialog" aria-modal="true" style="background: rgba(15, 23, 42, 0.96);">
+    <div class="lockout-card" style="border-color: var(--accent-emerald); box-shadow: 0 0 45px rgba(5, 150, 105, 0.35); max-width: 640px;">
+      <span style="font-size: 3.5rem; display: block; margin-bottom: 0.75rem;">✅</span>
+      <h2 style="font-family: var(--font-serif); font-size: 1.9rem; color: #34D399; margin-bottom: 0.5rem;">
+        Assessment Submitted Successfully
+      </h2>
+      <p style="font-size: 0.95rem; color: #CBD5E1; margin-bottom: 1.25rem;">
+        Your answers and proctoring report have been transmitted to the Google Form assessment database.
+      </p>
+      <div id="receipt-details-box" class="receipt-grid"></div>
+      <p style="font-size: 0.8rem; color: #94A3B8; margin: 1.25rem 0;">
+        Keep a screenshot of this receipt if requested by your instructor.
+      </p>
+      <a href="./index.html" class="btn-launch-exam" style="text-decoration: none; background: var(--accent-emerald);">
+        <span>🏛️</span> <span>Return to AI Athenaeum Portal</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== 6. AUDIT LOG DRAWER ==================== -->
   <aside class="incident-drawer" id="incident-drawer" aria-label="Security audit trail">
     <div class="drawer-header">
       <span>🛡️ Real-Time Security Incident Audit Trail</span>
       <button type="button" class="btn-hud" id="btn-close-drawer" style="padding: 0.2rem 0.6rem;">✕ Close</button>
     </div>
     <div class="drawer-content" id="incident-log-content">
-      <div class="log-entry">[00:00:00] <strong>SYSTEM</strong>: Proctoring engine initialized. Waiting for candidate launch.</div>
+      <div class="log-entry">[00:00:00] <strong>SYSTEM</strong>: Canvas proctoring engine initialized.</div>
     </div>
   </aside>
 
+  <!-- Extracted Google Form Sets Manifest -->
+  <script src="./quiz_sets_data.js?v=20261205"></script>
+
   <!-- Proctoring Controller Script -->
-  <script src="./quiz_script.js?v=20261201"></script>
+  <script src="./quiz_script.js?v=20261205"></script>
 </body>
 </html>
