@@ -1317,7 +1317,7 @@ class TodoStore {
     const btnStart = document.getElementById('btn-start-main-test');
     const btnTogglePwd = document.getElementById('btn-toggle-main-pwd');
     const errorEl = document.getElementById('main-pwd-error');
-    const REQUIRED_KEY = 'sec_9_17_53';
+    const REQUIRED_KEY = 'agentic_ai_tools';
 
     if (btnTogglePwd && pwdInput) {
       btnTogglePwd.addEventListener('click', () => {

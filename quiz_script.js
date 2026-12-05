@@ -764,7 +764,7 @@
   /* ==========================================================================
      EXAM LAUNCH, SUBMISSION TO GOOGLE FORMS & EXIT
      ========================================================================== */
-  const REQUIRED_PASSWORD = 'sec_9_17_53';
+  const REQUIRED_PASSWORD = 'agentic_ai_tools';
 
   function startExam() {
     const nameInput = document.getElementById('student-name');
@@ -879,10 +879,18 @@
     params.append('pageHistory', '0');
     if (state.assignedSet.fbzx) params.append('fbzx', state.assignedSet.fbzx);
 
-    // Automatically submit Student Name + Roll + Section + Strikes if Google Form field is configured
-    if (state.assignedSet.nameWithStrikesEntryId) {
-      const compositeIdentity = `${state.studentName} (${state.studentRoll} | Sec ${state.studentSection}) [Strikes: ${state.violationCount}/${state.maxViolations}]`;
-      params.append(`entry.${state.assignedSet.nameWithStrikesEntryId}`, compositeIdentity);
+    // Automatically populate Name, Reg No., Section & Strikes Count into Google Form fields
+    if (state.assignedSet.nameEntryId) {
+      params.append(`entry.${state.assignedSet.nameEntryId}`, state.studentName);
+    }
+    if (state.assignedSet.regEntryId) {
+      params.append(`entry.${state.assignedSet.regEntryId}`, state.studentRoll);
+    }
+    if (state.assignedSet.secEntryId) {
+      params.append(`entry.${state.assignedSet.secEntryId}`, state.studentSection);
+    }
+    if (state.assignedSet.strikesEntryId) {
+      params.append(`entry.${state.assignedSet.strikesEntryId}`, `${state.violationCount} / ${state.maxViolations}`);
     }
 
     // Append all question answers using their authentic Google Form entry IDs

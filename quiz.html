@@ -32,7 +32,7 @@
 
       <h1 class="onboarding-title">AI Coding Assistants &amp; Automation Quiz</h1>
       <p class="onboarding-desc">
-        Official randomized assessment for <strong>Section 9</strong>, <strong>Section 17</strong>, and <strong>Section 53</strong>. Clicking launch randomly assigns your paper set and records your answers directly to the official database.
+        Official randomized assessment across all participating sections. Enter your details cleanly below—clicking launch randomly assigns your paper set and submits your responses &amp; strike count directly to the Google Form database.
       </p>
 
       <!-- Security Rules Panel -->
@@ -74,12 +74,7 @@
 
         <div class="field-group">
           <label class="field-label" for="student-section">Section *</label>
-          <select id="student-section" class="field-select" required>
-            <option value="">-- Select Section --</option>
-            <option value="9">Section 9</option>
-            <option value="17">Section 17</option>
-            <option value="53">Section 53</option>
-          </select>
+          <input type="text" id="student-section" class="field-input" placeholder="e.g., 9, 17, 53, ..." autocomplete="off" required>
         </div>
       </div>
 
@@ -299,9 +294,9 @@
   </aside>
 
   <!-- Extracted Google Form Sets Manifest -->
-  <script src="./quiz_sets_data.js?v=20261205"></script>
+  <script src="./quiz_sets_data.js?v=20261205b"></script>
 
   <!-- Proctoring Controller Script -->
-  <script src="./quiz_script.js?v=20261205"></script>
+  <script src="./quiz_script.js?v=20261205b"></script>
 </body>
 </html>

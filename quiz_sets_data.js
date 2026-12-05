@@ -1,8 +1,7 @@
 /**
  * PROCTORED QUIZ SETS DATA MANIFEST (4 RANDOMIZED SETS)
- * Auto-extracted from the 4 official Google Forms so questions render natively
- * onto anti-copy Canvas elements while submitting directly to each Google Form's
- * /formResponse endpoint—automatically populating "Strikes count" with Name, Roll, Sec & Strikes.
+ * Auto-extracted from the 4 official Google Forms with dedicated entry IDs
+ * for Name, Reg No., Section, Strikes Count, and randomized quiz items.
  */
 
 window.PROCTORED_QUIZ_SETS = [
@@ -14,8 +13,11 @@ window.PROCTORED_QUIZ_SETS = [
     "shortUrl": "https://forms.gle/QZPsQxPw2f3SjrEc7",
     "formResponseUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdy9gCdDtrj9xSMt8LmzfFIhqcGylVEyEmx8d9n3k9jo1OJEg/formResponse",
     "embeddedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdy9gCdDtrj9xSMt8LmzfFIhqcGylVEyEmx8d9n3k9jo1OJEg/viewform?embedded=true",
-    "fbzx": "3454843145643147338",
-    "nameWithStrikesEntryId": "2045093185",
+    "fbzx": "3999481440310004983",
+    "nameEntryId": "1072560852",
+    "regEntryId": "553403287",
+    "secEntryId": "676451947",
+    "strikesEntryId": "2045093185",
     "questions": [
       {
         "type": 2,
@@ -236,8 +238,11 @@ window.PROCTORED_QUIZ_SETS = [
     "shortUrl": "https://forms.gle/ST1WhBB5q9TyDWBS8",
     "formResponseUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfNJeVAHyXlssbDhtGMcPoQhXkqa7Op6UaNtQK3GSyvKmg44Q/formResponse",
     "embeddedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfNJeVAHyXlssbDhtGMcPoQhXkqa7Op6UaNtQK3GSyvKmg44Q/viewform?embedded=true",
-    "fbzx": "4401309227819999121",
-    "nameWithStrikesEntryId": "1118095845",
+    "fbzx": "-3177419647139028983",
+    "nameEntryId": "1599468443",
+    "regEntryId": "1397047286",
+    "secEntryId": "1970175225",
+    "strikesEntryId": "1118095845",
     "questions": [
       {
         "type": 2,
@@ -477,8 +482,11 @@ window.PROCTORED_QUIZ_SETS = [
     "shortUrl": "https://forms.gle/dSxxaPDfFgZUYmGSA",
     "formResponseUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfb6qr3L1yFiN7T4B61AAeqv-JsFrYvMji2NLe9atAEfoCTPw/formResponse",
     "embeddedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfb6qr3L1yFiN7T4B61AAeqv-JsFrYvMji2NLe9atAEfoCTPw/viewform?embedded=true",
-    "fbzx": "8598211062923092448",
-    "nameWithStrikesEntryId": "598521540",
+    "fbzx": "676860782836623770",
+    "nameEntryId": "905007282",
+    "regEntryId": "2118430805",
+    "secEntryId": "790473517",
+    "strikesEntryId": "598521540",
     "questions": [
       {
         "type": 2,
@@ -715,8 +723,11 @@ window.PROCTORED_QUIZ_SETS = [
     "shortUrl": "https://forms.gle/GhgddCkTFvYk4qtW8",
     "formResponseUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfQRtlvRmOiSj3XUBqzMRm8bHmmRyDJ2jYmGuTA9Yx4bwCexQ/formResponse",
     "embeddedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfQRtlvRmOiSj3XUBqzMRm8bHmmRyDJ2jYmGuTA9Yx4bwCexQ/viewform?embedded=true",
-    "fbzx": "-7846073629171983112",
-    "nameWithStrikesEntryId": "526260621",
+    "fbzx": "-4589612412727796181",
+    "nameEntryId": "1048769398",
+    "regEntryId": "645812581",
+    "secEntryId": "1569630588",
+    "strikesEntryId": "526260621",
     "questions": [
       {
         "type": 2,
