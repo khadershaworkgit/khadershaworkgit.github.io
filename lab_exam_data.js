@@ -1,7 +1,6 @@
 /**
  * AGENTIC AI TOOLS - INTERNAL LAB EXAM (4 SETS) & SECTION ROSTER MANIFEST
- * Extracted from Section 9, 17, and 53 rosters (Reg No & Name only)
- * and Agentic_Tools_Internal_Lab_Exam_4_Sets.docx.
+ * Sections 1, 4, 9, 13, 17, and 53 (Reg No & Name only) + 4 Question Paper Sets.
  * Each student is deterministically assigned Set 1-4 in sorted registration order.
  */
 
@@ -193,6 +192,665 @@ window.LAB_EXAM_DATA = {
     }
   ],
   "rosters": {
+    "1": [
+      {
+        "reg": "261FA04027",
+        "name": "VELAGA DEVI SRILAKSHMI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04082",
+        "name": "MALEMPATI LEELA ANIRUDH",
+        "set": 2
+      },
+      {
+        "reg": "261FA04089",
+        "name": "BOMMAREDDY HARINI THANUSHKA REDDY",
+        "set": 3
+      },
+      {
+        "reg": "261FA04092",
+        "name": "KOMMA SUNITHA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04129",
+        "name": "KONIJETI MIDHULA SRI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04145",
+        "name": "NETTEM BALA NIKHIL",
+        "set": 2
+      },
+      {
+        "reg": "261FA04162",
+        "name": "CHEGIREDDY V SATYA SAI PRANEETH REDDY",
+        "set": 3
+      },
+      {
+        "reg": "261FA04190",
+        "name": "THOTAKURA HEMA HASINI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04196",
+        "name": "DUGGINENI HITESH CHOWDARY",
+        "set": 1
+      },
+      {
+        "reg": "261FA04219",
+        "name": "VUNDAVALLI HARSHAD RAM KUMAR",
+        "set": 2
+      },
+      {
+        "reg": "261FA04241",
+        "name": "NAVEED ALI SHAIK",
+        "set": 3
+      },
+      {
+        "reg": "261FA04254",
+        "name": "RAHUL KUMAR",
+        "set": 4
+      },
+      {
+        "reg": "261FA04259",
+        "name": "DONAVALLI BINDHU",
+        "set": 1
+      },
+      {
+        "reg": "261FA04261",
+        "name": "KOTHAMASU RAMYA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04278",
+        "name": "SOMEPALLI DILEEP CHOWDARY",
+        "set": 3
+      },
+      {
+        "reg": "261FA04283",
+        "name": "TAPASWINI VENKATRAMARAO MADDIPATHI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04401",
+        "name": "NALLURI SAI AKASH",
+        "set": 1
+      },
+      {
+        "reg": "261FA04455",
+        "name": "MATSA LAKSHMI SAI PAVAN KUMAR",
+        "set": 2
+      },
+      {
+        "reg": "261FA04540",
+        "name": "MADDI CHARISHMA LAKSHMI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04604",
+        "name": "MAKKENA MEGHANA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04634",
+        "name": "KOLISETTY YOGENDRA AMARESH",
+        "set": 1
+      },
+      {
+        "reg": "261FA04640",
+        "name": "DASARI POOJENDRA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04647",
+        "name": "DOVARI BHAVANA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04656",
+        "name": "DASARI RAVI KUMAR",
+        "set": 4
+      },
+      {
+        "reg": "261FA04673",
+        "name": "NERELLA BALA MANOJ KUMAR",
+        "set": 1
+      },
+      {
+        "reg": "261FA04678",
+        "name": "VINNAMALA SAI REETHIKA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04695",
+        "name": "RAMISETTI HARSHAVARDHAN",
+        "set": 3
+      },
+      {
+        "reg": "261FA04697",
+        "name": "KAiTEPALLI CHARANTEJA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04700",
+        "name": "SHAIK MAHEBOOBA MUSKAN MAHEK",
+        "set": 1
+      },
+      {
+        "reg": "261FA04732",
+        "name": "BHRUGUBANDA VENKAT ROHIT",
+        "set": 2
+      },
+      {
+        "reg": "261FA04778",
+        "name": "KOMMA NAGA SAI ANIRUDH",
+        "set": 3
+      },
+      {
+        "reg": "261FA04800",
+        "name": "TELLAMEKALA DIVYA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04801",
+        "name": "TALLURI SRI CHARAN",
+        "set": 1
+      },
+      {
+        "reg": "261FA04828",
+        "name": "MANDA FLORENCE",
+        "set": 2
+      },
+      {
+        "reg": "261FA04855",
+        "name": "REDDY SINDHU SAI PRASANNA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04857",
+        "name": "KANCHARLA VYSHNAVI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04903",
+        "name": "KODURI VENKATA KARTHIK",
+        "set": 1
+      },
+      {
+        "reg": "261FA04910",
+        "name": "BANDI VARNIKA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04977",
+        "name": "BATTULA RAKSHITHA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04978",
+        "name": "CHITTELA CHAITANYA SIVA NAGA ABHIRAM",
+        "set": 4
+      },
+      {
+        "reg": "261FA04A10",
+        "name": "YARRAMOTHU KOTU SAI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04A15",
+        "name": "POLEBOINA ABHINAVA TEJ",
+        "set": 2
+      },
+      {
+        "reg": "261FA04A19",
+        "name": "NARRA ESTHERU RANI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04A37",
+        "name": "RAMAVATHU YOGESWAR NAIK",
+        "set": 4
+      },
+      {
+        "reg": "261FA04A43",
+        "name": "PAMALA SAI SAKETH REDDY",
+        "set": 1
+      },
+      {
+        "reg": "261FA04A69",
+        "name": "BONTHU NANDU RAM",
+        "set": 2
+      },
+      {
+        "reg": "261FA04A91",
+        "name": "CHANAPATHI KARTHIK",
+        "set": 3
+      },
+      {
+        "reg": "261FA04B24",
+        "name": "YAKKATI NAVEEN VENKATA BHANU SANDEEP",
+        "set": 4
+      },
+      {
+        "reg": "261FA04B28",
+        "name": "SINGAMSETTY LAKSHMI SUSWARA",
+        "set": 1
+      },
+      {
+        "reg": "261FA04B60",
+        "name": "TURRA TULASI",
+        "set": 2
+      },
+      {
+        "reg": "261FA04B74",
+        "name": "SUDULAGUNTLA NEELIMA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04B79",
+        "name": "CHALLA SIVA KARTHIK",
+        "set": 4
+      },
+      {
+        "reg": "261FA04B86",
+        "name": "PASAM SANJUKTHA VENKATA SAI DURGA",
+        "set": 1
+      },
+      {
+        "reg": "261FA04C03",
+        "name": "VELURU HARSHITHA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04C14",
+        "name": "D SAHITHI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04C51",
+        "name": "PARITALA SRI RAJYA LAKSHMI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04C57",
+        "name": "MANDAVA RAJYA LAKSHMI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04F50",
+        "name": "BHIMANENI JASWITHA",
+        "set": 2
+      }
+    ],
+    "4": [
+      {
+        "reg": "261FA04041",
+        "name": "SANAKA GANESH SARAN",
+        "set": 1
+      },
+      {
+        "reg": "261FA04050",
+        "name": "VEMULA HEMANTH",
+        "set": 2
+      },
+      {
+        "reg": "261FA04085",
+        "name": "GARIMELLA JAHNAVI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04091",
+        "name": "KUNCHAPARTHI SAI ANIL",
+        "set": 4
+      },
+      {
+        "reg": "261FA04117",
+        "name": "MAHANKALI KOWSHIK",
+        "set": 1
+      },
+      {
+        "reg": "261FA04121",
+        "name": "DIDDALA LAKSHMI",
+        "set": 2
+      },
+      {
+        "reg": "261FA04160",
+        "name": "KAMADANA LAKSHMI LIKHITHA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04205",
+        "name": "KEDARI SAI MAHITHA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04250",
+        "name": "SHAIK MOHAMMAD ABDUL HALEEM",
+        "set": 1
+      },
+      {
+        "reg": "261FA04252",
+        "name": "CHATAKONDU BHAVYA SREE",
+        "set": 2
+      },
+      {
+        "reg": "261FA04258",
+        "name": "PONAKALA CHARISHMA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04262",
+        "name": "KALAVALA MANASA LAKSHMI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04286",
+        "name": "BABBEPALLI HASINI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04293",
+        "name": "MURAM LAKSHMI SARANYA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04311",
+        "name": "LAGADAPATI SNEHA LATHA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04313",
+        "name": "CHIKKALA SHANMUKHA SRI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04326",
+        "name": "CHUNDRU TEJASRI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04339",
+        "name": "BHAVIRISETTY YASWANTH",
+        "set": 2
+      },
+      {
+        "reg": "261FA04358",
+        "name": "KOTHAPALLI JASWANTH CHOWDARY",
+        "set": 3
+      },
+      {
+        "reg": "261FA04361",
+        "name": "RAMARAJU SAMBA SIVARAO",
+        "set": 4
+      },
+      {
+        "reg": "261FA04362",
+        "name": "KANCHARLA MAHENDER",
+        "set": 1
+      },
+      {
+        "reg": "261FA04366",
+        "name": "PARUMANCHALA SAI KARISHMA BEGUM",
+        "set": 2
+      },
+      {
+        "reg": "261FA04367",
+        "name": "THOTA AKSHAYA SAI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04375",
+        "name": "AKULA VENKATA SAI KARTHIK",
+        "set": 4
+      },
+      {
+        "reg": "261FA04426",
+        "name": "THUMMA RASHMITHA REDDY",
+        "set": 1
+      },
+      {
+        "reg": "261FA04427",
+        "name": "DACHEPALLI JOSHNA SRI",
+        "set": 2
+      },
+      {
+        "reg": "261FA04437",
+        "name": "MIDATANA YERNI JASWANTH NAIDU",
+        "set": 3
+      },
+      {
+        "reg": "261FA04448",
+        "name": "CHALLA MOULI RAM PRASAD",
+        "set": 4
+      },
+      {
+        "reg": "261FA04465",
+        "name": "SHAIK AFRID",
+        "set": 1
+      },
+      {
+        "reg": "261FA04471",
+        "name": "PANGULURI HARISH KUMAR",
+        "set": 2
+      },
+      {
+        "reg": "261FA04473",
+        "name": "NANDIGAM RITHWIKA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04474",
+        "name": "SHAIK MOHAMMAD ARIF",
+        "set": 4
+      },
+      {
+        "reg": "261FA04520",
+        "name": "JAMALLAMUDI YASHA SRI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04526",
+        "name": "BUTHARAJU AKSHAYA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04599",
+        "name": "TAPA DEVI LAKSHMI BHARGAVI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04616",
+        "name": "GUNDA GOPALA KRISHNA PRASAD",
+        "set": 4
+      },
+      {
+        "reg": "261FA04621",
+        "name": "MEKALA VENKATA SAI KUMAR",
+        "set": 1
+      },
+      {
+        "reg": "261FA04674",
+        "name": "UDDAGIRI LAKSHMI ANNAPURNA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04702",
+        "name": "GONDI MONIKA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04714",
+        "name": "JAVVAJI BHARGAVI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04725",
+        "name": "SHAIK APSAR",
+        "set": 1
+      },
+      {
+        "reg": "261FA04726",
+        "name": "NALLAPANENI KALYAN SAI",
+        "set": 2
+      },
+      {
+        "reg": "261FA04761",
+        "name": "ALLI PAVAN SAI SRI HARSHA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04772",
+        "name": "PARISIGANI GEETHIKA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04773",
+        "name": "NAVEEN YADAV",
+        "set": 1
+      },
+      {
+        "reg": "261FA04784",
+        "name": "MAVUDURI JASMIN SATWIKA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04786",
+        "name": "RAMINENI MOHITH",
+        "set": 3
+      },
+      {
+        "reg": "261FA04815",
+        "name": "SHAIK REHAMAN",
+        "set": 4
+      },
+      {
+        "reg": "261FA04872",
+        "name": "LANJEPALLI DEVA RAJU",
+        "set": 1
+      },
+      {
+        "reg": "261FA04904",
+        "name": "ATTALURI THANU SRI",
+        "set": 2
+      },
+      {
+        "reg": "261FA04942",
+        "name": "CHERUKURI YESHWANTH",
+        "set": 3
+      },
+      {
+        "reg": "261FA04956",
+        "name": "RAKSHITHA JARUGULA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04960",
+        "name": "KOTA YEHOSHUVA",
+        "set": 1
+      },
+      {
+        "reg": "261FA04964",
+        "name": "TALLURI AMRUTHA RANI",
+        "set": 2
+      },
+      {
+        "reg": "261FA04969",
+        "name": "KOTHAPALLI KARTHIK",
+        "set": 3
+      },
+      {
+        "reg": "261FA04974",
+        "name": "ARIGA TEJA SREE",
+        "set": 4
+      },
+      {
+        "reg": "261FA04993",
+        "name": "LAM VENUGOPAL",
+        "set": 1
+      },
+      {
+        "reg": "261FA04A09",
+        "name": "JUPUDI PETER",
+        "set": 2
+      },
+      {
+        "reg": "261FA04A38",
+        "name": "GUJJU VASANTHI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04A88",
+        "name": "GUTTA SAI MADHAV",
+        "set": 4
+      },
+      {
+        "reg": "261FA04B08",
+        "name": "CHATRI LOKESH",
+        "set": 1
+      },
+      {
+        "reg": "261FA04B35",
+        "name": "THANGIRALA SRI CHAITRA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04B37",
+        "name": "MUDDA VEERA BHADRA NAIDU",
+        "set": 3
+      },
+      {
+        "reg": "261FA04B63",
+        "name": "VALLAMPATI GOWRI ROSHINI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04B81",
+        "name": "POLU VENKATA HARSHAVARDHAN REDDY",
+        "set": 1
+      },
+      {
+        "reg": "261FA04B88",
+        "name": "YALLAMGARI JEEVAN",
+        "set": 2
+      },
+      {
+        "reg": "261FA04B98",
+        "name": "THALLAPUREDDY KEERTHI REDDY",
+        "set": 3
+      },
+      {
+        "reg": "261FA04C15",
+        "name": "BHASHYAM SAI SARANYA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04C22",
+        "name": "NALLA SOMA SEKHARA SATYANARAYANA",
+        "set": 1
+      },
+      {
+        "reg": "261FA04C39",
+        "name": "BALLA BALA SATYA PAVAN KUMAR",
+        "set": 2
+      },
+      {
+        "reg": "261FA04C41",
+        "name": "CHAVA PRANAY",
+        "set": 3
+      },
+      {
+        "reg": "261FA04C47",
+        "name": "PUNNAM JYOTHI SAI KRISHNA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04F48",
+        "name": "BANDI SAI TEJA SRI",
+        "set": 1
+      }
+    ],
     "9": [
       {
         "reg": "261FA04001",
@@ -558,6 +1216,378 @@ window.LAB_EXAM_DATA = {
         "reg": "261FA04E91",
         "name": "SAHIL RAJ",
         "set": 1
+      }
+    ],
+    "13": [
+      {
+        "reg": "261FA04020",
+        "name": "PAGADAM DEVI KARTHIK REDDY",
+        "set": 1
+      },
+      {
+        "reg": "261FA04036",
+        "name": "KSHATRIYA PARTHIV PRATAP SINGH",
+        "set": 2
+      },
+      {
+        "reg": "261FA04037",
+        "name": "GOLLAPUDI ASWITH",
+        "set": 3
+      },
+      {
+        "reg": "261FA04038",
+        "name": "KAKARLAPUDI ASHRITHA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04043",
+        "name": "CHANDIKA HARSHITHA",
+        "set": 1
+      },
+      {
+        "reg": "261FA04059",
+        "name": "SUNKARA VARSHITHA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04074",
+        "name": "IKKURTHI DEVAKI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04083",
+        "name": "MANNEM RAMYA SRI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04084",
+        "name": "SHAIK RAHIMA",
+        "set": 1
+      },
+      {
+        "reg": "261FA04086",
+        "name": "KANCHUKOMMALA NAGA RAJU",
+        "set": 2
+      },
+      {
+        "reg": "261FA04097",
+        "name": "SOMU KHAMAR JASWANTH KRISHNA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04101",
+        "name": "CHEEMALADINNE SANJANA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04104",
+        "name": "AKSHARA BANDARU",
+        "set": 1
+      },
+      {
+        "reg": "261FA04130",
+        "name": "RAGIPATI FAZALUS SAMAD",
+        "set": 2
+      },
+      {
+        "reg": "261FA04144",
+        "name": "SHAIK BADULLA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04152",
+        "name": "YARLAGADDA SWATHI SRI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04169",
+        "name": "PERLA CHARITHA SAI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04184",
+        "name": "ARAVETI VINUTHNA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04199",
+        "name": "KATURI MANOBHIRAM",
+        "set": 3
+      },
+      {
+        "reg": "261FA04200",
+        "name": "KHAREEDU HEMA SAI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04202",
+        "name": "DODDA TEJA VARDHAN REDDY",
+        "set": 1
+      },
+      {
+        "reg": "261FA04203",
+        "name": "VIVEK GADDE",
+        "set": 2
+      },
+      {
+        "reg": "261FA04212",
+        "name": "SHAIK MOHAMMED ABDUL SHAHID",
+        "set": 3
+      },
+      {
+        "reg": "261FA04221",
+        "name": "KANNA JYOTHSNA PRIYA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04234",
+        "name": "DACHEPALLI SRI KRISHNA KOWSHIK",
+        "set": 1
+      },
+      {
+        "reg": "261FA04236",
+        "name": "BELLAM CHAITANYA KRISHNA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04266",
+        "name": "MAGAM MADHAV",
+        "set": 3
+      },
+      {
+        "reg": "261FA04269",
+        "name": "CHAPPIDI VINAY AKHIL",
+        "set": 4
+      },
+      {
+        "reg": "261FA04270",
+        "name": "KRISHNA RAJESH",
+        "set": 1
+      },
+      {
+        "reg": "261FA04275",
+        "name": "BANDAMRAVURI LAKSHMI PRASANNA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04320",
+        "name": "PARUCHURI SIRI CHANDANA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04322",
+        "name": "SHAIK RAYYAN AZEEM",
+        "set": 4
+      },
+      {
+        "reg": "261FA04327",
+        "name": "KURICHETI JOSHNA HARSHA VARDHNI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04380",
+        "name": "BALINA SYAM",
+        "set": 2
+      },
+      {
+        "reg": "261FA04467",
+        "name": "GONDI HIMA SRI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04470",
+        "name": "SHAIK GUFRAN",
+        "set": 4
+      },
+      {
+        "reg": "261FA04477",
+        "name": "GUMMADI POORNIMA",
+        "set": 1
+      },
+      {
+        "reg": "261FA04493",
+        "name": "SHAIK RUKSANA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04499",
+        "name": "KONAKALLA SAI SASHANK",
+        "set": 3
+      },
+      {
+        "reg": "261FA04501",
+        "name": "SHAIK SANAULLA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04579",
+        "name": "KATRAGADDA TANU SRI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04706",
+        "name": "LINGINENI SAI SANJANA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04752",
+        "name": "SAYYAD MOHAMMAD ALI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04757",
+        "name": "DONEPUDI POOJITHA NAGA SAI",
+        "set": 4
+      },
+      {
+        "reg": "261FA04796",
+        "name": "KESARI GIRIDHAR KUMAR REDDY",
+        "set": 1
+      },
+      {
+        "reg": "261FA04811",
+        "name": "NALLURI HEMA PURNIMA SRI",
+        "set": 2
+      },
+      {
+        "reg": "261FA04862",
+        "name": "BAPATLA NIKITHA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04898",
+        "name": "PATHAN KARIMULLA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04899",
+        "name": "EEPURI DEVA RAJU",
+        "set": 1
+      },
+      {
+        "reg": "261FA04900",
+        "name": "BOMMU SYMON RONALD",
+        "set": 2
+      },
+      {
+        "reg": "261FA04906",
+        "name": "BALABHADRA MAHIMA KUMARI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04912",
+        "name": "MEDIDA RAKESH",
+        "set": 4
+      },
+      {
+        "reg": "261FA04915",
+        "name": "JANAMALA ACSAH",
+        "set": 1
+      },
+      {
+        "reg": "261FA04917",
+        "name": "BANAVATHU BHAGYESWARI BAI",
+        "set": 2
+      },
+      {
+        "reg": "261FA04929",
+        "name": "GUDURI KRANTHI KUMAR",
+        "set": 3
+      },
+      {
+        "reg": "261FA04945",
+        "name": "PULLAGURA AMRUTHA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04948",
+        "name": "CHILUVURU LIRITHA",
+        "set": 1
+      },
+      {
+        "reg": "261FA04963",
+        "name": "VADLAMUDI SATYA MANIKANTA",
+        "set": 2
+      },
+      {
+        "reg": "261FA04980",
+        "name": "PULLAGURA SATHWIK",
+        "set": 3
+      },
+      {
+        "reg": "261FA04A25",
+        "name": "AVULAMANDA RAVEENDRA BABU",
+        "set": 4
+      },
+      {
+        "reg": "261FA04A44",
+        "name": "SAKA TEJASWINI",
+        "set": 1
+      },
+      {
+        "reg": "261FA04B01",
+        "name": "BANDARU RAMCHARAN",
+        "set": 2
+      },
+      {
+        "reg": "261FA04B56",
+        "name": "SIKHAKOLLI MANASA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04B97",
+        "name": "SHAIK INAYATHULLA",
+        "set": 4
+      },
+      {
+        "reg": "261FA04F11",
+        "name": "MANCHIKALAPATI VISHITHA",
+        "set": 1
+      },
+      {
+        "reg": "261FA04F19",
+        "name": "MUTHAREDDY VENKATA HARISH KUMAR REDDY",
+        "set": 2
+      },
+      {
+        "reg": "261FA04F20",
+        "name": "PUVVADA JESMITHA",
+        "set": 3
+      },
+      {
+        "reg": "261FA04F27",
+        "name": "PASUMARTHI SRI VINAY",
+        "set": 4
+      },
+      {
+        "reg": "261FA04F29",
+        "name": "KOTTE VIVEK",
+        "set": 1
+      },
+      {
+        "reg": "261FA04F30",
+        "name": "BATTULA SRINU",
+        "set": 2
+      },
+      {
+        "reg": "261FA04F31",
+        "name": "BHIMAVARAPU RENUKA KUMARI",
+        "set": 3
+      },
+      {
+        "reg": "261FA04F34",
+        "name": "ASHISH KUMAR BARANWAL",
+        "set": 4
+      },
+      {
+        "reg": "261FA04F35",
+        "name": "SUDHANSHU KUMAR RAO",
+        "set": 1
+      },
+      {
+        "reg": "261FA04F38",
+        "name": "MADA LAKSHMI GANESH",
+        "set": 2
       }
     ],
     "17": [

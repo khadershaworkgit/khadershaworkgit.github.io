@@ -40,7 +40,7 @@
         <ul class="rules-list">
           <li>
             <span class="bullet">✖</span>
-            <span><strong>Roster-Verified Assigned Set:</strong> Your Set (1–4) is locked to your official Registration Number across Sections 9, 17, and 53. Refreshing cannot change your assigned Set.</span>
+            <span><strong>Roster-Verified Assigned Set:</strong> Your Set (1–4) is locked to your official Registration Number across Sections 1, 4, 9, 13, 17, and 53. Refreshing cannot change your assigned Set.</span>
           </li>
           <li>
             <span class="bullet">✖</span>
@@ -63,7 +63,10 @@
           <label class="field-label" for="lab-section">1. Select Section *</label>
           <select id="lab-section" class="field-select" required>
             <option value="">-- Choose Section --</option>
+            <option value="1">Section 1 (58 Students)</option>
+            <option value="4">Section 4 (73 Students)</option>
             <option value="9">Section 9 (73 Students)</option>
+            <option value="13">Section 13 (74 Students)</option>
             <option value="17">Section 17 (75 Students)</option>
             <option value="53">Section 53 (72 Students)</option>
           </select>
@@ -109,7 +112,10 @@
               <div class="field-group">
                 <label class="field-label" for="fac-sec">Section</label>
                 <select id="fac-sec" class="field-select">
-                  <option value="9">Section 9</option>
+                  <option value="1">Section 1</option>
+                  <option value="4">Section 4</option>
+                  <option value="9" selected>Section 9</option>
+                  <option value="13">Section 13</option>
                   <option value="17">Section 17</option>
                   <option value="53">Section 53</option>
                 </select>
@@ -287,9 +293,9 @@
   </aside>
 
   <!-- Section Rosters & 4 Lab Exam Sets Manifest -->
-  <script src="./lab_exam_data.js?v=20261208"></script>
+  <script src="./lab_exam_data.js?v=20261208b"></script>
 
   <!-- Lab Exam Proctoring Controller -->
-  <script src="./lab_exam_script.js?v=20261208"></script>
+  <script src="./lab_exam_script.js?v=20261208b"></script>
 </body>
 </html>
