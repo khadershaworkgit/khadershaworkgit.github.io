@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internal Lab Examination (4 Sets) | Agentic AI Tools</title>
+  <meta name="description" content="Official VFSTR Internal Lab Examination Portal for Sections 9, 17, and 53. Lookup assigned set by Registration Number with anti-copy Canvas protection and proctoring.">
+
+  <!-- Reuse Proctoring & Athenaeum Stylesheet -->
+  <link rel="stylesheet" href="./quiz_style.css?v=20261208">
+</head>
+<body>
+
+  <!-- Toast Notification for Blocked Actions -->
+  <div id="copy-toast" class="copy-block-toast" role="alert" aria-live="assertive"></div>
+
+  <!-- ==================== 1. STUDENT LOOKUP & BRIEFING ==================== -->
+  <main class="onboarding-container" id="onboarding-screen">
+    <div class="onboarding-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+        <div class="exam-badge" style="margin-bottom: 0;">
+          <span>🧪</span>
+          <span>VFSTR - Vadlamudi • Internal Lab</span>
+        </div>
+        <a href="./index.html" style="font-size: 0.85rem; font-weight: 600; color: var(--accent-navy); text-decoration: none;">
+          ← Return to Portal
+        </a>
+      </div>
+
+      <h1 class="onboarding-title">Agentic AI Tools — Internal Lab Exam Paper</h1>
+      <p class="onboarding-desc">
+        Select your <strong>Section</strong> and enter your <strong>Registration Number</strong> to reveal your deterministically assigned Question Paper Set (<strong>Set 1 – Set 4</strong>, Max Marks: 40, Duration: 2 Hours) inside the protected proctoring viewer.
+      </p>
+
+      <!-- Security Protocols Panel -->
+      <div class="rules-panel">
+        <div class="rules-heading">
+          <span>🛡️</span> <span>Mandatory Lab Exam Proctoring Rules</span>
+        </div>
+        <ul class="rules-list">
+          <li>
+            <span class="bullet">✖</span>
+            <span><strong>Roster-Verified Assigned Set:</strong> Your Set (1–4) is locked to your official Registration Number across Sections 9, 17, and 53. Refreshing cannot change your assigned Set.</span>
+          </li>
+          <li>
+            <span class="bullet">✖</span>
+            <span><strong>Watermarked Anti-Copy Canvas:</strong> All 5 exam questions are rendered on graphics stamped with your Registration Number—copying, selecting, Ctrl+A/C, and browser AI/copy extensions are blocked.</span>
+          </li>
+          <li>
+            <span class="bullet">✖</span>
+            <span><strong>Strict Full-Screen &amp; Tab Lock:</strong> Switching tabs, exiting fullscreen, opening sidebars, or floating windows immediately <strong>blacks out questions</strong> and records a security strike.</span>
+          </li>
+          <li>
+            <span class="bullet">✖</span>
+            <span><strong>3-Strike Lockout:</strong> Reaching 3 security violations locks the question paper view until cleared by your invigilator.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Student Section + Registration Lookup -->
+      <div class="input-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 1rem;">
+        <div class="field-group">
+          <label class="field-label" for="lab-section">1. Select Section *</label>
+          <select id="lab-section" class="field-select" required>
+            <option value="">-- Choose Section --</option>
+            <option value="9">Section 9 (73 Students)</option>
+            <option value="17">Section 17 (75 Students)</option>
+            <option value="53">Section 53 (72 Students)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="lab-regno">2. Registration Number *</label>
+          <input type="text" id="lab-regno" class="field-input" placeholder="e.g., 261FA04449 or 4449" autocomplete="off" style="text-transform: uppercase;" required>
+        </div>
+      </div>
+
+      <!-- Live Verification Banner -->
+      <div id="lookup-status-box" class="lookup-status-box" style="display: none;"></div>
+
+      <!-- Launch Student Exam Paper -->
+      <button type="button" class="btn-launch-exam" id="btn-launch-lab" style="margin-top: 1rem;">
+        <span>🚀</span> <span>Verify Reg No &amp; Open Assigned Set in Full Screen</span>
+      </button>
+
+      <!-- Collapsible Faculty Controls (Protected by Instructor Key) -->
+      <details class="faculty-panel" id="faculty-panel">
+        <summary class="faculty-summary">
+          <span>👨‍🏫 Faculty / Invigilator Controls — Open Any Section &amp; Set Paper or Roster Mapping</span>
+        </summary>
+        <div class="faculty-body">
+          <div id="faculty-auth-box">
+            <label class="field-label" for="faculty-pwd" style="display: block; margin-bottom: 0.35rem;">
+              Instructor Access Password
+            </label>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <input type="password" id="faculty-pwd" class="field-input" placeholder="Enter instructor password" autocomplete="off" style="flex: 1 1 200px;">
+              <button type="button" class="btn-hud" id="btn-unlock-faculty" style="background: var(--accent-navy); color: #fff; border-color: var(--accent-navy); padding: 0.6rem 1rem;">
+                Unlock Controls 🔓
+              </button>
+            </div>
+            <small id="faculty-pwd-err" style="color: var(--accent-crimson); font-weight: 600; display: none; margin-top: 0.35rem;">
+              ❌ Incorrect instructor password.
+            </small>
+          </div>
+
+          <div id="faculty-controls-unlocked" style="display: none;">
+            <div class="input-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom: 0.85rem;">
+              <div class="field-group">
+                <label class="field-label" for="fac-sec">Section</label>
+                <select id="fac-sec" class="field-select">
+                  <option value="9">Section 9</option>
+                  <option value="17">Section 17</option>
+                  <option value="53">Section 53</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="fac-set">Set Number</label>
+                <select id="fac-set" class="field-select">
+                  <option value="1">SET - 1</option>
+                  <option value="2">SET - 2</option>
+                  <option value="3">SET - 3</option>
+                  <option value="4">SET - 4</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem;">
+              <button type="button" class="btn-stage-nav btn-stage-primary" id="btn-fac-open-paper">
+                📄 Open Selected Section &amp; Set Paper
+              </button>
+              <button type="button" class="btn-stage-nav" id="btn-fac-toggle-roster">
+                📋 Show Section Set Mapping Roster
+              </button>
+            </div>
+            <div id="fac-roster-wrap" style="display: none; max-height: 280px; overflow-y: auto; border: 1px solid var(--border-medium); border-radius: var(--radius-sm); background: #fff;"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <!-- ==================== 2. PROCTORED LAB EXAM PAPER VIEWPORT ==================== -->
+  <section class="proctor-exam-wrapper" id="proctor-exam-wrapper" aria-label="Proctored lab examination paper">
+    <header class="proctor-hud-bar">
+      <div class="hud-left">
+        <div class="hud-status-pill">
+          <span class="hud-status-dot"></span>
+          <span>Proctor Active</span>
+        </div>
+        <div class="hud-student-info" id="hud-student-display">
+          <strong id="hud-candidate-label">Candidate</strong>
+          <span class="hud-set-badge" id="hud-set-badge">SET - 1</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-timer-badge" title="Remaining examination time (2 Hours)">
+          <span>⏱️</span>
+          <span id="hud-timer-display">02:00:00</span>
+        </div>
+
+        <div class="hud-strike-badge clean" id="hud-strikes-badge" title="Security violation counter">
+          Strikes: 0 / 3
+        </div>
+
+        <div class="btn-hud" id="hud-fullscreen-indicator" style="pointer-events: none;">
+          <span>🖥️</span> <span>Fullscreen: ON</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" class="btn-hud" id="btn-toggle-sound" title="Toggle violation alert audio">
+          <span>🔊</span> <span>Sound: ON</span>
+        </button>
+
+        <button type="button" class="btn-hud" id="btn-toggle-logs" title="View real-time incident audit trail">
+          <span>📋</span> <span>Logs</span>
+        </button>
+
+        <button type="button" class="btn-hud btn-hud-danger" id="btn-exit-lab" title="Exit exam paper">
+          <span>Exit Exam ✕</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Protected Lab Paper Container -->
+    <div class="exam-viewport-container" id="exam-viewport-container">
+      <!-- Privacy Blackout Shield -->
+      <div class="privacy-shield-overlay" id="privacy-shield-overlay" aria-hidden="true">
+        <div class="shield-box">
+          <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">🔒</span>
+          <strong>Question Paper Hidden — Focus Lost</strong>
+          <p style="font-size: 0.85rem; margin-top: 0.35rem; color: #CBD5E1;">
+            Tab switching, floating windows, extension sidebars, split-screen, and Circle to Search overlays are prohibited. Return to full-screen mode to view your assigned Set.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-paper-shell" id="lab-paper-shell">
+        <!-- Official VFSTR Header Banner -->
+        <div class="lab-paper-header-card">
+          <div class="lab-paper-header-top">
+            <div>
+              <div class="lab-uni-name">VFSTR - VADLAMUDI • B.Tech (I Year - I Semester)</div>
+              <h2 class="lab-subject-title" id="paper-subject-title">SUBJECT: AGENTIC AI TOOLS</h2>
+            </div>
+            <div class="lab-set-pill" id="paper-set-pill">INTERNAL LAB | SET - 1</div>
+          </div>
+
+          <div class="lab-candidate-strip" id="paper-candidate-strip">
+            <div><small>Student Name</small><strong id="paper-student-name">--</strong></div>
+            <div><small>Registration No</small><strong id="paper-student-reg">--</strong></div>
+            <div><small>Section</small><strong id="paper-student-sec">--</strong></div>
+            <div><small>Time &amp; Max Marks</small><strong>2 Hours | 40 Marks</strong></div>
+          </div>
+
+          <div class="lab-instructions-box">
+            <div><strong>Instructions:</strong> Answer ALL 5 Questions. Each question carries 8 marks. <strong>[5 &times; 8 = 40]</strong></div>
+            <div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 0.2rem;">
+              Note: <strong>2 Questions</strong> are <em>'Write &amp; Execute'</em> and <strong>3 Questions</strong> are <em>'Write Only'</em> as marked. Write all steps in detail.
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Anti-Copy Watermarked Canvas Question Cards -->
+        <div id="lab-questions-list" class="lab-questions-list"></div>
+
+        <div class="lab-paper-end">*** End of Question Paper ***</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. VIOLATION ALERT OVERLAY ==================== -->
+  <div class="violation-overlay" id="violation-overlay" role="dialog" aria-modal="true" aria-labelledby="violation-title">
+    <div class="violation-modal-box">
+      <span class="violation-icon">🚨</span>
+      <h2 class="violation-modal-title" id="violation-title">Security Violation Detected!</h2>
+      <p class="violation-modal-desc" id="violation-reason-text">
+        You navigated away from the exam paper or exited full-screen mode.
+      </p>
+
+      <div class="violation-strike-box" id="violation-strike-display">
+        Strike 1 of 3
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--ink-secondary); margin-bottom: 1.5rem;">
+        Tab switches, copying attempts, sidebars, and focus losses are logged. Accumulating 3 strikes locks your exam paper view.
+      </p>
+
+      <button type="button" class="btn-resume-fullscreen" id="btn-resume-fullscreen">
+        I Acknowledge &amp; Restore Full Screen ↗
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. EXAM LOCKOUT OVERLAY ==================== -->
+  <div class="lockout-overlay" id="lockout-overlay" role="alert">
+    <div class="lockout-card">
+      <span style="font-size: 4rem; display: block; margin-bottom: 1rem;">🛑</span>
+      <h2 style="font-family: var(--font-serif); font-size: 2rem; color: var(--accent-crimson); margin-bottom: 0.75rem;">
+        Question Paper Locked
+      </h2>
+      <p style="font-size: 1.05rem; line-height: 1.6; color: #CBD5E1; margin-bottom: 1.25rem;">
+        You have exceeded the maximum threshold of <strong>3 security violations</strong>. Access to your assigned lab exam paper has been suspended.
+      </p>
+      <div id="lockout-meta-box" style="background: rgba(0,0,0,0.4); padding: 0.85rem; border-radius: 8px; font-family: var(--font-mono); font-size: 0.86rem; color: #F87171; margin-bottom: 1.5rem;">
+        Status: Suspended (Strikes: 3 / 3)
+      </div>
+      <p style="font-size: 0.85rem; color: #94A3B8; margin-bottom: 1.5rem;">
+        Please notify your lab faculty or invigilator immediately.
+      </p>
+      <button type="button" class="btn-launch-exam" onclick="window.location.reload();" style="background: #334155; margin-top: 1rem;">
+        <span>🔄</span> <span>Return to Entry Screen</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 5. AUDIT LOG DRAWER ==================== -->
+  <aside class="incident-drawer" id="incident-drawer" aria-label="Security audit trail">
+    <div class="drawer-header">
+      <span>🛡️ Real-Time Security Incident Audit Trail</span>
+      <button type="button" class="btn-hud" id="btn-close-drawer" style="padding: 0.2rem 0.6rem;">✕ Close</button>
+    </div>
+    <div class="drawer-content" id="incident-log-content">
+      <div class="log-entry">[00:00:00] <strong>SYSTEM</strong>: Lab exam proctoring engine initialized.</div>
+    </div>
+  </aside>
+
+  <!-- Section Rosters & 4 Lab Exam Sets Manifest -->
+  <script src="./lab_exam_data.js?v=20261208"></script>
+
+  <!-- Lab Exam Proctoring Controller -->
+  <script src="./lab_exam_script.js?v=20261208"></script>
+</body>
+</html>
