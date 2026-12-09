@@ -309,6 +309,8 @@
       pool = allSets.filter(s => s.key.startsWith('coding_'));
     } else if (track === 'tools') {
       pool = allSets.filter(s => s.key.startsWith('tools_'));
+    } else if (track === 'spreadsheet') {
+      pool = allSets.filter(s => s.key.startsWith('spreadsheet_'));
     }
     if (!pool.length) pool = allSets;
     return pool[Math.floor(Math.random() * pool.length)];
@@ -880,13 +882,24 @@
     if (state.assignedSet.fbzx) params.append('fbzx', state.assignedSet.fbzx);
 
     // Automatically populate Name, Reg No., Section & Strikes Count into Google Form fields
+    const secOpts = state.assignedSet.secValidOptions;
+    const secMatchesRadio = !secOpts || secOpts.includes(state.studentSection);
+
+    let submittedName = state.studentName;
+    if (!secMatchesRadio) {
+      submittedName += ` (Sec ${state.studentSection})`;
+    }
+    if (!state.assignedSet.strikesEntryId) {
+      submittedName += ` [Strikes: ${state.violationCount}/${state.maxViolations}]`;
+    }
+
     if (state.assignedSet.nameEntryId) {
-      params.append(`entry.${state.assignedSet.nameEntryId}`, state.studentName);
+      params.append(`entry.${state.assignedSet.nameEntryId}`, submittedName);
     }
     if (state.assignedSet.regEntryId) {
       params.append(`entry.${state.assignedSet.regEntryId}`, state.studentRoll);
     }
-    if (state.assignedSet.secEntryId) {
+    if (state.assignedSet.secEntryId && secMatchesRadio) {
       params.append(`entry.${state.assignedSet.secEntryId}`, state.studentSection);
     }
     if (state.assignedSet.strikesEntryId) {

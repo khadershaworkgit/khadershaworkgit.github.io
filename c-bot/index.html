@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C-Bot | Interactive C Programming Maze Game</title>
+  <meta name="description" content="Learn C programming (loops, conditionals, functions, variables, printf) by guiding C-Bot through interactive maze puzzles directly in your browser.">
+
+  <!-- CodeMirror 5 C Syntax Highlighting via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/material-darker.min.css">
+
+  <!-- Relative Game Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Top Navigation & Level Controls -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../index.html" class="back-link">← Athenaeum</a>
+      <div class="brand">
+        <span class="brand-icon">🤖</span>
+        <div>
+          <div class="brand-title">C-Bot Playground</div>
+          <div class="brand-sub">#include "robot.h" // Client-Side C Runner</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <select id="level-select" class="level-select" aria-label="Select Curriculum Level"></select>
+      <button type="button" id="btn-open-api" class="btn-api">📘 C API Reference</button>
+    </div>
+  </header>
+
+  <!-- Responsive Split-Screen IDE -->
+  <main class="ide-grid">
+    <!-- Left Panel: Code Editor, Execution Controls, Output Console -->
+    <section class="panel-left" aria-label="C Code Editor and Console">
+      <div class="controls-bar">
+        <div class="btn-group-exec">
+          <button type="button" class="btn-ctrl btn-run" id="btn-run">▶ Run</button>
+          <button type="button" class="btn-ctrl" id="btn-pause" disabled>⏸ Pause</button>
+          <button type="button" class="btn-ctrl" id="btn-step">⏭ Step</button>
+          <button type="button" class="btn-ctrl" id="btn-reset">↺ Reset</button>
+        </div>
+
+        <label class="speed-wrap" for="speed-slider">
+          <span>Speed:</span>
+          <input type="range" id="speed-slider" min="1" max="10" value="6">
+          <strong id="speed-label">6x</strong>
+        </label>
+      </div>
+
+      <div class="editor-wrapper">
+        <div class="editor-header">
+          <span>main.c (Ctrl+Enter to Run)</span>
+          <button type="button" class="btn-starter" id="btn-restore-starter">Restore Starter Code</button>
+        </div>
+        <textarea id="editor-textarea" spellcheck="false"></textarea>
+      </div>
+
+      <div class="console-card">
+        <div class="console-header">
+          <span>Output Console (stdio &amp; Diagnostics)</span>
+          <span id="run-state-badge" class="run-state-badge state-ready">READY</span>
+        </div>
+        <div id="output-console" class="console-body" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Objective Banner, Canvas Board, Live Robot HUD -->
+    <section class="panel-right" aria-label="Game World Canvas and Status">
+      <div class="objective-banner">
+        <div class="objective-top">
+          <div>
+            <div class="objective-label">Mission Objective</div>
+            <div id="level-objective-text" class="objective-text">Loading level...</div>
+          </div>
+          <button type="button" id="btn-toggle-hint" class="btn-hint">💡 Show Hint</button>
+        </div>
+        <div id="level-hint-box" class="hint-box">
+          <strong>Hint:</strong> <span id="level-hint-text"></span>
+        </div>
+      </div>
+
+      <div class="board-stage">
+        <canvas id="world-canvas" aria-label="C-Bot Maze Canvas"></canvas>
+      </div>
+
+      <div class="status-bar">
+        <div class="stat-tile">
+          <small>Position (X, Y)</small>
+          <strong id="stat-pos">(0, 0)</strong>
+        </div>
+        <div class="stat-tile">
+          <small>Facing</small>
+          <strong id="stat-dir">East (→)</strong>
+        </div>
+        <div class="stat-tile">
+          <small>Steps Taken</small>
+          <strong id="stat-steps">0</strong>
+        </div>
+        <div class="stat-tile">
+          <small>Beepers Carried</small>
+          <strong id="stat-beepers">0</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- C API Reference Modal -->
+  <div id="api-modal" class="api-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
+    <div class="api-modal-card">
+      <div class="api-modal-head">
+        <h2 id="api-modal-title" style="font-size: 1.15rem;">📘 C-Bot API Reference (<code>robot.h</code> &amp; <code>stdio.h</code>)</h2>
+        <button type="button" id="btn-close-api" class="btn-ctrl">✕ Close</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55;">
+        Include both <code>#include &lt;stdio.h&gt;</code> (for <code>printf()</code>) and <code>#include "robot.h"</code> at the top of <code>main.c</code>.
+        Coordinates start at <code>(0, 0)</code> (bottom-left). Execution runs inside an isolated Web Worker with a <strong>2-second timeout</strong> and <strong>1,000-step limit</strong>.
+      </p>
+
+      <h3>Actions (<code>void</code>)</h3>
+      <table class="api-code-table">
+        <tr><td><code>void move();</code></td><td>Move forward 1 tile. Crashes if a wall or boundary blocks the front.</td></tr>
+        <tr><td><code>void turn_left();</code></td><td>Rotate 90° counter-clockwise (East → North → West → South).</td></tr>
+        <tr><td><code>void pick_beeper();</code></td><td>Pick up 1 beeper from the current tile. Crashes if none present.</td></tr>
+        <tr><td><code>void put_beeper();</code></td><td>Place 1 beeper onto the current tile. Crashes if carrying 0.</td></tr>
+      </table>
+
+      <h3>Sensors (return <code>1</code> for true, <code>0</code> for false)</h3>
+      <table class="api-code-table">
+        <tr><td><code>int front_is_clear();</code></td><td>Returns <code>1</code> if no wall blocks the tile directly ahead.</td></tr>
+        <tr><td><code>int left_is_clear();</code></td><td>Returns <code>1</code> if the direction 90° left is clear.</td></tr>
+        <tr><td><code>int right_is_clear();</code></td><td>Returns <code>1</code> if the direction 90° right is clear.</td></tr>
+        <tr><td><code>int at_goal();</code></td><td>Returns <code>1</code> when C-Bot is standing on the green flag tile.</td></tr>
+        <tr><td><code>int on_beeper();</code></td><td>Returns <code>1</code> when ≥1 beeper is on the current tile.</td></tr>
+        <tr><td><code>int has_beepers();</code></td><td>Returns <code>1</code> when C-Bot is carrying ≥1 beeper.</td></tr>
+      </table>
+
+      <h3>Tip: Writing <code>turn_right()</code> in C</h3>
+      <pre style="background:#0b1120;border:1px solid #334155;padding:0.75rem;border-radius:8px;font-family:var(--font-mono);font-size:0.82rem;color:#34d399;margin-top:0.35rem;">void turn_right() {
+    turn_left();
+    turn_left();
+    turn_left();
+}</pre>
+    </div>
+  </div>
+
+  <!-- CodeMirror 5 Scripts via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/clike/clike.min.js"></script>
+
+  <!-- Relative App Scripts -->
+  <script src="./js/levels.js"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

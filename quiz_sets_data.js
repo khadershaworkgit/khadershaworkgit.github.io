@@ -1,7 +1,9 @@
 /**
- * PROCTORED QUIZ SETS DATA MANIFEST (4 RANDOMIZED SETS)
- * Auto-extracted from the 4 official Google Forms with dedicated entry IDs
- * for Name, Reg No., Section, Strikes Count, and randomized quiz items.
+ * PROCTORED QUIZ SETS DATA MANIFEST (5 PAPERS ACROSS 3 ASSESSMENTS)
+ * Auto-extracted from all 5 official Google Forms:
+ * - AI Coding Assistants (Set 1 & Set 2)
+ * - AI Tools & Automation (Set 1 & Set 2)
+ * - Spreadsheet Processing & AI Tools (Set 1)
  */
 
 window.PROCTORED_QUIZ_SETS = [
@@ -13,10 +15,11 @@ window.PROCTORED_QUIZ_SETS = [
     "shortUrl": "https://forms.gle/QZPsQxPw2f3SjrEc7",
     "formResponseUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdy9gCdDtrj9xSMt8LmzfFIhqcGylVEyEmx8d9n3k9jo1OJEg/formResponse",
     "embeddedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdy9gCdDtrj9xSMt8LmzfFIhqcGylVEyEmx8d9n3k9jo1OJEg/viewform?embedded=true",
-    "fbzx": "3999481440310004983",
+    "fbzx": "6034407319388824589",
     "nameEntryId": "1072560852",
     "regEntryId": "553403287",
     "secEntryId": "676451947",
+    "secValidOptions": null,
     "strikesEntryId": "2045093185",
     "questions": [
       {
@@ -238,10 +241,11 @@ window.PROCTORED_QUIZ_SETS = [
     "shortUrl": "https://forms.gle/ST1WhBB5q9TyDWBS8",
     "formResponseUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfNJeVAHyXlssbDhtGMcPoQhXkqa7Op6UaNtQK3GSyvKmg44Q/formResponse",
     "embeddedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfNJeVAHyXlssbDhtGMcPoQhXkqa7Op6UaNtQK3GSyvKmg44Q/viewform?embedded=true",
-    "fbzx": "-3177419647139028983",
+    "fbzx": "1795306389597615878",
     "nameEntryId": "1599468443",
     "regEntryId": "1397047286",
     "secEntryId": "1970175225",
+    "secValidOptions": null,
     "strikesEntryId": "1118095845",
     "questions": [
       {
@@ -482,10 +486,11 @@ window.PROCTORED_QUIZ_SETS = [
     "shortUrl": "https://forms.gle/dSxxaPDfFgZUYmGSA",
     "formResponseUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfb6qr3L1yFiN7T4B61AAeqv-JsFrYvMji2NLe9atAEfoCTPw/formResponse",
     "embeddedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfb6qr3L1yFiN7T4B61AAeqv-JsFrYvMji2NLe9atAEfoCTPw/viewform?embedded=true",
-    "fbzx": "676860782836623770",
+    "fbzx": "9193789674485781517",
     "nameEntryId": "905007282",
     "regEntryId": "2118430805",
     "secEntryId": "790473517",
+    "secValidOptions": null,
     "strikesEntryId": "598521540",
     "questions": [
       {
@@ -723,10 +728,11 @@ window.PROCTORED_QUIZ_SETS = [
     "shortUrl": "https://forms.gle/GhgddCkTFvYk4qtW8",
     "formResponseUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfQRtlvRmOiSj3XUBqzMRm8bHmmRyDJ2jYmGuTA9Yx4bwCexQ/formResponse",
     "embeddedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfQRtlvRmOiSj3XUBqzMRm8bHmmRyDJ2jYmGuTA9Yx4bwCexQ/viewform?embedded=true",
-    "fbzx": "-4589612412727796181",
+    "fbzx": "7838807616456363558",
     "nameEntryId": "1048769398",
     "regEntryId": "645812581",
     "secEntryId": "1569630588",
+    "secValidOptions": null,
     "strikesEntryId": "526260621",
     "questions": [
       {
@@ -948,6 +954,268 @@ window.PROCTORED_QUIZ_SETS = [
         "prompt": "Name the automated scheduling tool used to share availability links with clients.",
         "required": false,
         "options": []
+      }
+    ]
+  },
+  {
+    "key": "spreadsheet_set1",
+    "topic": "Spreadsheet Processing & AI Tools",
+    "setName": "Set 1",
+    "title": "Spreadsheet Processing and AI Tools Quiz",
+    "shortUrl": "https://forms.gle/FJ4gJirhg2NWhqZj9",
+    "formResponseUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfHq-rjAaI2GY-JWEe8vmE-NgnvPesJyOr_hNuT99NVD88UOw/formResponse",
+    "embeddedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfHq-rjAaI2GY-JWEe8vmE-NgnvPesJyOr_hNuT99NVD88UOw/viewform?embedded=true",
+    "fbzx": "6358500812641486810",
+    "nameEntryId": "1437626444",
+    "regEntryId": "1692657280",
+    "secEntryId": "27734117",
+    "secValidOptions": [
+      "9",
+      "17",
+      "53",
+      "2"
+    ],
+    "strikesEntryId": null,
+    "questions": [
+      {
+        "type": 2,
+        "entryId": "917755552",
+        "prompt": "Which function in Excel is used to add a range of numeric values?",
+        "required": false,
+        "options": [
+          "ADD",
+          "SUM",
+          "TOTAL",
+          "COUNT"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "426936679",
+        "prompt": "To calculate the arithmetic mean of a range of cells, which function should be used?",
+        "required": false,
+        "options": [
+          "AVERAGE",
+          "MEAN",
+          "MEDIAN",
+          "ADD"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "129982376",
+        "prompt": "Which logical function performs a conditional test and returns one value if true and another if false?",
+        "required": false,
+        "options": [
+          "CHECK",
+          "IFS",
+          "IF",
+          "CONDITION"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "996387709",
+        "prompt": "What is the primary purpose of creating a mark sheet in a spreadsheet?",
+        "required": false,
+        "options": [
+          "To manage inventory levels",
+          "To record and calculate student grades",
+          "To generate vector graphics",
+          "To write program code"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "799338374",
+        "prompt": "In a payroll system spreadsheet, what is typically calculated to determine an employee's take-home pay?",
+        "required": false,
+        "options": [
+          "Net salary after deductions",
+          "Total working hours only",
+          "Company profit margins",
+          "Departmental budget"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "2098429236",
+        "prompt": "Which chart type is best suited for showing trends over a period of time?",
+        "required": false,
+        "options": [
+          "Pie chart",
+          "Line chart",
+          "Doughnut chart",
+          "Radar chart"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "197792739",
+        "prompt": "Which feature in spreadsheets allows users to display only the rows that meet specific criteria?",
+        "required": false,
+        "options": [
+          "Sorting",
+          "Filtering",
+          "Merging",
+          "Validating"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "912191088",
+        "prompt": "What is the process of arranging rows in a spreadsheet in a specific ascending or descending order called?",
+        "required": false,
+        "options": [
+          "Sorting",
+          "Grouping",
+          "Filtering",
+          "Indexing"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "29735412",
+        "prompt": "What is the main tool used in spreadsheets to quickly summarize, analyze, and explore large amounts of data?",
+        "required": false,
+        "options": [
+          "Macro Recorder",
+          "Pivot Table",
+          "Formula Bot",
+          "Text Box"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "558917986",
+        "prompt": "Which of the following is an AI-powered spreadsheet tool used for formula generation and data analysis?",
+        "required": false,
+        "options": [
+          "Formula Bot",
+          "MS Paint",
+          "Notepad",
+          "Calculator"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "1065551800",
+        "prompt": "Rows AI and SheetAI are examples of what type of technology integrated with spreadsheets?",
+        "required": false,
+        "options": [
+          "Artificial Intelligence",
+          "Hardware Drivers",
+          "Operating Systems",
+          "Printer Spoolers"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "1701813585",
+        "prompt": "Which symbol must begin every formula or function in Excel?",
+        "required": false,
+        "options": [
+          "#",
+          "=",
+          "@",
+          "$"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "494265648",
+        "prompt": "What type of chart is commonly used to show proportions of a whole?",
+        "required": false,
+        "options": [
+          "Pie chart",
+          "Scatter plot",
+          "Line chart",
+          "Histogram"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "1350717644",
+        "prompt": "When using a filter on a table, what happens to the rows that do not meet the criteria?",
+        "required": false,
+        "options": [
+          "They are permanently deleted",
+          "They are temporarily hidden",
+          "Their font color turns red",
+          "They move to a new sheet"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "1466621752",
+        "prompt": "In the context of AI spreadsheet assistants, what can tools like Formula Bot primarily help users create?",
+        "required": false,
+        "options": [
+          "Complex formulas from plain text descriptions",
+          "Musical compositions",
+          "Graphic designs",
+          "Video animations"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "2059754129",
+        "prompt": "Which function would you use to find the lowest value in a range of numbers?",
+        "required": false,
+        "options": [
+          "LOW",
+          "MIN",
+          "LEAST",
+          "SMALL"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "660504327",
+        "prompt": "What is a primary benefit of using Pivot Tables?",
+        "required": false,
+        "options": [
+          "Quick data summarization and aggregation",
+          "Sending automated emails",
+          "Checking spelling errors",
+          "Formatting cell borders"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "577378865",
+        "prompt": "If you want to sort a column of names from Z to A, what type of sorting order are you applying?",
+        "required": false,
+        "options": [
+          "Ascending",
+          "Descending",
+          "Custom",
+          "Random"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "1428000067",
+        "prompt": "Which AI tool focuses specifically on spreadsheet integration and assisted computation?",
+        "required": false,
+        "options": [
+          "Rows AI",
+          "PhotoShop",
+          "Audacity",
+          "Blender"
+        ]
+      },
+      {
+        "type": 2,
+        "entryId": "1943030704",
+        "prompt": "What does an IF function typically evaluate first?",
+        "required": false,
+        "options": [
+          "A logical condition",
+          "The cell background color",
+          "The printer status",
+          "The sheet name"
+        ]
       }
     ]
   }
