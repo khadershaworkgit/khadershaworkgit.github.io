@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Internal Lab Examination (4 Sets) | Agentic AI Tools</title>
-  <meta name="description" content="Official VFSTR Internal Lab Examination Portal for Sections 9, 17, and 53. Lookup assigned set by Registration Number with anti-copy Canvas protection and proctoring.">
+  <meta name="description" content="Official VFSTR Internal Lab Examination Portal. Lookup assigned set by Roll / Registration Number with anti-copy Canvas protection and proctoring.">
 
   <!-- Reuse Proctoring & Athenaeum Stylesheet -->
   <link rel="stylesheet" href="./quiz_style.css?v=20261208">
@@ -29,7 +29,7 @@
 
       <h1 class="onboarding-title">Agentic AI Tools — Internal Lab Exam Paper</h1>
       <p class="onboarding-desc">
-        Select your <strong>Section</strong> and enter your <strong>Registration Number</strong> to reveal your deterministically assigned Question Paper Set (<strong>Set 1 – Set 4</strong>, Max Marks: 40, Duration: 2 Hours) inside the protected proctoring viewer.
+        Enter your <strong>Roll / Registration Number</strong> to reveal your deterministically assigned Question Paper Set (<strong>Set 1 – Set 4</strong>, Max Marks: 40, Duration: 2 Hours) inside the protected proctoring viewer.
       </p>
 
       <!-- Security Protocols Panel -->
@@ -40,7 +40,7 @@
         <ul class="rules-list">
           <li>
             <span class="bullet">✖</span>
-            <span><strong>Roster-Verified Assigned Set:</strong> Your Set (1–4) is locked to your official Registration Number across Sections 1, 4, 9, 13, 17, and 53. Refreshing cannot change your assigned Set.</span>
+            <span><strong>Roll-Number-Locked Assigned Set:</strong> Your Set (1–4) is deterministically locked to your official Roll / Registration Number. Refreshing cannot change your assigned Set.</span>
           </li>
           <li>
             <span class="bullet">✖</span>
@@ -57,23 +57,10 @@
         </ul>
       </div>
 
-      <!-- Student Section + Registration Lookup -->
-      <div class="input-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 1rem;">
+      <!-- Student Roll / Registration Lookup -->
+      <div class="input-grid" style="grid-template-columns: 1fr; margin-bottom: 1rem;">
         <div class="field-group">
-          <label class="field-label" for="lab-section">1. Select Section *</label>
-          <select id="lab-section" class="field-select" required>
-            <option value="">-- Choose Section --</option>
-            <option value="1">Section 1 (58 Students)</option>
-            <option value="4">Section 4 (73 Students)</option>
-            <option value="9">Section 9 (73 Students)</option>
-            <option value="13">Section 13 (74 Students)</option>
-            <option value="17">Section 17 (75 Students)</option>
-            <option value="53">Section 53 (72 Students)</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="lab-regno">2. Registration Number *</label>
+          <label class="field-label" for="lab-regno">Roll / Registration Number *</label>
           <input type="text" id="lab-regno" class="field-input" placeholder="e.g., 261FA04449 or 4449" autocomplete="off" style="text-transform: uppercase;" required>
         </div>
       </div>
@@ -83,7 +70,7 @@
 
       <!-- Launch Student Exam Paper -->
       <button type="button" class="btn-launch-exam" id="btn-launch-lab" style="margin-top: 1rem;">
-        <span>🚀</span> <span>Verify Reg No &amp; Open Assigned Set in Full Screen</span>
+        <span>🚀</span> <span>Verify Roll No &amp; Open Assigned Set in Full Screen</span>
       </button>
 
       <!-- Collapsible Faculty Controls (Protected by Instructor Key) -->
@@ -293,9 +280,9 @@
   </aside>
 
   <!-- Section Rosters & 4 Lab Exam Sets Manifest -->
-  <script src="./lab_exam_data.js?v=20261208b"></script>
+  <script src="./lab_exam_data.js?v=20261211b"></script>
 
   <!-- Lab Exam Proctoring Controller -->
-  <script src="./lab_exam_script.js?v=20261208b"></script>
+  <script src="./lab_exam_script.js?v=20261211"></script>
 </body>
 </html>

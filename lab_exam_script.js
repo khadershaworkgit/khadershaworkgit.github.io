@@ -105,53 +105,83 @@
   }
 
   /* ==========================================================================
-     ROSTER LOOKUP (STRICTLY VERIFIES SECTION + REG NO)
+     ROSTER LOOKUP BY ROLL NUMBER (AUTO-DETECTS SECTION + DETERMINISTIC FALLBACK)
      ========================================================================== */
-  function findStudentInSection(sec, queryRaw) {
+  function computeDeterministicSet(regStr) {
+    let hash = 2166136261;
+    for (let i = 0; i < regStr.length; i++) {
+      hash ^= regStr.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return ((hash >>> 0) % 4) + 1;
+  }
+
+  function findStudentByRegNo(queryRaw) {
+    const q = (queryRaw || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!q) return { status: 'incomplete' };
+
     const data = window.LAB_EXAM_DATA;
-    if (!data || !data.rosters) return { status: 'no_data' };
+    const rosters = data && data.rosters ? data.rosters : {};
 
-    const q = (queryRaw || '').trim().toUpperCase().replace(/\s+/g, '');
-    if (!sec || !q) return { status: 'incomplete' };
+    // 1. Exact Registration Number match across all sections
+    for (const sec of Object.keys(rosters)) {
+      const hit = (rosters[sec] || []).find(s => String(s.reg || '').toUpperCase() === q);
+      if (hit) return { status: 'found', student: hit, sec };
+    }
 
-    const list = data.rosters[sec] || [];
-    // Exact match first
-    let match = list.find(s => s.reg === q);
-    if (match) return { status: 'found', student: match, sec };
-
-    // Suffix match (if student types last 4 characters like 4296 or 4E35)
+    // 2. Suffix match across all sections (handles short roll entry like 4449 or 4E35)
     if (q.length >= 4) {
-      const suffixMatches = list.filter(s => s.reg.endsWith(q));
-      if (suffixMatches.length === 1) {
-        return { status: 'found', student: suffixMatches[0], sec };
+      const suffixHits = [];
+      for (const sec of Object.keys(rosters)) {
+        for (const s of (rosters[sec] || [])) {
+          if (String(s.reg || '').toUpperCase().endsWith(q)) {
+            suffixHits.push({ student: s, sec });
+          }
+        }
+      }
+      if (suffixHits.length === 1) {
+        return { status: 'found', student: suffixHits[0].student, sec: suffixHits[0].sec };
+      }
+      if (suffixHits.length > 1) {
+        return { status: 'ambiguous', reg: q, count: suffixHits.length };
       }
     }
 
-    // Helpful hint if Reg No exists in one of the OTHER sections!
-    for (const otherSec of Object.keys(data.rosters)) {
-      if (otherSec === sec) continue;
-      const otherList = data.rosters[otherSec];
-      const hit = otherList.find(s => s.reg === q || (q.length >= 4 && s.reg.endsWith(q)));
-      if (hit) {
-        return { status: 'wrong_section', actualSec: otherSec, student: hit };
-      }
+    // 3. Deterministic Set fallback for any valid roll number not in preloaded Excel rosters
+    if (q.length < 4) {
+      return { status: 'too_short', reg: q };
+    }
+    if (!/\d/.test(q)) {
+      return { status: 'invalid_format', reg: q };
     }
 
-    return { status: 'not_found' };
+    return {
+      status: 'fallback',
+      student: { reg: q, name: 'Candidate', set: computeDeterministicSet(q) },
+      sec: 'Roll Verified'
+    };
+  }
+
+  function formatSectionShort(sec) {
+    return /^\d+$/.test(String(sec || '')) ? `Sec ${sec}` : (sec || 'Roll Verified');
+  }
+
+  function formatSectionFull(sec) {
+    return /^\d+$/.test(String(sec || '')) ? `Section ${sec}` : (sec || 'Roll Verified');
   }
 
   function updateLookupBanner() {
-    const sec = document.getElementById('lab-section')?.value || '';
     const reg = document.getElementById('lab-regno')?.value || '';
     const box = document.getElementById('lookup-status-box');
     if (!box) return;
 
-    if (!sec || reg.trim().length < 4) {
+    const clean = reg.trim().replace(/[^A-Za-z0-9]/g, '');
+    if (clean.length < 4) {
       box.style.display = 'none';
       return;
     }
 
-    const res = findStudentInSection(sec, reg);
+    const res = findStudentByRegNo(reg);
     box.style.display = 'block';
 
     if (res.status === 'found') {
@@ -161,12 +191,19 @@
         <div>✅ <strong>Verified:</strong> ${escapeHtml(st.name)} (<code>${escapeHtml(st.reg)}</code> • Section ${escapeHtml(res.sec)})</div>
         <div style="margin-top:0.25rem;">📘 <strong>Assigned Question Paper:</strong> <span class="assigned-set-tag">SET - ${st.set}</span></div>
       `;
-    } else if (res.status === 'wrong_section') {
+    } else if (res.status === 'fallback') {
+      const st = res.student;
+      box.className = 'lookup-status-box status-ok';
+      box.innerHTML = `
+        <div>✅ <strong>Roll Number Accepted:</strong> <code>${escapeHtml(st.reg)}</code> <span style="font-size:0.82rem;color:var(--ink-secondary);">(Assigned deterministically to this Roll No)</span></div>
+        <div style="margin-top:0.25rem;">📘 <strong>Assigned Question Paper:</strong> <span class="assigned-set-tag">SET - ${st.set}</span></div>
+      `;
+    } else if (res.status === 'ambiguous') {
       box.className = 'lookup-status-box status-warn';
-      box.innerHTML = `⚠️ Registration <code>${escapeHtml(res.student.reg)}</code> (${escapeHtml(res.student.name)}) belongs to <strong>Section ${escapeHtml(res.actualSec)}</strong>, not Section ${escapeHtml(sec)}. Please select Section ${escapeHtml(res.actualSec)}.`;
+      box.innerHTML = `⚠️ Multiple students end with <code>${escapeHtml(res.reg)}</code>. Please enter your <strong>full Registration Number</strong> (e.g., <code>261FA04449</code>).`;
     } else {
       box.className = 'lookup-status-box status-err';
-      box.innerHTML = `❌ Registration Number <code>${escapeHtml(reg.toUpperCase())}</code> was not found in Section ${escapeHtml(sec)}. Check your Section &amp; Reg No.`;
+      box.innerHTML = `❌ Please enter a valid Roll / Registration Number containing digits (e.g., <code>261FA04449</code>).`;
     }
   }
 
@@ -245,7 +282,8 @@
     if (!listBox || !setObj) return;
 
     listBox.innerHTML = '';
-    const watermarkStr = `${state.studentReg} • SEC ${state.studentSec} • SET ${setObj.setNumber}`;
+    const watermarkSec = /^\d+$/.test(String(state.studentSec || '')) ? `SEC ${state.studentSec}` : (state.studentSec || 'LAB');
+    const watermarkStr = `${state.studentReg} • ${watermarkSec} • SET ${setObj.setNumber}`;
 
     setObj.questions.forEach(q => {
       const card = document.createElement('div');
@@ -329,7 +367,7 @@
 
     const metaBox = document.getElementById('lockout-meta-box');
     if (metaBox) {
-      metaBox.textContent = `Student: ${state.studentName} (${state.studentReg} | Sec ${state.studentSec} | SET - ${state.assignedSetObj?.setNumber}) — Strikes: ${state.violationCount} / ${state.maxViolations}`;
+      metaBox.textContent = `Student: ${state.studentName} (${state.studentReg} | ${formatSectionShort(state.studentSec)} | SET - ${state.assignedSetObj?.setNumber}) — Strikes: ${state.violationCount} / ${state.maxViolations}`;
     }
     const lockout = document.getElementById('lockout-overlay');
     if (lockout) lockout.style.display = 'flex';
@@ -579,12 +617,15 @@
 
     updateStrikeUI();
 
-    document.getElementById('hud-candidate-label').textContent = `${studentName} (${studentReg} • Sec ${studentSec})`;
+    const secShort = formatSectionShort(studentSec);
+    const secFull = formatSectionFull(studentSec);
+
+    document.getElementById('hud-candidate-label').textContent = `${studentName} (${studentReg} • ${secShort})`;
     document.getElementById('hud-set-badge').textContent = isFacultyPreview ? `FACULTY VIEW • SET - ${setObj.setNumber}` : `SET - ${setObj.setNumber}`;
     document.getElementById('paper-set-pill').textContent = `INTERNAL LAB | SET - ${setObj.setNumber}`;
     document.getElementById('paper-student-name').textContent = studentName;
     document.getElementById('paper-student-reg').textContent = studentReg;
-    document.getElementById('paper-student-sec').textContent = `Section ${studentSec}`;
+    document.getElementById('paper-student-sec').textContent = secFull;
 
     document.getElementById('onboarding-screen').style.display = 'none';
     document.getElementById('proctor-exam-wrapper').style.display = 'flex';
@@ -595,25 +636,29 @@
     if (!isFacultyPreview) {
       requestBrowserFullscreen();
       startWatchdogs();
-      logIncident('LAB PAPER OPENED', `${studentName} (${studentReg}, Sec ${studentSec}) assigned SET - ${setObj.setNumber}.`);
+      logIncident('LAB PAPER OPENED', `${studentName} (${studentReg}, ${secShort}) assigned SET - ${setObj.setNumber}.`);
     } else {
-      logIncident('FACULTY PREVIEW', `Opened Sec ${studentSec} | SET - ${setObj.setNumber} in Faculty Preview mode.`);
+      logIncident('FACULTY PREVIEW', `Opened ${secShort} | SET - ${setObj.setNumber} in Faculty Preview mode.`);
     }
   }
 
   function handleStudentStart() {
-    const sec = document.getElementById('lab-section')?.value || '';
     const reg = document.getElementById('lab-regno')?.value || '';
     updateLookupBanner();
 
-    const res = findStudentInSection(sec, reg);
-    if (res.status !== 'found') {
+    const res = findStudentByRegNo(reg);
+    if (res.status !== 'found' && res.status !== 'fallback') {
       const box = document.getElementById('lookup-status-box');
       if (box) {
         box.style.display = 'block';
-        if (res.status === 'incomplete') {
-          box.className = 'lookup-status-box status-err';
-          box.textContent = '❌ Please select your Section and enter your Registration Number first.';
+        box.className = 'lookup-status-box status-err';
+        if (res.status === 'incomplete' || res.status === 'too_short') {
+          box.textContent = '❌ Please enter your full Roll / Registration Number (at least 4 characters, e.g., 261FA04449).';
+        } else if (res.status === 'ambiguous') {
+          box.className = 'lookup-status-box status-warn';
+          box.innerHTML = `⚠️ Multiple students end with <code>${escapeHtml(res.reg)}</code>. Please enter your full Registration Number.`;
+        } else {
+          box.textContent = '❌ Please enter a valid Roll / Registration Number containing digits (e.g., 261FA04449).';
         }
       }
       return;
@@ -683,7 +728,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     initSecurityGuards();
 
-    document.getElementById('lab-section')?.addEventListener('change', updateLookupBanner);
     document.getElementById('lab-regno')?.addEventListener('input', updateLookupBanner);
     document.getElementById('lab-regno')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') handleStudentStart();

@@ -7,7 +7,7 @@
 window.LAB_EXAM_DATA = {
   "meta": {
     "institution": "VFSTR - VADLAMUDI",
-    "course": "B.Tech I Year \u2022 I Semester (All Branches)",
+    "course": "B.Tech I Year • I Semester (All Branches)",
     "subject": "AGENTIC AI TOOLS",
     "examTitle": "Internal Lab Examination (4 Sets)",
     "durationMinutes": 120,
@@ -229,6 +229,11 @@ window.LAB_EXAM_DATA = {
         "set": 3
       },
       {
+        "reg": "261FA04181",
+        "name": "Candidate (Sec 1)",
+        "set": 1
+      },
+      {
         "reg": "261FA04190",
         "name": "THOTAKURA HEMA HASINI",
         "set": 4
@@ -264,6 +269,11 @@ window.LAB_EXAM_DATA = {
         "set": 2
       },
       {
+        "reg": "261FA04273",
+        "name": "Candidate (Sec 1)",
+        "set": 2
+      },
+      {
         "reg": "261FA04278",
         "name": "SOMEPALLI DILEEP CHOWDARY",
         "set": 3
@@ -274,14 +284,39 @@ window.LAB_EXAM_DATA = {
         "set": 4
       },
       {
+        "reg": "261FA04289",
+        "name": "Candidate (Sec 1)",
+        "set": 3
+      },
+      {
+        "reg": "261FA04340",
+        "name": "Candidate (Sec 1)",
+        "set": 4
+      },
+      {
+        "reg": "261FA04372",
+        "name": "Candidate (Sec 1)",
+        "set": 1
+      },
+      {
         "reg": "261FA04401",
         "name": "NALLURI SAI AKASH",
         "set": 1
       },
       {
+        "reg": "261FA04435",
+        "name": "Candidate (Sec 1)",
+        "set": 2
+      },
+      {
         "reg": "261FA04455",
         "name": "MATSA LAKSHMI SAI PAVAN KUMAR",
         "set": 2
+      },
+      {
+        "reg": "261FA04507",
+        "name": "Candidate (Sec 1)",
+        "set": 3
       },
       {
         "reg": "261FA04540",
@@ -292,6 +327,16 @@ window.LAB_EXAM_DATA = {
         "reg": "261FA04604",
         "name": "MAKKENA MEGHANA",
         "set": 4
+      },
+      {
+        "reg": "261FA04617",
+        "name": "Candidate (Sec 1)",
+        "set": 4
+      },
+      {
+        "reg": "261FA04629",
+        "name": "Candidate (Sec 1)",
+        "set": 1
       },
       {
         "reg": "261FA04634",
@@ -307,6 +352,11 @@ window.LAB_EXAM_DATA = {
         "reg": "261FA04647",
         "name": "DOVARI BHAVANA",
         "set": 3
+      },
+      {
+        "reg": "261FA04654",
+        "name": "Candidate (Sec 1)",
+        "set": 2
       },
       {
         "reg": "261FA04656",
@@ -339,6 +389,11 @@ window.LAB_EXAM_DATA = {
         "set": 1
       },
       {
+        "reg": "261FA04703",
+        "name": "Candidate (Sec 1)",
+        "set": 3
+      },
+      {
         "reg": "261FA04732",
         "name": "BHRUGUBANDA VENKAT ROHIT",
         "set": 2
@@ -347,6 +402,11 @@ window.LAB_EXAM_DATA = {
         "reg": "261FA04778",
         "name": "KOMMA NAGA SAI ANIRUDH",
         "set": 3
+      },
+      {
+        "reg": "261FA04782",
+        "name": "Candidate (Sec 1)",
+        "set": 4
       },
       {
         "reg": "261FA04800",
@@ -362,6 +422,11 @@ window.LAB_EXAM_DATA = {
         "reg": "261FA04828",
         "name": "MANDA FLORENCE",
         "set": 2
+      },
+      {
+        "reg": "261FA04845",
+        "name": "Candidate (Sec 1)",
+        "set": 1
       },
       {
         "reg": "261FA04855",
@@ -429,6 +494,11 @@ window.LAB_EXAM_DATA = {
         "set": 3
       },
       {
+        "reg": "261FA04B22",
+        "name": "Candidate (Sec 1)",
+        "set": 2
+      },
+      {
         "reg": "261FA04B24",
         "name": "YAKKATI NAVEEN VENKATA BHANU SANDEEP",
         "set": 4
@@ -437,6 +507,11 @@ window.LAB_EXAM_DATA = {
         "reg": "261FA04B28",
         "name": "SINGAMSETTY LAKSHMI SUSWARA",
         "set": 1
+      },
+      {
+        "reg": "261FA04B45",
+        "name": "Candidate (Sec 1)",
+        "set": 3
       },
       {
         "reg": "261FA04B60",
@@ -482,6 +557,16 @@ window.LAB_EXAM_DATA = {
         "reg": "261FA04F50",
         "name": "BHIMANENI JASWITHA",
         "set": 2
+      },
+      {
+        "reg": "261FA04F59",
+        "name": "Candidate (Sec 1)",
+        "set": 4
+      },
+      {
+        "reg": "261FA04F92",
+        "name": "Candidate (Sec 1)",
+        "set": 1
       }
     ],
     "4": [
