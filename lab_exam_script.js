@@ -163,11 +163,11 @@
   }
 
   function formatSectionShort(sec) {
-    return /^\d+$/.test(String(sec || '')) ? `Sec ${sec}` : (sec || 'Roll Verified');
+    return /^(?:\d+|[A-Z])$/.test(String(sec || '')) ? `Sec ${sec}` : (sec || 'Roll Verified');
   }
 
   function formatSectionFull(sec) {
-    return /^\d+$/.test(String(sec || '')) ? `Section ${sec}` : (sec || 'Roll Verified');
+    return /^(?:\d+|[A-Z])$/.test(String(sec || '')) ? `Section ${sec}` : (sec || 'Roll Verified');
   }
 
   function updateLookupBanner() {
@@ -282,7 +282,7 @@
     if (!listBox || !setObj) return;
 
     listBox.innerHTML = '';
-    const watermarkSec = /^\d+$/.test(String(state.studentSec || '')) ? `SEC ${state.studentSec}` : (state.studentSec || 'LAB');
+    const watermarkSec = /^(?:\d+|[A-Z])$/.test(String(state.studentSec || '')) ? `SEC ${state.studentSec}` : (state.studentSec || 'LAB');
     const watermarkStr = `${state.studentReg} • ${watermarkSec} • SET ${setObj.setNumber}`;
 
     setObj.questions.forEach(q => {
