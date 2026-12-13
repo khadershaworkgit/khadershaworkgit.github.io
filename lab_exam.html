@@ -29,7 +29,7 @@
 
       <h1 class="onboarding-title">Agentic AI Tools — Internal Lab Exam Paper</h1>
       <p class="onboarding-desc">
-        Enter your <strong>Roll / Registration Number</strong> to reveal your deterministically assigned Question Paper Set (<strong>Set 1 – Set 4</strong>, Max Marks: 40, Duration: 2 Hours) inside the protected proctoring viewer.
+        Enter your <strong>Roll / Registration Number</strong> to reveal your deterministically assigned Question Paper Set (<strong>Set 1 – Set 4</strong>, Max Marks: 40) inside the protected proctoring viewer.
       </p>
 
       <!-- Security Protocols Panel -->
@@ -44,7 +44,7 @@
           </li>
           <li>
             <span class="bullet">✖</span>
-            <span><strong>Watermarked Anti-Copy Canvas:</strong> All 5 exam questions are rendered on graphics stamped with your Registration Number—copying, selecting, Ctrl+A/C, and browser AI/copy extensions are blocked.</span>
+            <span><strong>Watermarked Anti-Copy Canvas:</strong> All exam questions are rendered on graphics stamped with your Registration Number—copying, selecting, Ctrl+A/C, and browser AI/copy extensions are blocked.</span>
           </li>
           <li>
             <span class="bullet">✖</span>
@@ -205,10 +205,10 @@
             <div><small>Student Name</small><strong id="paper-student-name">--</strong></div>
             <div><small>Registration No</small><strong id="paper-student-reg">--</strong></div>
             <div><small>Section</small><strong id="paper-student-sec">--</strong></div>
-            <div><small>Time &amp; Max Marks</small><strong>2 Hours | 40 Marks</strong></div>
+            <div><small>Time &amp; Max Marks</small><strong id="paper-duration-marks">2 Hours | 40 Marks</strong></div>
           </div>
 
-          <div class="lab-instructions-box">
+          <div class="lab-instructions-box" id="lab-instructions-box">
             <div><strong>Instructions:</strong> Answer ALL 5 Questions. Each question carries 8 marks. <strong>[5 &times; 8 = 40]</strong></div>
             <div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 0.2rem;">
               Note: <strong>2 Questions</strong> are <em>'Write &amp; Execute'</em> and <strong>3 Questions</strong> are <em>'Write Only'</em> as marked. Write all steps in detail.
@@ -280,10 +280,10 @@
     </div>
   </aside>
 
-  <!-- Section Rosters & 4 Lab Exam Sets Manifest -->
-  <script src="./lab_exam_data.js?v=20261212"></script>
+  <!-- Section Rosters & Lab Exam Sets Manifest -->
+  <script src="./lab_exam_data.js?v=20261213"></script>
 
   <!-- Lab Exam Proctoring Controller -->
-  <script src="./lab_exam_script.js?v=20261212"></script>
+  <script src="./lab_exam_script.js?v=20261213"></script>
 </body>
 </html>

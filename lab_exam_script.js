@@ -289,7 +289,7 @@
       const card = document.createElement('div');
       card.className = 'lab-q-card';
 
-      const isExec = q.mode === 'Write & Execute';
+      const isExec = String(q.mode || '').toLowerCase().includes('execute');
       const modeClass = isExec ? 'mode-execute' : 'mode-write';
       const modeIcon = isExec ? '💻' : '✍️';
 
@@ -299,7 +299,7 @@
             <span class="q-badge">Q.${escapeHtml(q.qNo)}</span>
             <span class="lab-mode-pill ${modeClass}">${modeIcon} ${escapeHtml(q.mode)}</span>
           </div>
-          <span class="lab-marks-badge">${q.marks} Marks</span>
+          <span class="lab-marks-badge">${escapeHtml(q.marks)} Marks</span>
         </div>
         <div class="canvas-question-box" style="margin-bottom:0;">
           <canvas class="anti-copy-canvas lab-q-canvas"></canvas>
@@ -592,9 +592,25 @@
   /* ==========================================================================
      LAUNCH & FACULTY CONTROLS
      ========================================================================== */
-  function launchLabPaper(studentName, studentReg, studentSec, setNum, isFacultyPreview) {
+  function getSetsForSection(sec) {
     const data = window.LAB_EXAM_DATA;
-    const setObj = (data?.sets || []).find(s => s.setNumber === Number(setNum));
+    const s = String(sec || '').trim().toUpperCase();
+    if ((s === '17' || s === '53') && Array.isArray(data?.sets_sec_17_53) && data.sets_sec_17_53.length) {
+      return data.sets_sec_17_53;
+    }
+    return data?.sets || [];
+  }
+
+  function formatDurationMarks(setObj) {
+    const mins = Number(setObj?.durationMinutes || 120);
+    const maxM = setObj?.maxMarks || 40;
+    const durLabel = mins === 120 ? '2 Hours' : (mins === 90 ? '90 Min' : `${mins} Min`);
+    return `${durLabel} | ${maxM} Marks`;
+  }
+
+  function launchLabPaper(studentName, studentReg, studentSec, setNum, isFacultyPreview) {
+    const setsList = getSetsForSection(studentSec);
+    const setObj = setsList.find(s => s.setNumber === Number(setNum));
     if (!setObj) {
       alert('Exam set data not found. Please refresh.');
       return;
@@ -626,6 +642,16 @@
     document.getElementById('paper-student-name').textContent = studentName;
     document.getElementById('paper-student-reg').textContent = studentReg;
     document.getElementById('paper-student-sec').textContent = secFull;
+
+    const durMarksEl = document.getElementById('paper-duration-marks');
+    if (durMarksEl) durMarksEl.textContent = formatDurationMarks(setObj);
+
+    const instrBox = document.getElementById('lab-instructions-box');
+    if (instrBox && Array.isArray(setObj.instructions) && setObj.instructions.length) {
+      const line1 = escapeHtml(setObj.instructions[0]);
+      const line2 = setObj.instructions[1] ? `<div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 0.2rem;">${escapeHtml(setObj.instructions[1])}</div>` : '';
+      instrBox.innerHTML = `<div><strong>Instructions:</strong> ${line1}</div>${line2}`;
+    }
 
     document.getElementById('onboarding-screen').style.display = 'none';
     document.getElementById('proctor-exam-wrapper').style.display = 'flex';

@@ -2666,5 +2666,135 @@ window.LAB_EXAM_DATA = {
         "set": 2
       }
     ]
-  }
+  },
+  "sets_sec_17_53": [
+    {
+      "setNumber": 1,
+      "label": "SET - 1",
+      "subject": "AGENTIC AI TOOLS",
+      "examType": "INTERNAL LAB",
+      "durationMinutes": 90,
+      "maxMarks": 40,
+      "instructions": [
+        "Answer ALL 3 Questions + Viva. [2 × 12 + 8 + 8 = 40 Marks]",
+        "Note: Write only key steps, formulas, or prompts in concise bullet points."
+      ],
+      "questions": [
+        {
+          "qNo": "1",
+          "mode": "Write & Execute | Module 1",
+          "text": "Use an AI tool (ChatGPT or Gemini) to generate a definition of Artificial Intelligence and Intelligent Agents, refine the prompt to list 5 real-world applications, and format the output neatly in MS Word with a title, headings, and bullet points. (Write only the initial & refined prompts and key formatting steps in brief.)",
+          "marks": "12(4+8)"
+        },
+        {
+          "qNo": "2",
+          "mode": "Write & Execute | Module 2 – Offline",
+          "text": "Create a Student Mark Sheet in MS Excel for 5 students across 5 subjects (Aarav: 85,90,78,82,88; Bhavya: 72,68,75,70,74; Charan: 35,42,38,45,40; Divya: 92,95,89,91,94; Eshan: 55,60,52,58,62). Calculate Total, Average, and Result ('Pass' if Avg >= 50, else 'Fail') using SUM, AVERAGE, and IF functions, and insert a Clustered Column Chart. (Write only the formulas used and key steps in brief.)",
+          "marks": "12(4+8)"
+        },
+        {
+          "qNo": "3",
+          "mode": "Write Only",
+          "text": "Design a simple 2-step workflow automation in Zapier (Trigger: New Google Form Submission -> Action: Send Confirmation Email via Gmail). Write the Trigger, Action, and Testing steps in concise bullet points.",
+          "marks": "8"
+        }
+      ]
+    },
+    {
+      "setNumber": 2,
+      "label": "SET - 2",
+      "subject": "AGENTIC AI TOOLS",
+      "examType": "INTERNAL LAB",
+      "durationMinutes": 90,
+      "maxMarks": 40,
+      "instructions": [
+        "Answer ALL 3 Questions + Viva. [2 × 12 + 8 + 8 = 40 Marks]",
+        "Note: Write only key steps, formulas, or prompts in concise bullet points."
+      ],
+      "questions": [
+        {
+          "qNo": "1",
+          "mode": "Write & Execute | Module 1 – Offline",
+          "text": "Create a formal invitation Form Letter in MS Word for an 'Industry Seminar on Agentic AI', insert a navigation hyperlink, and perform Mail Merge for 4 recipients (Ananya, Kiran, Meera, Rohit). (Write only the key Mail Merge steps in bullet points.)",
+          "marks": "12(4+8)"
+        },
+        {
+          "qNo": "2",
+          "mode": "Write & Execute | Module 2",
+          "text": "Use an AI coding assistant (GitHub Copilot, Cursor, or Claude) to generate a program for addition and grading of 5 subjects, modify it via prompts to validate marks (0–100) and fix errors, and execute it. (Write only the prompts used and key logic in brief.)",
+          "marks": "12(4+8)"
+        },
+        {
+          "qNo": "3",
+          "mode": "Write Only",
+          "text": "Explain in concise bullet points the procedure to generate a 5-slide presentation on 'Smart Healthcare with AI' using Gamma and refine its slide layouts and content.",
+          "marks": "8"
+        }
+      ]
+    },
+    {
+      "setNumber": 3,
+      "label": "SET - 3",
+      "subject": "AGENTIC AI TOOLS",
+      "examType": "INTERNAL LAB",
+      "durationMinutes": 90,
+      "maxMarks": 40,
+      "instructions": [
+        "Answer ALL 3 Questions + Viva. [2 × 12 + 8 + 8 = 40 Marks]",
+        "Note: Write only key steps, formulas, or prompts in concise bullet points."
+      ],
+      "questions": [
+        {
+          "qNo": "1",
+          "mode": "Write & Execute | Module 1 – Offline",
+          "text": "Create a 5-slide MS PowerPoint presentation on 'Applications of AI in Education' using different layouts, a comparison table, a column chart, slide transitions, and Slide Master for uniform design. (Write only the key steps in bullet points.)",
+          "marks": "12(4+8)"
+        },
+        {
+          "qNo": "2",
+          "mode": "Write & Execute | Module 2",
+          "text": "Generate a simple web component for a 'Student Club Registration Form' (HTML, CSS styling, and JavaScript validation for Name, Roll No, Email, and Department) using AI assistance and run it in a browser. (Write only the prompts used and key validation logic in brief.)",
+          "marks": "12(4+8)"
+        },
+        {
+          "qNo": "3",
+          "mode": "Write Only",
+          "text": "Write the prompts and brief steps to draft a formal email requesting permission for a workshop using Gemini, refine its tone to be professional and concise, and generate a polite reply.",
+          "marks": "8"
+        }
+      ]
+    },
+    {
+      "setNumber": 4,
+      "label": "SET - 4",
+      "subject": "AGENTIC AI TOOLS",
+      "examType": "INTERNAL LAB",
+      "durationMinutes": 90,
+      "maxMarks": 40,
+      "instructions": [
+        "Answer ALL 3 Questions + Viva. [2 × 12 + 8 + 8 = 40 Marks]",
+        "Note: Write only key steps, formulas, or prompts in concise bullet points."
+      ],
+      "questions": [
+        {
+          "qNo": "1",
+          "mode": "Write & Execute | Module 1 – Offline",
+          "text": "Create a Student Mark Table for 5 subjects in MS Word (Sl.No, Subject Code, Subject Name, Max Marks, Marks Obtained, Grade) and apply borders, header shading, and center alignment. (Write only the key formatting steps in bullet points.)",
+          "marks": "12(4+8)"
+        },
+        {
+          "qNo": "2",
+          "mode": "Write & Execute | Module 2",
+          "text": "Create a 2-step workflow automation in Zapier (Trigger: New Form Submission or Schedule -> Action: Send Email or Append Spreadsheet Row), configure the trigger and action fields, and test the workflow. (Write only the Trigger, Action, and Testing steps in brief.)",
+          "marks": "12(4+8)"
+        },
+        {
+          "qNo": "3",
+          "mode": "Write Only",
+          "text": "Explain in concise bullet points how to use an AI spreadsheet tool (Formula Bot, Rows AI, or SheetAI) to generate and verify SUMIF, AVERAGEIF, and IF formulas for a product sales dataset.",
+          "marks": "8"
+        }
+      ]
+    }
+  ]
 };
