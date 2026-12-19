@@ -153,7 +153,7 @@
   /* ==========================================================================
      3. COURSE BINDER (FOLDERS 01-17)
      ========================================================================== */
-  const expandedFolders = new Set(['03_Syllabus', '08_Lecture_Notes_All_Units', '09_PowerPoint_Presentations', '17_Lab_Manual_Experiments_Evaluation']);
+  const expandedFolders = new Set(['03_Syllabus', '08_Lecture_Notes_All_Units', '09_PowerPoint_Presentations']);
 
   function getExtClass(ext) {
     if (ext === 'pdf') return 'ext-pdf';

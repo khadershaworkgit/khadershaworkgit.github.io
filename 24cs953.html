@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>24CS953 — Agentic AI Course Hub &amp; Interactive Visualizations</title>
-  <meta name="description" content="Complete course binder (90 files across 17 folders) and interactive concept visualizations for 24CS953 Agentic AI: LLMs, LangGraph, RAG, GraphRAG, Multi-Agent Systems, MCP, and n8n.">
+  <meta name="description" content="Course materials binder (68 files across 10 folders) and interactive concept visualizations for 24CS953 Agentic AI: LLMs, LangGraph, RAG, GraphRAG, Multi-Agent Systems, MCP, and n8n.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="./24cs953_style.css?v=20261219">
 </head>
@@ -57,7 +57,7 @@
 
       <h1 class="hero-title">Agentic AI — Course Repository &amp; Live Concept Lab</h1>
       <p class="hero-subtitle">
-        Explore all <strong>17 official course file folders</strong> (Syllabus, 16-Week Plan, Unit Notes, Slide Decks, 29 Architecture Diagrams, 16 Lab Experiments &amp; GATE Questions) and step inside the <strong>Interactive Visualizations Studio</strong> to manipulate ReAct loops, LangGraph StateGraphs, Hybrid RAG, Knowledge Graphs, Guardrails, MCP, and n8n workflows live.
+        Explore the <strong>10 curated course folders</strong> (Syllabus, 16-Week Plan, Unit Notes, Slide Decks, 29 Architecture Diagrams, Videos, IKS, GATE Questions, eBooks &amp; MOOCs) and step inside the <strong>Interactive Visualizations Studio</strong> to manipulate ReAct loops, LangGraph StateGraphs, Hybrid RAG, Knowledge Graphs, Guardrails, MCP, and n8n workflows live.
       </p>
 
       <div class="d-flex flex-wrap gap-2 mt-3">
@@ -65,7 +65,7 @@
           <span>🎛️</span> <span>Launch Interactive Visualizations Studio (11 Concepts)</span>
         </button>
         <a href="#course-binder" class="cta-secondary-btn" id="hero-browse-files-btn">
-          <span>📂</span> <span>Browse 90 Course Files</span>
+          <span>📂</span> <span>Browse 68 Course Files</span>
         </a>
         <a href="./24CS953_Course_File/03_Syllabus/PDF_Versions/03_Syllabus_24CS953_Agentic_AI.pdf" target="_blank" class="cta-secondary-btn">
           <span>📜</span> <span>Official Syllabus PDF</span>
@@ -73,10 +73,9 @@
       </div>
 
       <div class="stat-chip-row" id="hero-stats-row">
-        <div class="stat-chip"><strong>17</strong> Official Folders</div>
-        <div class="stat-chip"><strong>90</strong> Curated Files</div>
+        <div class="stat-chip"><strong>10</strong> Course Folders</div>
+        <div class="stat-chip"><strong>68</strong> Curated Files</div>
         <div class="stat-chip"><strong>29</strong> Visual Diagrams</div>
-        <div class="stat-chip"><strong>16</strong> Lab Experiments</div>
         <div class="stat-chip"><strong>11</strong> Interactive Visualizers</div>
       </div>
     </div>
@@ -89,10 +88,9 @@
     <div class="container mt-4">
       <div class="filter-pills-bar" aria-label="Jump to course section">
         <a href="#unit-blueprints" class="btn-file-action">🧩 4 Course Units &amp; Decks</a>
-        <a href="#course-binder" class="btn-file-action">📂 All 17 Course Folders (90 Files)</a>
+        <a href="#course-binder" class="btn-file-action">📂 All 10 Course Folders (68 Files)</a>
         <a href="#diagrams-gallery" class="btn-file-action">🖼️ 29 Diagrams Gallery</a>
         <a href="#weekly-plan" class="btn-file-action">📆 16-Week Plan</a>
-        <a href="#lab-manual" class="btn-file-action">🧪 16 Lab Experiments</a>
         <a href="#gate-cos" class="btn-file-action">🎯 COs &amp; GATE Bank</a>
       </div>
     </div>
@@ -114,21 +112,20 @@
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
           <div>
             <div class="section-eyebrow">Complete Course File Archive</div>
-            <h2 class="section-title mb-0">Folders 01 – 17 (Preview &amp; Download)</h2>
+            <h2 class="section-title mb-0">Course Folders (Preview &amp; Download)</h2>
           </div>
           <input type="text" id="binder-search" class="search-input-box" placeholder="Search files, folders, unit notes, PPTs..." aria-label="Search course files">
         </div>
 
         <div class="filter-pills-bar mb-3" id="binder-category-pills">
-          <button class="pill-btn active" data-cat="all">All 17 Folders</button>
+          <button class="pill-btn active" data-cat="all">All 10 Folders</button>
           <button class="pill-btn" data-cat="Curriculum &amp; Outcomes">Curriculum &amp; Outcomes</button>
-          <button class="pill-btn" data-cat="Notes, Slides &amp; Labs">Notes, Slides &amp; Labs</button>
-          <button class="pill-btn" data-cat="Enrichment &amp; Prep">Enrichment &amp; GATE/Videos</button>
-          <button class="pill-btn" data-cat="Governance &amp; Schedule">Calendar &amp; Timetable</button>
+          <button class="pill-btn" data-cat="Notes &amp; Slide Decks">Notes &amp; Slide Decks</button>
+          <button class="pill-btn" data-cat="Enrichment &amp; Prep">Videos, IKS, GATE &amp; Books</button>
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <small class="text-secondary fw-semibold" id="binder-count-label">Showing 17 folders (90 files)</small>
+          <small class="text-secondary fw-semibold" id="binder-count-label">Showing 10 folders (68 files)</small>
           <div class="d-flex gap-2">
             <button type="button" class="btn-file-action" id="btn-expand-all-folders">Expand All</button>
             <button type="button" class="btn-file-action" id="btn-collapse-all-folders">Collapse All</button>
@@ -181,17 +178,8 @@
       </div>
     </section>
 
-    <!-- 6. 16 Lab Experiments -->
-    <section class="section-block" id="lab-manual">
-      <div class="container">
-        <div class="section-eyebrow">Hands-On Practicals</div>
-        <h2 class="section-title">16 Guided Lab Experiments &amp; Mini-Projects</h2>
-        <div class="row g-3 mt-2" id="labs-grid"></div>
-      </div>
-    </section>
-
-    <!-- 7. Course Outcomes & GATE Practice Bank -->
-    <section class="section-block" id="gate-cos" style="background: var(--bg-surface-soft); border-top: 1px solid var(--border-subtle);">
+    <!-- 6. Course Outcomes & GATE Practice Bank -->
+    <section class="section-block" id="gate-cos">
       <div class="container">
         <div class="row g-4">
           <div class="col-12 col-lg-6">
@@ -272,8 +260,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="./24cs953_data.js?v=20261219"></script>
-  <script src="./24cs953_visuals.js?v=20261219"></script>
-  <script src="./24cs953_app.js?v=20261219"></script>
+  <script src="./24cs953_data.js?v=20261219b"></script>
+  <script src="./24cs953_visuals.js?v=20261219b"></script>
+  <script src="./24cs953_app.js?v=20261219b"></script>
 </body>
 </html>

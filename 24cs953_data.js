@@ -1,6 +1,5 @@
 /**
  * 24CS953 - AGENTIC AI COURSE FILE MANIFEST
- * Auto-generated from 24CS953_Course_File (90 files across 17 folders)
  */
 window.COURSE_24CS953_DATA = {
   "course": {
@@ -8,95 +7,11 @@ window.COURSE_24CS953_DATA = {
     "title": "Agentic AI",
     "credits": "L:2  T:2  P:2  C:4",
     "hours": "96 Hours (4 Units × 24h)",
-    "totalFiles": 90,
-    "totalFolders": 17,
+    "totalFiles": 68,
+    "totalFolders": 10,
     "totalDiagrams": 29
   },
   "folders": [
-    {
-      "id": "01_Academic_Calendar",
-      "num": "01",
-      "title": "Academic Calendar",
-      "description": "Official semester dates, instructional weeks, holidays & exam schedule",
-      "category": "Governance & Schedule",
-      "icon": "📅",
-      "files": [
-        {
-          "name": "01_Academic_Calendar.docx",
-          "path": "./24CS953_Course_File/01_Academic_Calendar/Editable_Files/01_Academic_Calendar.docx",
-          "ext": "docx",
-          "size": "39 KB",
-          "bytes": 40099,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "01_Academic_Calendar.xlsx",
-          "path": "./24CS953_Course_File/01_Academic_Calendar/Editable_Files/01_Academic_Calendar.xlsx",
-          "ext": "xlsx",
-          "size": "6 KB",
-          "bytes": 6303,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "01_Academic_Calendar.pdf",
-          "path": "./24CS953_Course_File/01_Academic_Calendar/PDF_Versions/01_Academic_Calendar.pdf",
-          "ext": "pdf",
-          "size": "143 KB",
-          "bytes": 146234,
-          "group": "PDF_Versions"
-        },
-        {
-          "name": "01_Academic_Calendar_Sheet.pdf",
-          "path": "./24CS953_Course_File/01_Academic_Calendar/PDF_Versions/01_Academic_Calendar_Sheet.pdf",
-          "ext": "pdf",
-          "size": "63 KB",
-          "bytes": 64784,
-          "group": "PDF_Versions"
-        }
-      ]
-    },
-    {
-      "id": "02_Individual_Time_Table",
-      "num": "02",
-      "title": "Individual Time Table",
-      "description": "Faculty weekly L/T/P class schedule & room allocations",
-      "category": "Governance & Schedule",
-      "icon": "🕒",
-      "files": [
-        {
-          "name": "02_Individual_Time_Table.docx",
-          "path": "./24CS953_Course_File/02_Individual_Time_Table/Editable_Files/02_Individual_Time_Table.docx",
-          "ext": "docx",
-          "size": "38 KB",
-          "bytes": 39223,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "02_Individual_Time_Table.xlsx",
-          "path": "./24CS953_Course_File/02_Individual_Time_Table/Editable_Files/02_Individual_Time_Table.xlsx",
-          "ext": "xlsx",
-          "size": "5 KB",
-          "bytes": 5562,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "02_Individual_Time_Table.pdf",
-          "path": "./24CS953_Course_File/02_Individual_Time_Table/PDF_Versions/02_Individual_Time_Table.pdf",
-          "ext": "pdf",
-          "size": "119 KB",
-          "bytes": 121376,
-          "group": "PDF_Versions"
-        },
-        {
-          "name": "02_Individual_Time_Table_Sheet.pdf",
-          "path": "./24CS953_Course_File/02_Individual_Time_Table/PDF_Versions/02_Individual_Time_Table_Sheet.pdf",
-          "ext": "pdf",
-          "size": "51 KB",
-          "bytes": 52007,
-          "group": "PDF_Versions"
-        }
-      ]
-    },
     {
       "id": "03_Syllabus",
       "num": "03",
@@ -127,48 +42,6 @@ window.COURSE_24CS953_DATA = {
           "ext": "pdf",
           "size": "137 KB",
           "bytes": 140157,
-          "group": "PDF_Versions"
-        }
-      ]
-    },
-    {
-      "id": "04_Lecture_Plan",
-      "num": "04",
-      "title": "Master Lecture Plan",
-      "description": "32-session topic delivery plan aligned with COs & pedagogy",
-      "category": "Curriculum & Outcomes",
-      "icon": "🗺️",
-      "files": [
-        {
-          "name": "04_Lecture_Plan.docx",
-          "path": "./24CS953_Course_File/04_Lecture_Plan/Editable_Files/04_Lecture_Plan.docx",
-          "ext": "docx",
-          "size": "41 KB",
-          "bytes": 42061,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "04_Lecture_Plan.xlsx",
-          "path": "./24CS953_Course_File/04_Lecture_Plan/Editable_Files/04_Lecture_Plan.xlsx",
-          "ext": "xlsx",
-          "size": "8 KB",
-          "bytes": 8607,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "04_Lecture_Plan.pdf",
-          "path": "./24CS953_Course_File/04_Lecture_Plan/PDF_Versions/04_Lecture_Plan.pdf",
-          "ext": "pdf",
-          "size": "183 KB",
-          "bytes": 187156,
-          "group": "PDF_Versions"
-        },
-        {
-          "name": "04_Lecture_Plan_Sheet.pdf",
-          "path": "./24CS953_Course_File/04_Lecture_Plan/PDF_Versions/04_Lecture_Plan_Sheet.pdf",
-          "ext": "pdf",
-          "size": "110 KB",
-          "bytes": 112305,
           "group": "PDF_Versions"
         }
       ]
@@ -258,37 +131,11 @@ window.COURSE_24CS953_DATA = {
       ]
     },
     {
-      "id": "07_SDGs_Mapped",
-      "num": "07",
-      "title": "SDG Mapping",
-      "description": "Alignment with UN Sustainable Development Goals (SDG 4, 8, 9, 10, 16)",
-      "category": "Curriculum & Outcomes",
-      "icon": "🌍",
-      "files": [
-        {
-          "name": "07_SDGs_Mapped.docx",
-          "path": "./24CS953_Course_File/07_SDGs_Mapped/Editable_Files/07_SDGs_Mapped.docx",
-          "ext": "docx",
-          "size": "38 KB",
-          "bytes": 39051,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "07_SDGs_Mapped.pdf",
-          "path": "./24CS953_Course_File/07_SDGs_Mapped/PDF_Versions/07_SDGs_Mapped.pdf",
-          "ext": "pdf",
-          "size": "96 KB",
-          "bytes": 98314,
-          "group": "PDF_Versions"
-        }
-      ]
-    },
-    {
       "id": "08_Lecture_Notes_All_Units",
       "num": "08",
       "title": "Lecture Notes & 29 Diagrams",
       "description": "Comprehensive Unit I–IV notes (DOCX/PDF) + all visual architecture diagrams",
-      "category": "Notes, Slides & Labs",
+      "category": "Notes & Slide Decks",
       "icon": "📘",
       "files": [
         {
@@ -594,7 +441,7 @@ window.COURSE_24CS953_DATA = {
       "num": "09",
       "title": "PowerPoint Slide Decks",
       "description": "Interactive classroom PPTX & PDF decks for all 4 Course Units",
-      "category": "Notes, Slides & Labs",
+      "category": "Notes & Slide Decks",
       "icon": "📊",
       "files": [
         {
@@ -660,58 +507,6 @@ window.COURSE_24CS953_DATA = {
           "size": "1.95 MB",
           "bytes": 2049186,
           "group": "Module_2_Unit_II"
-        }
-      ]
-    },
-    {
-      "id": "10_Content_Beyond_Syllabus",
-      "num": "10",
-      "title": "Content Beyond Syllabus",
-      "description": "Frontier agentic AI topics: A2A protocol, Voice Agents, Computer Use",
-      "category": "Enrichment & Prep",
-      "icon": "🚀",
-      "files": [
-        {
-          "name": "10_Content_Beyond_Syllabus.docx",
-          "path": "./24CS953_Course_File/10_Content_Beyond_Syllabus/Editable_Files/10_Content_Beyond_Syllabus.docx",
-          "ext": "docx",
-          "size": "38 KB",
-          "bytes": 39246,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "10_Content_Beyond_Syllabus.pdf",
-          "path": "./24CS953_Course_File/10_Content_Beyond_Syllabus/PDF_Versions/10_Content_Beyond_Syllabus.pdf",
-          "ext": "pdf",
-          "size": "97 KB",
-          "bytes": 99442,
-          "group": "PDF_Versions"
-        }
-      ]
-    },
-    {
-      "id": "11_Industry_Expert_Content",
-      "num": "11",
-      "title": "Industry Expert Content",
-      "description": "Guest lecture blueprint, production RAG/MCP case studies & patterns",
-      "category": "Enrichment & Prep",
-      "icon": "🏭",
-      "files": [
-        {
-          "name": "11_Industry_Expert_Guest_Lecture.docx",
-          "path": "./24CS953_Course_File/11_Industry_Expert_Content/Editable_Files/11_Industry_Expert_Guest_Lecture.docx",
-          "ext": "docx",
-          "size": "39 KB",
-          "bytes": 39502,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "11_Industry_Expert_Guest_Lecture.pdf",
-          "path": "./24CS953_Course_File/11_Industry_Expert_Content/PDF_Versions/11_Industry_Expert_Guest_Lecture.pdf",
-          "ext": "pdf",
-          "size": "118 KB",
-          "bytes": 120451,
-          "group": "PDF_Versions"
         }
       ]
     },
@@ -857,48 +652,6 @@ window.COURSE_24CS953_DATA = {
           "ext": "pdf",
           "size": "104 KB",
           "bytes": 106994,
-          "group": "PDF_Versions"
-        }
-      ]
-    },
-    {
-      "id": "17_Lab_Manual_Experiments_Evaluation",
-      "num": "17",
-      "title": "Lab Manual & Evaluation",
-      "description": "16 hands-on experiments (M1-P1..M2-P8) & evaluation marksheet rubric",
-      "category": "Notes, Slides & Labs",
-      "icon": "🧪",
-      "files": [
-        {
-          "name": "17_Lab_Evaluation_Marksheet.xlsx",
-          "path": "./24CS953_Course_File/17_Lab_Manual_Experiments_Evaluation/Editable_Files/17_Lab_Evaluation_Marksheet.xlsx",
-          "ext": "xlsx",
-          "size": "8 KB",
-          "bytes": 8185,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "17_Lab_Manual_24CS953.docx",
-          "path": "./24CS953_Course_File/17_Lab_Manual_Experiments_Evaluation/Editable_Files/17_Lab_Manual_24CS953.docx",
-          "ext": "docx",
-          "size": "40 KB",
-          "bytes": 40681,
-          "group": "Editable_Files"
-        },
-        {
-          "name": "17_Lab_Evaluation_Marksheet.pdf",
-          "path": "./24CS953_Course_File/17_Lab_Manual_Experiments_Evaluation/PDF_Versions/17_Lab_Evaluation_Marksheet.pdf",
-          "ext": "pdf",
-          "size": "103 KB",
-          "bytes": 105277,
-          "group": "PDF_Versions"
-        },
-        {
-          "name": "17_Lab_Manual_24CS953.pdf",
-          "path": "./24CS953_Course_File/17_Lab_Manual_Experiments_Evaluation/PDF_Versions/17_Lab_Manual_24CS953.pdf",
-          "ext": "pdf",
-          "size": "162 KB",
-          "bytes": 165437,
           "group": "PDF_Versions"
         }
       ]
@@ -1276,120 +1029,7 @@ window.COURSE_24CS953_DATA = {
       "co": "CO5"
     }
   ],
-  "labs": [
-    {
-      "exp": "M1-P1",
-      "title": "Complaint Classifier",
-      "unit": "Unit I",
-      "co": "CO1",
-      "scope": "Compare zero-shot/few-shot/CoT prompts at T=0 vs 0.8; output validated Pydantic JSON."
-    },
-    {
-      "exp": "M1-P2",
-      "title": "Weather and Travel Agent",
-      "unit": "Unit I",
-      "co": "CO1",
-      "scope": "Call REST APIs via requests with HTTP error handling, tool calling & FastAPI endpoint."
-    },
-    {
-      "exp": "M1-P3",
-      "title": "Customer Query Router",
-      "unit": "Unit I",
-      "co": "CO2",
-      "scope": "Design LangGraph TypedDict StateGraph with conditional routing, fan-out/fan-in & retries."
-    },
-    {
-      "exp": "M1-P4",
-      "title": "Research Agent with Memory (Mini Project)",
-      "unit": "Unit I",
-      "co": "CO2",
-      "scope": "ReAct agent with MemorySaver thread memory, interrupt() HITL approval & LangSmith traces."
-    },
-    {
-      "exp": "M1-P5",
-      "title": "College Regulations Chatbot",
-      "unit": "Unit II",
-      "co": "CO3",
-      "scope": "Chunk PDFs, embed into Chroma/FAISS, cite [Doc i] sources & reply 'Not found' safely."
-    },
-    {
-      "exp": "M1-P6",
-      "title": "FAQ Hybrid Search",
-      "unit": "Unit II",
-      "co": "CO3",
-      "scope": "Combine BM25 + dense vector search with RRF & Cross-Encoder re-ranking; measure top-3 hit rate."
-    },
-    {
-      "exp": "M1-P7",
-      "title": "Self-Correcting Assistant",
-      "unit": "Unit II",
-      "co": "CO3",
-      "scope": "Implement Corrective RAG in LangGraph: grade docs, rewrite query & fall back to web search."
-    },
-    {
-      "exp": "M1-P8",
-      "title": "Campus Knowledge Graph (Mini Project)",
-      "unit": "Unit II",
-      "co": "CO3",
-      "scope": "Extract triples via LLM, load Neo4j AuraDB using Cypher MERGE & compare graph vs vector RAG."
-    },
-    {
-      "exp": "M2-P1",
-      "title": "Trip Planner Crew",
-      "unit": "Unit I",
-      "co": "CO4",
-      "scope": "Define CrewAI roles, tasks & tools; benchmark sequential vs hierarchical execution."
-    },
-    {
-      "exp": "M2-P2",
-      "title": "Code-Review-Test Team",
-      "unit": "Unit I",
-      "co": "CO4",
-      "scope": "Configure AutoGen two-agent & group chat workflows with strict termination conditions."
-    },
-    {
-      "exp": "M2-P3",
-      "title": "Market Insight Team",
-      "unit": "Unit I",
-      "co": "CO4",
-      "scope": "Build Phidata/Agno agent team & evaluate CrewAI vs AutoGen vs Agno vs LangGraph."
-    },
-    {
-      "exp": "M2-P4",
-      "title": "AI Hiring Pipeline (Mini Project)",
-      "unit": "Unit I",
-      "co": "CO4",
-      "scope": "LangGraph Supervisor + shared state + proxy redaction + name-swap bias test + human gate."
-    },
-    {
-      "exp": "M2-P5",
-      "title": "Campus Tools MCP Server",
-      "unit": "Unit II",
-      "co": "CO5",
-      "scope": "Write Python FastMCP stdio server with tools, resources & prompts; test in MCP Inspector."
-    },
-    {
-      "exp": "M2-P6",
-      "title": "LangGraph Agent with MCP",
-      "unit": "Unit II",
-      "co": "CO5",
-      "scope": "Connect LangGraph via langchain-mcp-adapters; enforce tool allow-lists & block misuse."
-    },
-    {
-      "exp": "M2-P7",
-      "title": "Lead and Support Bot (n8n)",
-      "unit": "Unit II",
-      "co": "CO5",
-      "scope": "Build n8n Webhook + Schedule + AI Agent workflows integrated with Sheets/Email & Error Trigger."
-    },
-    {
-      "exp": "M2-P8",
-      "title": "Capstone: Smart Business Automation",
-      "unit": "Unit II",
-      "co": "CO5",
-      "scope": "Full n8n -> FastAPI -> LangGraph -> MCP workflow with IF+Wait approval, logging & fallback."
-    }
-  ],
+  "labs": [],
   "gates": [
     {
       "q": "Q1 (M1-U1)",
