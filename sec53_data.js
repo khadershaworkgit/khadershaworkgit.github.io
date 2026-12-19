@@ -1,7 +1,7 @@
 /**
  * ATHENAEUM ARCHIVE MANIFEST - SECTION 53
  * Prompt Engineering & AI Software Development
- * Total Books: 35
+ * Total Books: 36
  */
 
 window.SEC53_STUDENTS = [
@@ -68,7 +68,7 @@ window.SEC53_STUDENTS = [
   {
     "roll": "4B72",
     "name": "Pallavi",
-    "title": "Pallavi \u2014 Academic Profile",
+    "title": "Pallavi — Academic Profile",
     "file": "4B72.html",
     "target_url": "./sec_53/4B72.html",
     "is_link": false,
@@ -87,6 +87,18 @@ window.SEC53_STUDENTS = [
     "doc_type": "html",
     "size_kb": 9.3,
     "reg": "261FA04B77",
+    "section": "53"
+  },
+  {
+    "roll": "4E34",
+    "name": "yasaswini",
+    "title": "Yasaswini | Portfolio Documentation (PDF)",
+    "file": "4E34.pdf",
+    "target_url": "./sec_53/4E34.pdf",
+    "is_link": false,
+    "doc_type": "pdf",
+    "size_kb": 45.9,
+    "reg": "261FA04E34",
     "section": "53"
   },
   {
@@ -308,7 +320,7 @@ window.SEC53_STUDENTS = [
   {
     "roll": "4E87",
     "name": "N. Meghana",
-    "title": "\u200eGemini - direct access to Google AI",
+    "title": "‎Gemini - direct access to Google AI",
     "file": "4E87.html",
     "target_url": "./sec_53/4E87.html",
     "is_link": false,
@@ -320,7 +332,7 @@ window.SEC53_STUDENTS = [
   {
     "roll": "4E88",
     "name": "S. venkata sai",
-    "title": "S. Venkata Sai \u2014 Student Profile",
+    "title": "S. Venkata Sai — Student Profile",
     "file": "4E88.html",
     "target_url": "./sec_53/4E88.html",
     "is_link": false,
@@ -344,7 +356,7 @@ window.SEC53_STUDENTS = [
   {
     "roll": "4E90",
     "name": "Paka Sri Harsha",
-    "title": "Harsha Hub \u2014 Student Study Portal",
+    "title": "Harsha Hub — Student Study Portal",
     "file": "4E90.html",
     "target_url": "./sec_53/4E90.html",
     "is_link": false,

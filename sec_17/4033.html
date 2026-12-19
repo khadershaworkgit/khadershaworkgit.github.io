@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayank Raj | BTech 1st Year Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-primary-600 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message" class="text-sm font-medium">Notification message</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 w-full z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Brand -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-500 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                        M
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white leading-none">Mayank Raj</span>
+                        <span class="font-mono text-[11px] text-primary-600 dark:text-primary-400 font-medium mt-0.5">261FA04033</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">About</a>
+                    <a href="#academics" class="text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Skills & Academics</a>
+                    <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Projects</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Contact</a>
+                    
+                    <!-- Theme Toggle Button -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+                </nav>
+
+                <!-- Mobile Controls -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button id="theme-toggle-mobile" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <i id="theme-icon-mobile" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About Me</a>
+            <a href="#academics" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills & Academics</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden py-20 sm:py-28 lg:py-32">
+            <!-- Subtle Background Glow -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-gradient-to-tr from-primary-500/15 via-indigo-500/10 to-purple-500/15 blur-3xl -z-10 rounded-full"></div>
+            
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Column: Intro Text -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200/60 dark:border-primary-700/50 text-primary-700 dark:text-primary-300 text-xs sm:text-sm font-medium mb-6">
+                            <span class="w-2 h-2 rounded-full bg-primary-600 animate-pulse"></span>
+                            BTech 1st Year Undergraduate
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+                            Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-500">Mayank Raj</span>
+                        </h1>
+
+                        <!-- Registration Number Interactive Pill -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-6">
+                            <button onclick="copyRegNo()" title="Click to copy Registration Number" class="group inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-primary-500 dark:hover:border-primary-500 transition-all">
+                                <span class="text-xs uppercase tracking-wider font-semibold text-slate-400">Reg No:</span>
+                                <span class="font-mono font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-200">261FA04033</span>
+                                <i class="fa-regular fa-copy text-slate-400 group-hover:text-primary-600 transition-colors text-xs"></i>
+                            </button>
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-medium">
+                                <i class="fa-solid fa-graduation-cap text-primary-600"></i>
+                                Freshman Year
+                            </span>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                            Aspiring software engineer and technology enthusiast currently building a strong foundation in programming, problem-solving, and core engineering principles.
+                        </p>
+
+                        <!-- Call to Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-lg shadow-primary-600/25 transition-all flex items-center justify-center gap-2">
+                                <span>Explore Projects</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-slate-200 dark:border-slate-800 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-envelope"></i>
+                                <span>Get in Touch</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Student ID / Terminal Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-primary-600 to-indigo-600 rounded-2xl blur opacity-20"></div>
+                            <div class="relative bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl">
+                                <!-- Top Window Dots -->
+                                <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                    </div>
+                                    <span class="font-mono text-xs text-slate-400">student_profile.json</span>
+                                </div>
+
+                                <!-- Avatar & Core Details -->
+                                <div class="flex items-center gap-4 mb-6">
+                                    <img src="https://placehold.co/120x120/2563eb/ffffff?text=MR" alt="Mayank Raj" onerror="this.src='https://placehold.co/120x120/1e293b/ffffff?text=MR'" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shadow-md border-2 border-primary-100 dark:border-slate-700">
+                                    <div>
+                                        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Mayank Raj</h2>
+                                        <p class="text-sm text-primary-600 dark:text-primary-400 font-medium">Bachelor of Technology (BTech)</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">1st Year • Academic Batch 2026</p>
+                                    </div>
+                                </div>
+
+                                <!-- Code Style Info Block -->
+                                <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-4 font-mono text-xs sm:text-sm space-y-2 border border-slate-200/60 dark:border-slate-800">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">"reg_no":</span>
+                                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">"261FA04033"</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">"year":</span>
+                                        <span class="text-indigo-600 dark:text-indigo-400">"1st Year (Freshman)"</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">"focus":</span>
+                                        <span class="text-amber-600 dark:text-amber-400">"C, Python & Web Dev"</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">"status":</span>
+                                        <span class="text-primary-600 dark:text-primary-400">"Open to Learn & Build"</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-primary-600 dark:text-primary-400 font-semibold text-sm tracking-wider uppercase">About Me</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Starting My Engineering Journey</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+                        I am a first-year BTech student (Reg. No. <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">261FA04033</span>) passionate about understanding how software and hardware come together to solve real-world challenges.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-primary-500/50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Problem Solver</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Developing logical thinking and algorithmic approaches through C programming, Python exercises, and foundational data structures.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-primary-500/50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Engineering Mindset</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Mastering core first-year subjects including Engineering Mathematics, Physics, and Basic Electrical & Electronics Engineering.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-primary-500/50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Continuous Learner</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Exploring modern web technologies, version control with Git, and participating in campus coding clubs and workshops.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Academics Section -->
+        <section id="academics" class="py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-primary-600 dark:text-primary-400 font-semibold text-sm tracking-wider uppercase">Curriculum & Stack</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Skills & 1st Year Academics</h2>
+                    </div>
+                    <!-- Filter Tabs -->
+                    <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 self-start">
+                        <button onclick="filterSkills('all')" class="skill-tab active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all">All</button>
+                        <button onclick="filterSkills('programming')" class="skill-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Programming</button>
+                        <button onclick="filterSkills('coursework')" class="skill-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Coursework</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Left: Technical Skills -->
+                    <div class="skill-group bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm" data-category="programming">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400 flex items-center justify-center">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Technical Skills</h3>
+                        </div>
+
+                        <div class="space-y-5">
+                            <!-- Skill 1 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span class="text-slate-700 dark:text-slate-300">C Programming & Logic Building</span>
+                                    <span class="text-primary-600 dark:text-primary-400 font-mono">85%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="bg-primary-600 h-full rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <!-- Skill 2 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span class="text-slate-700 dark:text-slate-300">HTML5, CSS3 & Responsive Design</span>
+                                    <span class="text-primary-600 dark:text-primary-400 font-mono">80%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="bg-indigo-500 h-full rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <!-- Skill 3 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span class="text-slate-700 dark:text-slate-300">Python Basics & Scripting</span>
+                                    <span class="text-primary-600 dark:text-primary-400 font-mono">75%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <!-- Skill 4 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span class="text-slate-700 dark:text-slate-300">JavaScript & DOM Manipulation</span>
+                                    <span class="text-primary-600 dark:text-primary-400 font-mono">65%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="bg-amber-500 h-full rounded-full" style="width: 65%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tool Badges -->
+                        <div class="mt-7 pt-6 border-t border-slate-100 dark:border-slate-800">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Tools & Environment</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">VS Code</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">Git & GitHub</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">GCC Compiler</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">Linux Terminal</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">AutoCAD Basics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: 1st Year Academic Modules -->
+                    <div class="skill-group bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm" data-category="coursework">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">BTech 1st Year Subjects</h3>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Sem I & II</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                <span class="text-xs font-mono text-primary-600 dark:text-primary-400 font-semibold">CS101</span>
+                                <h4 class="font-semibold text-sm text-slate-900 dark:text-white mt-1">Programming for Problem Solving</h4>
+                                <p class="text-xs text-slate-500 mt-1">C language, arrays, pointers & algorithms</p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                <span class="text-xs font-mono text-primary-600 dark:text-primary-400 font-semibold">MA101</span>
+                                <h4 class="font-semibold text-sm text-slate-900 dark:text-white mt-1">Engineering Mathematics</h4>
+                                <p class="text-xs text-slate-500 mt-1">Calculus, linear algebra & differential equations</p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                <span class="text-xs font-mono text-primary-600 dark:text-primary-400 font-semibold">PH101</span>
+                                <h4 class="font-semibold text-sm text-slate-900 dark:text-white mt-1">Engineering Physics</h4>
+                                <p class="text-xs text-slate-500 mt-1">Optics, quantum mechanics & semiconductors</p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                <span class="text-xs font-mono text-primary-600 dark:text-primary-400 font-semibold">EE101</span>
+                                <h4 class="font-semibold text-sm text-slate-900 dark:text-white mt-1">Basic Electrical & Electronics</h4>
+                                <p class="text-xs text-slate-500 mt-1">Circuit analysis, digital logic & diodes</p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                <span class="text-xs font-mono text-primary-600 dark:text-primary-400 font-semibold">ME102</span>
+                                <h4 class="font-semibold text-sm text-slate-900 dark:text-white mt-1">Engineering Graphics & Lab</h4>
+                                <p class="text-xs text-slate-500 mt-1">2D/3D projections & CAD fundamentals</p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                <span class="text-xs font-mono text-primary-600 dark:text-primary-400 font-semibold">HS101</span>
+                                <h4 class="font-semibold text-sm text-slate-900 dark:text-white mt-1">Technical Communication</h4>
+                                <p class="text-xs text-slate-500 mt-1">Professional writing & presentation skills</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-primary-600 dark:text-primary-400 font-semibold text-sm tracking-wider uppercase">Lab & Personal Work</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">First-Year Projects</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+                        Hands-on mini-projects built while learning core programming concepts and web development during my 1st year.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Project 1 -->
+                    <article class="group bg-slate-50 dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="relative h-44 bg-gradient-to-br from-blue-600 to-indigo-700 p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-start">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm text-white text-xs font-medium">Completed</span>
+                                <i class="fa-solid fa-terminal text-white/80 text-xl"></i>
+                            </div>
+                            <h3 class="text-white font-bold text-lg">Student Grade Management CLI</h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                                A console-based C application using file handling and structures to calculate SGPA/CGPA and manage student records.
+                            </p>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-5">
+                                    <span class="px-2.5 py-1 rounded-md bg-blue-100/70 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-mono">C Language</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">File I/O</span>
+                                </div>
+                                <button onclick="showToast('Source code repository link coming soon!')" class="w-full py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-primary-500 transition-colors">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="group bg-slate-50 dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="relative h-44 bg-gradient-to-br from-emerald-600 to-teal-700 p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-start">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm text-white text-xs font-medium">Live Build</span>
+                                <i class="fa-solid fa-globe text-white/80 text-xl"></i>
+                            </div>
+                            <h3 class="text-white font-bold text-lg">Personal Academic Portfolio</h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                                Responsive personal portfolio website showcasing academic registration details (261FA04033), skills, and semester progress.
+                            </p>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-5">
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-mono">HTML5</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-mono">Tailwind</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-100/70 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-mono">JS</span>
+                                </div>
+                                <a href="#" class="block text-center w-full py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-primary-500 transition-colors">
+                                    Currently Viewing
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 (Placeholder / Upcoming) -->
+                    <article class="group bg-slate-50 dark:bg-slate-900 rounded-2xl overflow-hidden border border-dashed border-slate-300 dark:border-slate-700 hover:border-primary-500 transition-all duration-300 flex flex-col">
+                        <div class="relative h-44 bg-slate-200/70 dark:bg-slate-800/70 p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-start">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-semibold">In Progress</span>
+                                <i class="fa-solid fa-microchip text-slate-400 text-xl"></i>
+                            </div>
+                            <h3 class="text-slate-800 dark:text-slate-200 font-bold text-lg">Smart Attendance & Study Tracker</h3>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+                                Upcoming Semester II project designed to help BTech freshmen track minimum 75% attendance criteria and lab deadlines.
+                            </p>
+                            <div>
+                                <div class="flex flex-wrap gap-2 mb-5">
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-mono">Python</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-mono">Web UI</span>
+                                </div>
+                                <button onclick="showToast('Project currently under active development!')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-primary-600 transition-colors">
+                                    Coming Soon
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Left Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-primary-600 dark:text-primary-400 font-semibold text-sm tracking-wider uppercase">Contact</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Let's Connect</h2>
+                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                                Whether you want to collaborate on a first-year coding assignment, share project ideas, or connect for tech clubs, feel free to reach out!
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="w-11 h-11 rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-semibold">Student Identity</p>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white">Mayank Raj • <span class="font-mono text-primary-600 dark:text-primary-400">261FA04033</span></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-semibold">Program</p>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white">BTech 1st Year Undergraduate</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="pt-2">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Profiles</p>
+                            <div class="flex gap-3">
+                                <button onclick="showToast('GitHub profile link copied!')" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-primary-500 hover:text-primary-600 transition-colors">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </button>
+                                <button onclick="showToast('LinkedIn profile link copied!')" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-primary-500 hover:text-primary-600 transition-colors">
+                                    <i class="fa-brands fa-linkedin-in text-lg"></i>
+                                </button>
+                                <button onclick="copyRegNo()" aria-label="Copy Registration Number" class="px-4 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-2 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 hover:border-primary-500 transition-colors">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Copy 261FA04033</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Name</label>
+                                    <input type="text" id="sender-name" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Email Address</label>
+                                    <input type="email" id="sender-email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Subject</label>
+                                <input type="text" id="subject" required placeholder="Project Collaboration / Hello Mayank" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary-500 transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Message</label>
+                                <textarea id="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary-500 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-lg shadow-primary-600/20 transition-all flex items-center justify-center gap-2">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">Mayank Raj</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">BTech 1st Year • Reg. No: <span class="font-mono font-medium">261FA04033</span></p>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                &copy; <span id="current-year"></span> Mayank Raj. Built with HTML, Tailwind CSS & JavaScript.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Set Current Year in Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Toast Notification Utility (Non-blocking replacement for alert)
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Copy Registration Number to Clipboard using execCommand fallback for iframe safety
+        function copyRegNo() {
+            const regNo = "261FA04033";
+            const tempInput = document.createElement("input");
+            tempInput.value = regNo;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast("Copied Reg No: " + regNo);
+            } catch (err) {
+                showToast("Registration No: " + regNo);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Dark Mode Toggle Logic
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+
+        // Check system preference on initial load
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            htmlEl.classList.add('dark');
+            updateThemeIcons(true);
+        }
+
+        function updateThemeIcons(isDark) {
+            if (isDark) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                themeIconMobile.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                themeIconMobile.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = htmlEl.classList.toggle('dark');
+            updateThemeIcons(isDark);
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobileBtn.addEventListener('click', toggleTheme);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Skills & Academics Filter Tabs
+        function filterSkills(category) {
+            const tabs = document.querySelectorAll('.skill-tab');
+            const groups = document.querySelectorAll('.skill-group');
+
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+                tab.classList.add('text-slate-600', 'dark:text-slate-400');
+            });
+
+            event.target.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+            event.target.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+            groups.forEach(group => {
+                if (category === 'all' || group.dataset.category === category) {
+                    group.classList.remove('hidden');
+                } else {
+                    group.classList.add('hidden');
+                }
+            });
+        }
+
+        // Contact Form Submission Handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            showToast(`Thank you, ${name}! Your message to Mayank Raj has been sent.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,271 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A. Santosh | Portfolio</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #101b16;
-      color: #f1f5f2;
-      line-height: 1.6;
-    }
-
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(16, 27, 22, 0.95);
-      border-bottom: 1px solid #354a3c;
-      z-index: 100;
-    }
-
-    .logo {
-      color: #b5f36b;
-      font-size: 24px;
-      font-weight: bold;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: #b5f36b;
-    }
-
-    section {
-      padding: 100px 10%;
-      min-height: 70vh;
-    }
-
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 80% 30%, #294c32 0, transparent 35%),
-        #101b16;
-    }
-
-    .tag {
-      color: #b5f36b;
-      letter-spacing: 3px;
-      font-size: 13px;
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      font-size: clamp(42px, 8vw, 76px);
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
-
-    h1 span, h2 span {
-      color: #b5f36b;
-    }
-
-    .hero p {
-      color: #b9c8bd;
-      max-width: 600px;
-      font-size: 18px;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 28px;
-      padding: 12px 25px;
-      background: #b5f36b;
-      color: #101b16;
-      text-decoration: none;
-      border-radius: 6px;
-      font-weight: bold;
-      width: fit-content;
-    }
-
-    h2 {
-      font-size: 36px;
-      margin-bottom: 30px;
-    }
-
-    .about-text {
-      color: #c4d0c7;
-      max-width: 750px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: #1b2b21;
-      border: 1px solid #354a3c;
-      border-radius: 12px;
-      padding: 25px;
-      transition: 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-7px);
-      border-color: #b5f36b;
-    }
-
-    .card h3 {
-      color: #b5f36b;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: #c4d0c7;
-    }
-
-    .skill {
-      display: inline-block;
-      padding: 10px 18px;
-      margin: 8px;
-      border: 1px solid #b5f36b;
-      border-radius: 25px;
-      color: #d5f7b3;
-    }
-
-    .cricket {
-      background: linear-gradient(120deg, #1b2b21, #263b2a);
-      border-left: 4px solid #b5f36b;
-      padding: 30px;
-      border-radius: 10px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #9eafa2;
-      border-top: 1px solid #354a3c;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        padding: 15px 5%;
-      }
-
-      nav a {
-        margin-left: 10px;
-        font-size: 12px;
-      }
-
-      section {
-        padding: 90px 7%;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A. Santosh - B.Tech student and aspiring software developer.">
+<title>A. Santosh | Futuristic Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+:root{--bg:#050713;--panel:rgba(14,24,48,.76);--cyan:#00eaff;--purple:#a855f7;--text:#f3f7ff;--muted:#aab8d0}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Poppins,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 20%,#142650 0,transparent 35%),radial-gradient(circle at 85% 75%,#291044 0,transparent 35%),#050713}
+a{color:inherit;text-decoration:none}
+header{position:fixed;top:0;left:0;width:100%;z-index:10;background:rgba(5,7,19,.86);backdrop-filter:blur(14px);border-bottom:1px solid #16304a}
+nav{max-width:1150px;margin:auto;padding:18px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 21px Orbitron,sans-serif;color:var(--cyan);text-shadow:0 0 15px #00eaff88}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:13px;color:#d0d9e9;transition:.25s}
+.nav-links a:hover{color:var(--cyan)}
+.menu{display:none;background:none;border:0;color:var(--cyan);font-size:25px}
+section{padding:105px 9%;scroll-margin-top:65px}
+.hero{min-height:100vh;max-width:1300px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:35px;padding-top:130px}
+.hero-copy{max-width:660px}
+.pill{display:inline-block;padding:8px 15px;border:1px solid #00eaff66;border-radius:30px;color:var(--cyan);background:#00eaff0d;font-size:11px;letter-spacing:2px;margin-bottom:24px}
+h1{font:700 clamp(38px,7vw,70px)/1.2 Orbitron,sans-serif;margin-bottom:18px}
+h1 span,.section-title{color:var(--cyan);text-shadow:0 0 20px #00eaff44}
+.hero h2{font-size:clamp(17px,2.5vw,22px);font-weight:400;color:#c6d3e8}
+.hero p,.about-copy{color:var(--muted);line-height:1.9;font-size:14px;margin-top:20px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-block;padding:12px 21px;border-radius:6px;font-weight:600;font-size:13px;transition:.25s}
+.btn.primary{background:var(--cyan);color:#041018;box-shadow:0 0 20px #00eaff55}
+.btn.outline{border:1px solid var(--cyan);color:var(--cyan)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 25px #00eaff77}
+.orbit-wrap{width:300px;height:300px;flex:0 0 300px;display:grid;place-items:center;position:relative}
+.orbit{position:absolute;width:270px;height:270px;border:1px solid #00eaff88;border-radius:50%;animation:spin 14s linear infinite;box-shadow:0 0 24px #00eaff18}
+.orbit:after{content:"";position:absolute;top:27px;left:32px;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.orbit.o2{width:210px;height:210px;border-color:#a855f799;animation-direction:reverse;animation-duration:10s}
+.orbit.o3{width:145px;height:145px;border-style:dashed;animation-duration:8s}
+.core{font:700 36px Orbitron;color:var(--cyan);text-shadow:0 0 25px var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alt{background:rgba(9,16,34,.72);border-top:1px solid #1b3150;border-bottom:1px solid #1b3150}
+.section-title{font:600 clamp(24px,4vw,34px) Orbitron,sans-serif;margin-bottom:32px}
+.section-title span{color:var(--purple)}
+.about-copy{max-width:850px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{padding:27px;border:1px solid #00eaff35;border-radius:13px;background:var(--panel);backdrop-filter:blur(12px);transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:var(--cyan);box-shadow:0 0 25px #00eaff18}
+.icon{font-size:30px;margin-bottom:15px}
+.card h3{font:600 16px Orbitron,sans-serif;color:var(--cyan);margin-bottom:12px}
+.card p{font-size:13px;color:var(--muted);line-height:1.8}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.tag{padding:9px 15px;border:1px solid #00eaff55;border-radius:5px;color:var(--cyan);font-size:13px;background:#00eaff0b}
+.contact{text-align:center}
+.contact-box{max-width:650px;margin:auto;padding:30px;border:1px solid #00eaff44;border-radius:14px;background:var(--panel)}
+.contact-box p{color:var(--muted);line-height:1.9;margin-bottom:18px;font-size:14px}
+footer{text-align:center;padding:25px 12px;border-top:1px solid #16304a;color:#8493ad;font-size:12px}
+footer span{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:800px){.hero{flex-direction:column;align-items:flex-start;justify-content:center}.orbit-wrap{align-self:center;width:250px;height:250px;flex-basis:250px}.orbit{width:225px;height:225px}.orbit.o2{width:175px;height:175px}.orbit.o3{width:125px;height:125px}}
+@media(max-width:650px){.menu{display:block}.nav-links{display:none;position:absolute;top:62px;left:0;width:100%;background:#080e20;flex-direction:column;gap:0;text-align:center}.nav-links.open{display:flex}.nav-links li{padding:14px;border-top:1px solid #1b2942}section{padding:85px 7%}.hero{padding-top:125px}h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header><nav>
+  <a class="logo" href="#home">A.SANTOSH</a>
+  <button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <ul class="nav-links" id="links">
+    <li><a href="#home">Home</a></li><li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li>
+    <li><a href="#goals">Goals</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</nav></header>
 
-  <header>
-    <div class="logo">A.S</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#cricket">Cricket</a>
-    </nav>
-  </header>
-
-  <section class="hero" id="home">
-    <div class="tag">WELCOME TO MY PORTFOLIO</div>
-    <h1>Hi, I'm<br><span>A. Santosh</span></h1>
-    <p>
-      B.Tech Student | Programmer | Cricket Enthusiast
-      <br>
-      Learning, building and improving every day.
-    </p>
-    <a href="#about" class="btn">Explore My Journey ↘</a>
-  </section>
-
-  <section id="about">
-    <div class="tag">01 / ABOUT ME</div>
-    <h2>About <span>Me</span></h2>
-    <p class="about-text">
-      I am A. Santosh, currently pursuing B.Tech.
-      I am interested in programming, technology and
-      problem-solving. I enjoy learning new skills and
-      improving myself through consistent practice.
-      Apart from academics, cricket is one of my passions.
-    </p>
-  </section>
-
-  <section id="education">
-    <div class="tag">02 / MY JOURNEY</div>
-    <h2>My <span>Education</span></h2>
-
-    <div class="grid">
-      <div class="card">
-        <h3>SSC (10th)</h3>
-        <p>Marks: 550</p>
-      </div>
-
-      <div class="card">
-        <h3>Intermediate</h3>
-        <p>Marks: 950</p>
-      </div>
-
-      <div class="card">
-        <h3>B.Tech</h3>
-        <p>Currently Pursuing</p>
-      </div>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy reveal">
+    <div class="pill">● FUTURE IN PROGRESS</div>
+    <h1>HELLO, I'M<br><span>A. SANTOSH</span></h1>
+    <h2>B.Tech Student · Aspiring Software Developer</h2>
+    <p>Curious about technology, passionate about programming, and committed to improving every day. I’m building my skills in Java, Python, and Data Structures &amp; Algorithms—one step at a time.</p>
+    <div class="actions">
+      <a class="btn primary" href="#about">EXPLORE MY PROFILE ↘</a>
+      <a class="btn outline" href="#contact">LET'S CONNECT</a>
     </div>
-  </section>
+  </div>
+  <div class="orbit-wrap reveal" aria-label="Animated AI-inspired orbital design">
+    <div class="orbit"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+    <div class="core">AI</div>
+  </div>
+</section>
 
-  <section id="skills">
-    <div class="tag">03 / WHAT I LEARN</div>
-    <h2>My <span>Skills</span></h2>
+<section class="alt" id="about">
+  <h2 class="section-title reveal">01. ABOUT <span>ME</span></h2>
+  <p class="about-copy reveal">Hello! I’m <strong style="color:#00eaff">A. Santosh</strong>, currently pursuing my Bachelor of Technology (B.Tech). I’m interested in software development, programming, and problem-solving. I’m strengthening my foundations in Java and Python while learning Data Structures &amp; Algorithms. I believe consistency, curiosity, and discipline are essential to becoming a better developer.</p>
+</section>
 
-    <div>
-      <span class="skill">Java</span>
-      <span class="skill">Python</span>
-      <span class="skill">Data Structures</span>
-      <span class="skill">Problem Solving</span>
-      <span class="skill">Programming</span>
-    </div>
-  </section>
+<section id="education">
+  <h2 class="section-title reveal">02. MY <span>EDUCATION</span></h2>
+  <div class="grid">
+    <article class="card reveal"><div class="icon">🎓</div><h3>10th Standard</h3><p>Completed secondary school education.</p></article>
+    <article class="card reveal"><div class="icon">📚</div><h3>Intermediate</h3><p>Completed Intermediate education.</p></article>
+    <article class="card reveal"><div class="icon">💻</div><h3>B.Tech</h3><p>Currently pursuing Bachelor of Technology.</p></article>
+  </div>
+</section>
 
-  <section id="cricket">
-    <div class="tag">04 / BEYOND TECHNOLOGY</div>
-    <h2>My <span>Passion</span></h2>
+<section class="alt" id="skills">
+  <h2 class="section-title reveal">03. TECHNICAL <span>SKILLS</span></h2>
+  <div class="grid">
+    <article class="card reveal"><div class="icon">☕</div><h3>JAVA</h3><p>Learning programming fundamentals and object-oriented concepts.</p></article>
+    <article class="card reveal"><div class="icon">🐍</div><h3>PYTHON</h3><p>Exploring Python syntax, core concepts, and practical coding.</p></article>
+    <article class="card reveal"><div class="icon">🧠</div><h3>DSA</h3><p>Developing algorithmic thinking and problem-solving skills.</p></article>
+  </div>
+  <div class="tags reveal"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">Data Structures</span><span class="tag">Algorithms</span><span class="tag">Problem Solving</span></div>
+</section>
 
-    <div class="cricket">
-      <h3>Cricket 🏏</h3>
-      <p>
-        I am passionate about cricket and enjoy playing
-        as a batsman. Cricket teaches me patience,
-        discipline, focus and teamwork.
-      </p>
-    </div>
-  </section>
+<section id="goals">
+  <h2 class="section-title reveal">04. FUTURE <span>VISION</span></h2>
+  <div class="grid">
+    <article class="card reveal"><div class="icon">🚀</div><h3>LEARN</h3><p>Keep exploring technologies and strengthen my fundamentals.</p></article>
+    <article class="card reveal"><div class="icon">⚡</div><h3>BUILD</h3><p>Create useful projects and turn ideas into working solutions.</p></article>
+    <article class="card reveal"><div class="icon">🎯</div><h3>ACHIEVE</h3><p>Grow into a capable software developer through consistent effort.</p></article>
+  </div>
+</section>
 
-  <footer>
-    <p>© 2026 A. Santosh | Built with passion and consistency.</p>
-  </footer>
+<section class="contact alt" id="contact">
+  <h2 class="section-title reveal">05. LET'S <span>CONNECT</span></h2>
+  <div class="contact-box reveal">
+    <p>Thanks for visiting my portfolio. I’m always keen to learn, build, and connect with people who enjoy technology.</p>
+    <!-- Replace the example email with your own before publishing. -->
+    <a class="btn primary" href="mailto:your-email@example.com">SEND ME AN EMAIL ✉</a>
+    <p style="margin:18px 0 0">Add your GitHub and LinkedIn profile links here when ready.</p>
+  </div>
+</section>
+</main>
 
+<footer>© 2026 <span>A. SANTOSH</span> · Built with curiosity and code.</footer>
+
+<script>
+const menu = document.getElementById('menu');
+const links = document.getElementById('links');
+menu.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  menu.setAttribute('aria-expanded', String(open));
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+}));
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let dots = [];
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + 'px';
+  canvas.style.height = innerHeight + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  dots = Array.from({length: Math.min(75, Math.floor(innerWidth / 12))}, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+    r: Math.random() * 1.5 + .4
+  }));
+}
+function animate() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  dots.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > innerWidth) p.vx *= -1;
+    if (p.y < 0 || p.y > innerHeight) p.vy *= -1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,234,255,.75)'; ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+resize();
+addEventListener('resize', resize);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) animate();
+</script>
 </body>
 </html>

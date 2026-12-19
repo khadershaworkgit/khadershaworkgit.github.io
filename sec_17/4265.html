@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charan | Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:#050816;color:white;font-family:Arial,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 8%;position:sticky;top:0;background:#050816ee;border-bottom:1px solid #00e5ff33;z-index:100}
+.logo{color:#00e5ff;font-size:24px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:0 12px}
+nav a:hover{color:#00e5ff}
+section{padding:90px 8%}
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.hero h1{font-size:60px;margin:15px 0}
+.hero h1 span{color:#00e5ff}
+.hero p{color:#aab4c8;line-height:1.8;max-width:550px}
+.tag{color:#00e5ff;letter-spacing:3px}
+.btn{display:inline-block;margin-top:25px;padding:13px 25px;border:1px solid #00e5ff;border-radius:8px;color:#00e5ff;text-decoration:none;transition:.3s}
+.btn:hover{background:#00e5ff;color:#050816;box-shadow:0 0 20px #00e5ff}
+.avatar{height:250px;width:250px;border:2px solid #00e5ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:100px;box-shadow:0 0 40px #00e5ff44}
+h2{font-size:35px;margin-bottom:25px}
+h2 span{color:#00e5ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#10182a;border:1px solid #00e5ff33;padding:25px;border-radius:15px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#00e5ff;box-shadow:0 0 20px #00e5ff22}
+.card h3{color:#00e5ff;margin-bottom:12px}
+.card p{color:#b0bdd0;line-height:1.7}
+.skill{text-align:center;font-size:18px}
+.skill div{font-size:35px;margin-bottom:15px}
+footer{text-align:center;padding:25px;border-top:1px solid #00e5ff33;color:#aaa}
+@media(max-width:700px){
+nav{flex-direction:column;gap:15px}
+nav div:last-child{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hero{text-align:center;justify-content:center}
+.hero h1{font-size:42px}
+.avatar{width:180px;height:180px;font-size:75px}
+section{padding:65px 6%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">&lt;CHARAN/&gt;</div>
+<div>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero" id="home">
+<div>
+<div class="tag">WELCOME TO MY PORTFOLIO</div>
+<h1>Hi, I'm <span>Charan</span></h1>
+<h3 style="color:#a78bfa;margin-bottom:20px">Web Developer & Student</h3>
+<p>I am passionate about technology, coding and building creative digital experiences. I love learning new technologies and developing projects that solve real-world problems.</p>
+<a href="#projects" class="btn">Explore My Projects ↗</a>
+<a href="#contact" class="btn">Contact Me</a>
+</div>
+<div class="avatar">👨‍💻</div>
+</section>
+
+<section id="about">
+<h2>About <span>Me</span></h2>
+<div class="grid">
+<div class="card">
+<h3>Who Am I?</h3>
+<p>I am an aspiring developer interested in software development, programming and modern technology. I enjoy learning, experimenting and creating innovative solutions.</p>
+</div>
+<div class="card">
+<h3>My Goal</h3>
+<p>To improve my technical skills, develop innovative projects and become a successful software developer.</p>
+</div>
+</div>
+</section>
+
+<section id="education">
+<h2>My <span>Education</span></h2>
+<div class="grid">
+<div class="card">
+<h3>Graduation</h3>
+<p>[Degree & Branch]</p>
+<p>[College Name]</p>
+<p>[Year and CGPA]</p>
+</div>
+<div class="card">
+<h3>Intermediate</h3>
+<p>[College Name]</p>
+<p>[Year and Percentage]</p>
+</div>
+<div class="card">
+<h3>School</h3>
+<p>[School Name]</p>
+<p>[Year and GPA]</p>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<h2>My <span>Skills</span></h2>
+<div class="grid">
+<div class="card skill"><div>💻</div>HTML</div>
+<div class="card skill"><div>🎨</div>CSS</div>
+<div class="card skill"><div>⚡</div>JavaScript</div>
+<div class="card skill"><div>🐍</div>Python</div>
+<div class="card skill"><div>☕</div>Java</div>
+<div class="card skill"><div>🗄️</div>SQL</div>
+<div class="card skill"><div>🔧</div>Git & GitHub</div>
+<div class="card skill"><div>🧠</div>Problem Solving</div>
+</div>
+</section>
+
+<section id="projects">
+<h2>My <span>Projects</span></h2>
+<div class="grid">
+<div class="card">
+<h3>Portfolio Website</h3>
+<p>A personal website to showcase my skills, education and projects.</p>
+<p style="margin-top:15px;color:#00e5ff">HTML • CSS • JavaScript</p>
+<a href="#" class="btn">Project Link ↗</a>
+</div>
+<div class="card">
+<h3>[Project Name]</h3>
+<p>[Write a short description of your project.]</p>
+<p style="margin-top:15px;color:#00e5ff">[Technologies Used]</p>
+<a href="#" class="btn">Project Link ↗</a>
+</div>
+<div class="card">
+<h3>[Project Name]</h3>
+<p>[Write a short description of your project.]</p>
+<p style="margin-top:15px;color:#00e5ff">[Technologies Used]</p>
+<a href="#" class="btn">Project Link ↗</a>
+</div>
+</div>
+</section>
+
+<section id="achievements">
+<h2>My <span>Achievements</span></h2>
+<div class="grid">
+<div class="card">
+<h3>🏆 Achievement</h3>
+<p>[Describe your achievement here.]</p>
+</div>
+<div class="card">
+<h3>📜 Certification</h3>
+<p>[Describe your certification here.]</p>
+</div>
+<div class="card">
+<h3>🚀 Workshop</h3>
+<p>[Describe your workshop or participation.]</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact <span>Me</span></h2>
+<div class="grid">
+<div class="card">
+<h3>📧 Email</h3>
+<p>yourmail@example.com</p>
+</div>
+<div class="card">
+<h3>🐙 GitHub</h3>
+<p><a style="color:#00e5ff" href="https://github.com/yourusername">GitHub Profile</a></p>
+</div>
+<div class="card">
+<h3>💼 LinkedIn</h3>
+<p><a style="color:#00e5ff" href="https://linkedin.com/in/yourusername">LinkedIn Profile</a></p>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© <span id="year"></span> Charan | Built with 💙</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>

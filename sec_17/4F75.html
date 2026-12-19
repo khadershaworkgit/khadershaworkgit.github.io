@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>karthik.D – Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#dfe8f7; --bg2:#c3d3f0; --card:#f6f9ff; --ink:#10203f; --muted:#4a5d82;
+  --accent:#ffb627; --accent-ink:#2a1c00; --glow:rgba(70,120,230,.35); --rim:#9db6e6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1730; --bg2:#16264b; --card:#1a2a50; --ink:#eef3ff; --muted:#9fb2dc;
+    --accent:#ffc857; --accent-ink:#2a1c00; --glow:rgba(90,150,255,.35); --rim:#3b5aa0;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1730; --bg2:#16264b; --card:#1a2a50; --ink:#eef3ff; --muted:#9fb2dc;
+  --accent:#ffc857; --accent-ink:#2a1c00; --glow:rgba(90,150,255,.35); --rim:#3b5aa0;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;height:100%;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 20%,var(--bg2),var(--bg));
+  color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.stage{
+  --mx:0;--my:0;position:relative;overflow:hidden;
+  height:100%;min-height:100%;display:grid;place-items:center;
+  perspective:1100px;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.floor{
+  position:absolute;left:50%;bottom:9%;width:min(70vw,360px);height:34px;translate:-50% 0;
+  background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(6px);
+}
+.tilt{
+  --rx:0deg;--ry:0deg;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.card{
+  position:relative;transform-style:preserve-3d;
+  width:min(78vw,340px);aspect-ratio:3/4.4;border-radius:28px;
+  background:var(--card);border:2px solid var(--rim);
+  box-shadow:0 30px 60px -20px var(--glow);
+}
+.plate{
+  position:absolute;inset:14px -14px -14px 14px;border-radius:28px;
+  background:var(--accent);transform:translateZ(-34px);
+}
+.photo{
+  position:absolute;left:7%;right:7%;top:5%;height:66%;border-radius:20px;overflow:hidden;
+  transform:translateZ(46px);box-shadow:0 18px 30px -12px rgba(0,0,0,.45);
+  border:3px solid var(--card);
+}
+.photo{background:linear-gradient(145deg,var(--accent),var(--rim));height:66%}
+.mono{display:grid;place-items:center;height:100%;color:var(--card);
+  font:800 clamp(7rem,40vw,10rem)/1 "Bricolage Grotesque",Figtree,system-ui,sans-serif;
+  text-shadow:0 10px 0 rgba(0,0,0,.16);pointer-events:none}
+.name{bottom:15%}
+.sec{position:absolute;left:9%;bottom:15.5%;font-weight:600;font-size:1.05rem;color:var(--muted);
+  transform:translateZ(100px)}
+
+.name{
+  position:absolute;left:9%;bottom:15%;margin:0;
+  font:800 clamp(2.4rem,13vw,3.4rem)/1 "Bricolage Grotesque",Figtree,system-ui,sans-serif;
+  letter-spacing:-.02em;transform:translateZ(90px);
+  text-shadow:0 10px 18px rgba(0,0,0,.18);
+}
+.roll{
+  position:absolute;left:9%;bottom:5.5%;
+  background:var(--accent);color:var(--accent-ink);
+  font-weight:600;font-size:1rem;padding:.4rem .9rem;border-radius:999px;
+  transform:translateZ(120px);box-shadow:0 10px 16px -6px rgba(0,0,0,.4);
+}
+.hint{
+  position:absolute;left:0;right:0;bottom:calc(2.5% + env(safe-area-inset-bottom,0px));
+  text-align:center;color:var(--muted);font-size:.9rem;margin:0;
+}
+
+.orb{position:absolute;border-radius:50%;filter:blur(28px);opacity:.55;pointer-events:none;
+  translate:calc(var(--mx)*var(--d)*1px) calc(var(--my)*var(--d)*1px)}
+.orb.a{width:46vmin;height:46vmin;left:-12vmin;top:6%;background:var(--glow);--d:-34}
+.orb.b{width:34vmin;height:34vmin;right:-8vmin;bottom:14%;background:var(--accent);opacity:.35;--d:-22}
+.orb.c{width:22vmin;height:22vmin;right:14%;top:8%;background:var(--rim);--d:-48}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;transform:translateZ(60px);
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,25%),rgba(255,255,255,.55),transparent 55%);
+  mix-blend-mode:soft-light}
+.photo{translate:calc(var(--mx)*9px) calc(var(--my)*9px)}
+.name{translate:calc(var(--mx)*-7px) calc(var(--my)*-5px)}
+.plate{translate:calc(var(--mx)*-14px) calc(var(--my)*-14px)}
+.chip{
+  position:absolute;--z:150px;--d:16;display:flex;align-items:center;gap:.5rem;
+  padding:.5rem .85rem;border-radius:999px;white-space:nowrap;
+  background:var(--card);color:var(--ink);border:2px solid var(--rim);
+  font-weight:600;font-size:.92rem;
+  box-shadow:0 16px 22px -10px rgba(0,0,0,.4);
+  transform:translateZ(var(--z));
+  translate:calc(var(--mx)*var(--d)*1px) calc(var(--my)*var(--d)*1px);
+  animation:bob 4.5s ease-in-out infinite;
+}
+.chip::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--accent)}
+.chip.c1{right:-12%;top:6%;--z:170px;--d:26}
+.chip.c2{left:-12%;top:36%;--z:130px;--d:18;animation-delay:-1.4s}
+.chip.c3{right:-10%;top:58%;--z:190px;--d:30;animation-delay:-2.6s}
+.chip.c4{left:-8%;top:76%;--z:110px;--d:14;animation-delay:-3.4s}
+@keyframes bob{
+  0%,100%{transform:translateZ(var(--z)) translateY(0)}
+  50%{transform:translateZ(var(--z)) translateY(-9px)}
+}
+@media (prefers-reduced-motion:reduce){.chip{animation:none}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  .tilt{animation:none;transition:none}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-label="karthik.D profile">
+  <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div><div class="orb c" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="tilt" id="tilt">
+    <article class="card">
+      <div class="plate" aria-hidden="true"></div>
+      <div class="photo" role="img" aria-label="Monogram K"><span class="mono">K</span></div>
+      <h1 class="name">karthik.D</h1>
+      <div class="roll">Reg no. 261FA04F75</div>
+      <div class="glare" aria-hidden="true"></div>
+      <ul style="list-style:none;margin:0;padding:0">
+        <li class="chip c1">AI Developer</li>
+        <li class="chip c2">Software Engineering</li>
+        <li class="chip c3">Machine Learning</li>
+        <li class="chip c4">Problem Solving</li>
+      </ul>
+    </article>
+  </div>
+  <p class="hint">Move the cursor or drag to turn the card. Tap to spin it.</p>
+</main>
+<script>
+(function(){
+  var stage=document.getElementById('stage'),tilt=document.getElementById('tilt');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var tx=0,ty=0,cx=0,cy=0,spin=0,cspin=0,hasPointer=false,down=null;
+  function point(e){
+    var r=stage.getBoundingClientRect();
+    tx=(e.clientX-r.left)/r.width-.5; ty=(e.clientY-r.top)/r.height-.5; hasPointer=true;
+  }
+  stage.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY};point(e)});
+  stage.addEventListener('pointermove',function(e){
+    if(e.pointerType==='mouse'||down)point(e);
+  });
+  stage.addEventListener('pointerup',function(e){
+    if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8)spin+=360;
+    down=null; if(e.pointerType!=='mouse')hasPointer=false;
+  });
+  stage.addEventListener('pointercancel',function(){down=null;hasPointer=false});
+  stage.addEventListener('pointerleave',function(){down=null;hasPointer=false});
+  function loop(t){
+    if(!hasPointer){tx=Math.sin(t/1800)*.4;ty=Math.cos(t/2300)*.18}
+    cx+=(tx-cx)*.09; cy+=(ty-cy)*.09; cspin+=(spin-cspin)*.07;
+    tilt.style.transform='rotateX('+(-cy*40)+'deg) rotateY('+(cx*55+cspin)+'deg)';
+    stage.style.setProperty('--mx',(cx*2).toFixed(3));
+    stage.style.setProperty('--my',(cy*2).toFixed(3));
+    stage.style.setProperty('--gx',(50+cx*90)+'%');
+    stage.style.setProperty('--gy',(30+cy*90)+'%');
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

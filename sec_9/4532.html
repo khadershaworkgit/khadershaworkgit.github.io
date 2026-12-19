@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <title>Mallikarjuna Reddy | Personal Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
+    :root{--bg:#070b18;--panel:rgba(16,24,48,.72);--line:rgba(117,143,255,.2);--text:#edf2ff;--muted:#a4afca;--cyan:#52f0e5;--blue:#7b8cff;--pink:#e879f9}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+    a{color:inherit;text-decoration:none}
+    #stars{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 20% 10%,#15204a 0,transparent 42%),radial-gradient(ellipse at 85% 70%,#24143e 0,transparent 38%),#070b18}
+    #stars:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(130,150,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(130,150,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+    .orb{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none;z-index:-2;background:var(--blue);top:10%;left:5%;animation:float 12s ease-in-out infinite alternate}
+    .orb.two{background:var(--pink);left:auto;right:0;top:55%;animation-delay:-5s}
+    @keyframes float{to{transform:translate(100px,80px) scale(1.25)}}
+    #cursor{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan),0 0 38px var(--cyan);pointer-events:none;z-index:99;transform:translate(-50%,-50%)}
+    #cursor-ring{position:fixed;width:38px;height:38px;border:1px solid rgba(82,240,229,.65);border-radius:50%;pointer-events:none;z-index:98;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:20px 7%;background:rgba(7,11,24,.62);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .brand{font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:2px;color:var(--cyan)}
+    .nav-links{display:flex;gap:28px;color:var(--muted);font-size:13px}
+    .nav-links a:hover{color:var(--cyan)}
+    main{width:min(1100px,88%);margin:auto}
+    section{padding:105px 0 55px;scroll-margin-top:65px}
+    .hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:55px;padding-top:125px}
+    .eyebrow{color:var(--cyan);font:600 11px Orbitron,sans-serif;letter-spacing:3px;text-transform:uppercase}
+    h1{font:800 clamp(42px,7vw,78px)/1.08 Orbitron,sans-serif;margin:20px 0 18px;letter-spacing:-3px}
+    h1 span{background:linear-gradient(100deg,var(--cyan),#8da0ff 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:590px;color:var(--muted);font-size:17px;line-height:1.8}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+    .btn{padding:13px 22px;border:1px solid var(--line);border-radius:7px;font-weight:700;font-size:13px;transition:.25s;display:inline-flex;align-items:center;gap:9px}
+    .btn.primary{background:linear-gradient(100deg,#35dcd4,#8292ff);color:#07101e;border:0;box-shadow:0 0 28px #52f0e533}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #52f0e522}
+    .profile-wrap{display:grid;place-items:center;position:relative}
+    .profile-card{width:min(330px,100%);aspect-ratio: .82;border:1px solid rgba(82,240,229,.32);border-radius:22px;background:linear-gradient(145deg,rgba(40,58,105,.55),rgba(13,18,38,.78));box-shadow:0 25px 90px #0008,inset 0 0 35px #8292ff12;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .15s}
+    .profile-card:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #52f0e544;border-radius:50%;box-shadow:0 0 0 25px #52f0e509,0 0 0 50px #52f0e506}
+    .avatar{width:125px;height:125px;border-radius:50%;display:grid;place-items:center;font:700 44px Orbitron,sans-serif;color:#06101d;background:linear-gradient(135deg,var(--cyan),#8795ff);box-shadow:0 0 45px #52f0e566;z-index:1}
+    .profile-card h2{font:600 17px Orbitron,sans-serif;z-index:1;margin:28px 0 8px}
+    .profile-card small{color:var(--cyan);letter-spacing:2px;font-size:10px;z-index:1}
+    .corner{position:absolute;color:#52f0e5;font:10px Orbitron,sans-serif;letter-spacing:2px}
+    .c1{top:20px;left:20px}.c2{bottom:20px;right:20px}
+    .section-head{margin-bottom:30px}
+    .section-head h2{font:700 clamp(27px,4vw,40px) Orbitron,sans-serif;margin:12px 0}
+    .section-head p{color:var(--muted);max-width:600px;line-height:1.7}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .glass{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:25px;backdrop-filter:blur(12px);transition:transform .3s,border-color .3s,box-shadow .3s}
+    .glass:hover{transform:translateY(-7px);border-color:#52f0e588;box-shadow:0 15px 45px #0005,0 0 25px #52f0e510}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:15px}
+    .icon{width:43px;height:43px;border-radius:11px;display:grid;place-items:center;background:#52f0e514;color:var(--cyan);font-size:20px}
+    .year{font:11px Orbitron,sans-serif;color:var(--cyan)}
+    .glass h3{font:600 16px Orbitron,sans-serif;margin:20px 0 9px}
+    .glass p{color:var(--muted);line-height:1.7;font-size:14px;margin:0}
+    .score{font:700 30px Orbitron,sans-serif;color:var(--cyan);margin-top:14px}
+    .score span{font:12px 'DM Sans',sans-serif;color:var(--muted)}
+    .skills{display:flex;flex-wrap:wrap;gap:12px}
+    .skill{padding:12px 17px;border:1px solid var(--line);background:#111a35;border-radius:7px;color:#dce5ff;font-size:13px;transition:.25s}
+    .skill:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-4px);box-shadow:0 0 20px #52f0e51c}
+    .note{font-size:12px!important;color:#8190b3!important;margin-top:18px!important}
+    .contact{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+    footer{text-align:center;padding:35px 15px;color:#71809f;font-size:12px;border-top:1px solid #ffffff0d;margin-top:60px}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:760px){body{cursor:auto}#cursor,#cursor-ring{display:none}.nav{padding:17px 6%}.nav-links{gap:13px;font-size:11px}.brand{font-size:12px}.hero{grid-template-columns:1fr;padding-top:140px;gap:45px;text-align:center}.hero p{margin:auto}.actions{justify-content:center}.profile-wrap{padding-bottom:20px}.profile-card{max-width:270px}.grid{grid-template-columns:1fr}section{padding-top:80px}}
+    @media(max-width:420px){.nav-links{gap:9px}.nav-links a{font-size:10px}.brand{font-size:10px;letter-spacing:1px}h1{letter-spacing:-2px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div id="stars"></div><div class="orb"></div><div class="orb two"></div>
+  <div id="cursor"></div><div id="cursor-ring"></div>
+  <nav class="nav">
+    <a class="brand" href="#home">MR<span style="color:#edf2ff">.</span></a>
+    <div class="nav-links"><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  </nav>
+  <main>
+    <section class="hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Welcome to my digital space</div>
+        <h1>Hi, I'm<br><span>Mallikarjuna<br>Reddy.</span></h1>
+        <p>A motivated learner with a strong academic foundation and a passion for discovering new opportunities. Explore my education, interests and skills below.</p>
+        <div class="actions"><a class="btn primary" href="#about">Explore portfolio <span>↗</span></a><a class="btn" href="#education">My education ↓</a></div>
+      </div>
+      <div class="profile-wrap reveal">
+        <div class="profile-card" id="tiltCard">
+          <span class="corner c1">PROFILE / 001</span><div class="avatar">MR</div>
+          <h2>MALLIKARJUNA REDDY</h2><small>LEARN • BUILD • GROW</small>
+          <span class="corner c2">INDIA · 2026</span>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="reveal">
+      <div class="section-head"><div class="eyebrow">01 / About me</div><h2>A little about me</h2><p>I'm Mallikarjuna Reddy. My academic journey has taken me through Vinukonda and Vijayawada, where I have worked hard to build a solid foundation for my future.</p></div>
+      <div class="glass"><div class="card-top"><div class="icon">✦</div><span class="year">PERSONAL PROFILE</span></div><h3>Curious mind. Ambitious goals.</h3><p>I believe in continuous learning, practical experience and improving a little every day. I am looking forward to developing my abilities and applying them to meaningful projects.</p></div>
+    </section>
+    <section id="education" class="reveal">
+      <div class="section-head"><div class="eyebrow">02 / Education</div><h2>My academic journey</h2><p>The milestones that have shaped my learning journey so far.</p></div>
+      <div class="grid">
+        <article class="glass"><div class="card-top"><div class="icon">▤</div><span class="year">SECONDARY</span></div><h3>10th Standard</h3><p>Completed my 10th standard in Vinukonda.</p><div class="score">454 <span>/ marks</span></div></article>
+        <article class="glass"><div class="card-top"><div class="icon">⌘</div><span class="year">INTERMEDIATE</span></div><h3>Intermediate</h3><p>Completed Intermediate education in Vijayawada.</p><div class="score">948 <span>/ marks</span></div></article>
+      </div>
+    </section>
+    <section id="skills" class="reveal">
+      <div class="section-head"><div class="eyebrow">03 / Skills</div><h2>What I bring</h2><p>A few areas to highlight. Update these with your actual strengths, tools and technical abilities.</p></div>
+      <div class="skills">
+        <span class="skill">Communication</span><span class="skill">Problem Solving</span><span class="skill">Teamwork</span><span class="skill">Time Management</span><span class="skill">Quick Learning</span><span class="skill">Adaptability</span>
+      </div>
+      <p class="note">Tip: These are starter suggestions, not verified qualifications. Replace or remove any skill that does not describe you.</p>
+    </section>
+    <section id="contact" class="reveal">
+      <div class="glass contact"><div><div class="eyebrow">04 / Contact</div><h2 style="font:700 25px Orbitron,sans-serif;margin:13px 0">Let's connect.</h2><p style="color:var(--muted);margin:0">Have an opportunity or want to connect? I'd be happy to hear from you.</p></div><a class="btn primary" href="mailto:your-email@example.com">Email me ↗</a></div>
+      <p class="note">Replace <strong>your-email@example.com</strong> in this file with your real email address.</p>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Mallikarjuna Reddy · Designed with a futuristic touch.</footer>
+  <script>
+    // Custom pointer with a smooth trailing ring
+    const dot=document.getElementById('cursor'), ring=document.getElementById('cursor-ring');
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+    function follow(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(follow)}follow();
+    document.querySelectorAll('a,.skill,.glass').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ring.style.width='62px';ring.style.height='62px';ring.style.borderColor='#e879f9'});
+      el.addEventListener('mouseleave',()=>{ring.style.width='38px';ring.style.height='38px';ring.style.borderColor='rgba(82,240,229,.65)'});
+    });
+    // Subtle 3D tilt on the profile card
+    const card=document.getElementById('tiltCard');
+    card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(800px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`});
+    card.addEventListener('mouseleave',()=>card.style.transform='perspective(800px) rotateY(0) rotateX(0)');
+    // Reveal sections as they enter the viewport
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>

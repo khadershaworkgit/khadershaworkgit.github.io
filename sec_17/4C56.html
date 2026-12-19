@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website of Pujitha Bollu.">
+  <title>Pujitha Bollu | Personal Portfolio</title>
+  <style>
+    :root {
+      --ink: #20213a;
+      --muted: #62657d;
+      --accent: #7657d5;
+      --accent2: #e8e1ff;
+      --paper: #fbfaff;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251,250,255,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eeeaf8;
+    }
+    nav {
+      max-width: 1080px;
+      margin: auto;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand { font-weight: 800; letter-spacing: .2px; color: var(--accent); }
+    nav a { color: var(--ink); text-decoration: none; font-size: .95rem; margin-left: 18px; }
+    nav a:hover { color: var(--accent); }
+    main { max-width: 1080px; margin: auto; padding: 0 22px; }
+    .hero {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      align-items: center;
+      gap: 48px;
+      padding: 76px 0;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      background: var(--accent2);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+    h1 { font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1.05; margin: 20px 0 14px; }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); font-size: 1.12rem; max-width: 590px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 19px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      background: var(--accent);
+      color: white;
+    }
+    .btn.secondary { background: white; color: var(--accent); border: 1px solid #dcd3fb; }
+    .profile-card {
+      background: linear-gradient(145deg, #eee9ff, #fff);
+      border: 1px solid #e4dcff;
+      border-radius: 28px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(66,45,130,.10);
+    }
+    .monogram {
+      width: 190px; height: 190px; border-radius: 50%;
+      margin: 8px auto 20px;
+      display: grid; place-items: center;
+      color: white; font-size: 4rem; font-weight: 800;
+      background: linear-gradient(135deg, #8e72eb, #5236b7);
+      box-shadow: 0 12px 30px rgba(89,60,180,.25);
+    }
+    .profile-card p { color: var(--muted); margin-bottom: 0; }
+    section { padding: 58px 0; }
+    .section-label { color: var(--accent); text-transform: uppercase; font-size: .8rem; font-weight: 800; letter-spacing: 1.6px; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 8px 0 22px; }
+    .about {
+      background: white; border: 1px solid #eeeaf8; border-radius: 22px;
+      padding: 30px; color: var(--muted); max-width: 850px;
+    }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: white; border: 1px solid #eeeaf8; border-radius: 18px;
+      padding: 24px; min-height: 175px;
+    }
+    .card .emoji { font-size: 1.8rem; }
+    .card h3 { margin: 10px 0 6px; }
+    .card p { color: var(--muted); margin: 0; }
+    .contact {
+      background: #24213d; color: white; border-radius: 24px;
+      padding: 34px; margin: 30px 0 70px;
+    }
+    .contact p { color: #ded9f4; }
+    .contact a { color: white; }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 720px) {
+      nav { align-items: flex-start; flex-direction: column; }
+      nav a { margin: 0 14px 0 0; }
+      .hero { grid-template-columns: 1fr; padding: 55px 0; gap: 28px; }
+      .profile-card { max-width: 420px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">PUJITHA BOLLU</div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <span class="eyebrow">WELCOME TO MY PORTFOLIO</span>
+        <h1>Hello, I'm<br><span>Pujitha Bollu.</span></h1>
+        <p class="intro">I am a B.Tech student interested in learning new things, building creative skills, and exploring technology. This is my little corner on the internet.</p>
+        <div class="actions">
+          <a class="btn" href="#about">Get to know me</a>
+          <a class="btn secondary" href="#interests">My interests</a>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="monogram" aria-label="PB initials">PB</div>
+        <h2 style="font-size:1.5rem;margin:0">Pujitha Bollu</h2>
+        <p>B.Tech Student · CSE (AI &amp; DS)</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-label">A little about me</div>
+      <h2>Curious mind. Creative spirit.</h2>
+      <div class="about">
+        I am currently pursuing my B.Tech in Computer Science and Engineering, with an interest in Artificial Intelligence and Data Science. I enjoy learning step by step, improving my communication, and turning ideas into something useful. I believe every new skill is a chance to grow.
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="section-label">What I enjoy</div>
+      <h2>My interests</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="emoji">💃</div>
+          <h3>Dancing</h3>
+          <p>Expressing creativity, energy, and confidence through dance.</p>
+        </article>
+        <article class="card">
+          <div class="emoji">🍳</div>
+          <h3>Cooking</h3>
+          <p>Trying ideas in the kitchen and enjoying the process of making something new.</p>
+        </article>
+        <article class="card">
+          <div class="emoji">💡</div>
+          <h3>Learning</h3>
+          <p>Exploring technology, building skills, and discovering new possibilities.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div class="section-label" style="color:#c9baff">Let's connect</div>
+        <h2>Thank you for visiting!</h2>
+        <p>This website is a starting point for my personal portfolio. You can add your email address and social links here whenever you are ready.</p>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Pujitha Bollu · Personal Portfolio</footer>
+</body>
+</html>

@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Harshit Keshri | Portfolio</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: #f5f5f5;
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+}
+
+:root {
+    --gold: #d6ae70;
+    --dark: #101010;
+    --card: #1a1a1a;
+    --muted: #aaaaaa;
+}
+
+.container {
+    width: 85%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+section {
+    padding: 90px 0;
+}
+
+.section-title {
+    font-size: 34px;
+    margin-bottom: 35px;
+    color: var(--gold);
+}
+
+.highlight {
+    color: var(--gold);
+}
+
+/* NAVIGATION BAR */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(16,16,16,0.92);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid #333;
+}
+
+nav {
+    width: 85%;
+    max-width: 1150px;
+    margin: auto;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    background: none;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #101010 35%, rgba(16,16,16,0.75)),
+    url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 750px;
+    padding-top: 70px;
+}
+
+.hero small {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 82px);
+    line-height: 1.1;
+    margin: 22px 0;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #cccccc;
+    max-width: 580px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: var(--gold);
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* ABOUT SECTION */
+
+.about {
+    background: #151515;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-text p {
+    color: #bbbbbb;
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.about-image {
+    min-height: 350px;
+    background:
+    url("https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=85")
+    center/cover;
+    border-radius: 8px;
+}
+
+/* EDUCATION */
+
+.education {
+    background: var(--dark);
+}
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    padding: 30px;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.card h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+/* HOBBIES */
+
+.hobbies {
+    background: #151515;
+}
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.hobby-card {
+    padding: 35px 25px;
+    text-align: center;
+    background: var(--card);
+    border-radius: 8px;
+    border: 1px solid #303030;
+}
+
+.hobby-card .icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hobby-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+/* GOALS */
+
+.goals {
+    background: var(--dark);
+}
+
+.goal-box {
+    border-left: 3px solid var(--gold);
+    padding: 20px 30px;
+    margin-bottom: 25px;
+    background: var(--card);
+}
+
+.goal-box h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.goal-box p {
+    color: #bbbbbb;
+}
+
+/* DREAM SECTION */
+
+.dream {
+    text-align: center;
+    background:
+    linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.dream h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.dream p {
+    max-width: 750px;
+    margin: auto;
+    color: #cccccc;
+    font-size: 17px;
+}
+
+.dream-name {
+    margin: 35px auto;
+    padding: 25px;
+    border: 1px solid var(--gold);
+    max-width: 750px;
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: #080808;
+    color: #888;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 768px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #151515;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .education-grid,
+    .hobby-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav>
+
+<div class="logo">HK.</div>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<ul id="navLinks">
+<li><a href="#home" onclick="closeMenu()">Home</a></li>
+<li><a href="#about" onclick="closeMenu()">About</a></li>
+<li><a href="#education" onclick="closeMenu()">Education</a></li>
+<li><a href="#hobbies" onclick="closeMenu()">Interests</a></li>
+<li><a href="#goals" onclick="closeMenu()">Goals</a></li>
+<li><a href="#dream" onclick="closeMenu()">My Dream</a></li>
+</ul>
+
+</nav>
+</header>
+
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<div class="container hero-content reveal">
+
+<small>STUDENT • CREATOR • FUTURE FILMMAKER</small>
+
+<h1>HARSHIT<br><span class="highlight">KESHRI.</span></h1>
+
+<p>
+A Computer Science Engineering student who believes
+in creativity, storytelling, science and capturing
+the beautiful moments of life.
+</p>
+
+<p>
+Registration Number: <span class="highlight">261FA04279</span>
+</p>
+
+<a href="#about" class="btn">Explore My Journey ↓</a>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<div class="container">
+
+<h2 class="section-title reveal">About Me.</h2>
+
+<div class="about-content">
+
+<div class="about-text reveal">
+
+<p>
+Hello! I am <b class="highlight">Harshit Keshri</b>,
+currently pursuing my first year of B.Tech in
+Computer Science and Engineering at VFSTR University.
+</p>
+
+<p>
+I am someone who loves exploring new ideas,
+learning new skills and understanding the world
+through different perspectives.
+</p>
+
+<p>
+Apart from academics, I have a deep interest in
+filmmaking, photography, storytelling and content
+creation. I love using cameras to capture memories
+and moments happening around me.
+</p>
+
+<p>
+I believe life is not just about achieving a degree,
+but also about creating experiences, learning
+continuously and doing something meaningful.
+</p>
+
+</div>
+
+<div class="about-image reveal"></div>
+
+</div>
+</div>
+</section>
+
+
+<!-- EDUCATION -->
+
+<section class="education" id="education">
+
+<div class="container">
+
+<h2 class="section-title reveal">Educational Qualification.</h2>
+
+<div class="education-grid">
+
+<div class="card reveal">
+<h3>Class 10th</h3>
+<p>Academic Qualification</p>
+<h2 class="highlight">87.8%</h2>
+</div>
+
+<div class="card reveal">
+<h3>Class 12th</h3>
+<p>Academic Qualification</p>
+<h2 class="highlight">82%</h2>
+</div>
+
+<div class="card reveal">
+<h3>B.Tech CSE</h3>
+<p>VFSTR University</p>
+<h2 class="highlight">1st Year</h2>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- HOBBIES -->
+
+<section class="hobbies" id="hobbies">
+
+<div class="container">
+
+<h2 class="section-title reveal">Things I Love.</h2>
+
+<div class="hobby-grid">
+
+<div class="hobby-card reveal">
+<div class="icon">🏀</div>
+<h3>Basketball</h3>
+<p>
+Playing basketball, improving my skills
+and enjoying the spirit of sports.
+</p>
+</div>
+
+<div class="hobby-card reveal">
+<div class="icon">📷</div>
+<h3>Photography</h3>
+<p>
+Using cameras, capturing memories and
+finding beautiful stories in ordinary moments.
+</p>
+</div>
+
+<div class="hobby-card reveal">
+<div class="icon">💪</div>
+<h3>Healthy Lifestyle</h3>
+<p>
+Staying active, maintaining fitness and
+working towards a healthier lifestyle.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- GOALS -->
+
+<section class="goals" id="goals">
+
+<div class="container">
+
+<h2 class="section-title reveal">My 4-Year Engineering Goals.</h2>
+
+<div class="goal-box reveal">
+<h3>100+ YouTube Videos</h3>
+<p>
+My target is to create and publish more than
+100 videos on YouTube during my four years
+of engineering.
+</p>
+</div>
+
+<div class="goal-box reveal">
+<h3>5 Short Films</h3>
+<p>
+I want to write, direct and produce at least
+five short films to explore filmmaking and
+develop my storytelling abilities.
+</p>
+</div>
+
+<div class="goal-box reveal">
+<h3>Learn and Experiment</h3>
+<p>
+I want to explore filmmaking, cinematography,
+editing, science, technology and creative
+content production.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- FUTURE DREAM -->
+
+<section class="dream" id="dream">
+
+<div class="container reveal">
+
+<h2>Beyond Engineering.</h2>
+
+<p>
+My ultimate dream is to become a filmmaker
+and establish an institution that brings
+together art, science, filmmaking and
+content creation under one roof.
+</p>
+
+<div class="dream-name">
+INDIAN SCHOOL OF ART, SCIENCE,
+FILMMAKING AND CONTENT CREATION
+</div>
+
+<p>
+I envision building this institution within
+the next 10 years, where students can explore
+their creativity, understand science, learn
+filmmaking and transform their ideas into reality.
+</p>
+
+<br>
+
+<h3 class="highlight">Dream Big. Create Fearlessly. Keep Learning.</h3>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>Designed & Created by <span>Harshit Keshri</span></p>
+
+<p>Registration No. 261FA04279</p>
+
+<p>© 2026 | Personal Portfolio</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Mobile Navigation
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("show");
+}
+
+// Scroll Reveal Animation
+
+function revealElements() {
+
+    let elements = document.querySelectorAll(".reveal");
+
+    elements.forEach(function(element) {
+
+        let windowHeight = window.innerHeight;
+        let elementTop = element.getBoundingClientRect().top;
+
+        if(elementTop < windowHeight - 100) {
+            element.classList.add("active");
+        }
+
+    });
+}
+
+window.addEventListener("scroll", revealElements);
+
+window.addEventListener("load", revealElements);
+
+</script>
+
+</body>
+</html>

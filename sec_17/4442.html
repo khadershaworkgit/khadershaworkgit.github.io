@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bhavya Goli - BTech Computer Science Student Portfolio">
+<title>Bhavya Goli | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #f5f1e9;
+    --card: #fffdf8;
+    --text: #34352e;
+    --muted: #858477;
+    --accent: #89917b;
+    --border: #e5dfd3;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.tag {
+    color: var(--accent);
+    letter-spacing: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(55px, 8vw, 95px);
+    line-height: 1.1;
+    margin: 20px 0;
+    font-weight: normal;
+}
+
+.hero h1 span {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 500px;
+    font-size: 17px;
+}
+
+.hero-card {
+    width: 290px;
+    height: 340px;
+    background: #dfe4d9;
+    border-radius: 150px 150px 25px 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.hero-card span {
+    font-family: Georgia, serif;
+    font-size: 90px;
+    color: #69725f;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 25px;
+    background: var(--text);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--accent);
+    transform: translateY(-4px);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: normal;
+    margin-bottom: 35px;
+}
+
+.section-label {
+    color: var(--accent);
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+/* ABOUT */
+
+.about-card {
+    background: var(--card);
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    color: var(--muted);
+}
+
+/* EDUCATION */
+
+.education {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.edu-card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.edu-card:hover {
+    transform: translateY(-7px);
+}
+
+.edu-card h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.edu-card p {
+    color: var(--muted);
+}
+
+.score {
+    display: inline-block;
+    margin-top: 20px;
+    background: #e5e9df;
+    color: #59634f;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    background: #e4e7dc;
+    padding: 14px 25px;
+    border-radius: 30px;
+    color: #555e4d;
+    transition: .3s;
+}
+
+.skill:hover {
+    background: #cbd3c2;
+    transform: translateY(-4px);
+}
+
+/* CONTACT */
+
+.contact-card {
+    background: var(--card);
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.contact-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-item:last-child {
+    border: none;
+}
+
+.contact-item strong {
+    display: block;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.contact-item a {
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: var(--accent);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 750px) {
+    .container {
+        width: 90%;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 60px 0;
+    }
+
+    .hero-card {
+        width: 100%;
+        height: 240px;
+    }
+
+    .hero h1 {
+        font-size: 60px;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">BG.</div>
+
+    <div>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <div class="hero-text">
+        <div class="tag">BTECH STUDENT · COMPUTER SCIENCE</div>
+
+        <h1>Bhavya<br><span>Goli.</span></h1>
+
+        <p>
+            A curious learner exploring technology,
+            programming and creative possibilities.
+            Currently building my foundation in Computer Science
+            and working towards becoming a better engineer.
+        </p>
+
+        <a href="#contact" class="btn">Let's Connect ↗</a>
+    </div>
+
+    <div class="hero-card">
+        <span>BG</span>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+
+    <div class="section-label">01 / INTRODUCTION</div>
+    <h2 class="section-title">About Me.</h2>
+
+    <div class="about-card">
+        <p>
+            Hello! I'm Bhavya Goli, a BTech student
+            passionate about learning technology and
+            developing my programming skills.
+
+            <br><br>
+
+            I believe in continuous learning,
+            consistency and personal growth.
+            I'm currently exploring C and C++ while
+            strengthening my technical and professional skills.
+
+            <br><br>
+
+            Based in Tenali, Andhra Pradesh, India.
+        </p>
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education" class="reveal">
+
+    <div class="section-label">02 / MY JOURNEY</div>
+    <h2 class="section-title">Education.</h2>
+
+    <div class="education">
+
+        <div class="edu-card">
+            <h3>BTech</h3>
+            <p>Computer Science Engineering</p>
+            <p>Currently Pursuing</p>
+            <span class="score">Present</span>
+        </div>
+
+        <div class="edu-card">
+            <h3>Intermediate</h3>
+            <p>NRI Junior College</p>
+            <span class="score">80%</span>
+        </div>
+
+        <div class="edu-card">
+            <h3>SSC</h3>
+            <p>Vanaja Chandra High School</p>
+            <span class="score">97%</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="reveal">
+
+    <div class="section-label">03 / WHAT I KNOW</div>
+    <h2 class="section-title">My Skills.</h2>
+
+    <div class="skills">
+        <div class="skill">C Programming</div>
+        <div class="skill">C++</div>
+        <div class="skill">MS Word</div>
+        <div class="skill">Time Management</div>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="reveal">
+
+    <div class="section-label">04 / GET IN TOUCH</div>
+    <h2 class="section-title">Contact Me.</h2>
+
+    <div class="contact-card">
+
+        <div class="contact-item">
+            <strong>Phone</strong>
+            <a href="tel:+919392964292">+91 9392964292</a>
+        </div>
+
+        <div class="contact-item">
+            <strong>Email</strong>
+            <a href="mailto:golibhavya08@gmail.com">
+                golibhavya08@gmail.com
+            </a>
+        </div>
+
+        <div class="contact-item">
+            <strong>GitHub</strong>
+            <a href="https://github.com/bhavyagoli"
+               target="_blank" rel="noopener noreferrer">
+                @bhavyagoli ↗
+            </a>
+        </div>
+
+        <div class="contact-item">
+            <strong>Location</strong>
+            <p>Tenali, Andhra Pradesh, India</p>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© <span id="year"></span> Bhavya Goli. Made with curiosity.</p>
+</footer>
+
+<script>
+
+// Current year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+    observer.observe(section);
+});
+
+</script>
+
+</body>
+</html>

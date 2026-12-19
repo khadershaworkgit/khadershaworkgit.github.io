@@ -1,14 +1,14 @@
 /**
  * ATHENAEUM ARCHIVE MANIFEST - SECTION 9
  * Prompt Engineering & AI Software Development
- * Total Books: 37
+ * Total Books: 38
  */
 
 window.SEC9_STUDENTS = [
   {
     "roll": "4001",
     "name": "Nalla Rupak Sahan",
-    "title": "RUPAK SAHAN \u2014 Beyond the Future",
+    "title": "RUPAK SAHAN — Beyond the Future",
     "file": "4001.html",
     "target_url": "./sec_9/4001.html",
     "is_link": false,
@@ -123,6 +123,18 @@ window.SEC9_STUDENTS = [
     "section": "9"
   },
   {
+    "roll": "4532",
+    "name": "Mallikarjunareddy",
+    "title": "Mallikarjuna Reddy | Personal Portfolio",
+    "file": "4532.html",
+    "target_url": "./sec_9/4532.html",
+    "is_link": false,
+    "doc_type": "html",
+    "size_kb": 12.8,
+    "reg": "261FA04532",
+    "section": "9"
+  },
+  {
     "roll": "4538",
     "file": "4538.html",
     "name": "Shanmuka Varun Chaitanya",
@@ -187,7 +199,7 @@ window.SEC9_STUDENTS = [
   {
     "roll": "4568",
     "name": "T. Venkata Sai Vignesh",
-    "title": "QUALIFICATION \u2014 Build Your Future",
+    "title": "QUALIFICATION — Build Your Future",
     "file": "4568.html",
     "target_url": "./sec_9/4568.html",
     "is_link": false,
@@ -324,7 +336,7 @@ window.SEC9_STUDENTS = [
     "roll": "4B59",
     "file": "4B59.html",
     "name": "Narendra",
-    "title": "NARENDRA.exe \u2014 Future Interface",
+    "title": "NARENDRA.exe — Future Interface",
     "is_link": false,
     "target_url": "./sec_9/4B59.html",
     "size_kb": 16.3,

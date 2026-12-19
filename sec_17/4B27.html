@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Varshini, a first-year B.Tech CSE AI & DS student at Vignan University.">
+  <meta name="theme-color" content="#10152f">
+  <title>Varshini | Aspiring Software Developer</title>
+  <style>
+    :root {
+      --bg: #0b1024;
+      --surface: rgba(255,255,255,.075);
+      --surface-strong: rgba(255,255,255,.11);
+      --text: #f7f8ff;
+      --muted: #b9c0df;
+      --blue: #60a5fa;
+      --purple: #a78bfa;
+      --pink: #e879f9;
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(96,165,250,.17), transparent 28rem),
+        radial-gradient(circle at 88% 32%, rgba(167,139,250,.17), transparent 30rem),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,16,36,.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.12rem; }
+    .brand span { color: var(--purple); }
+    .nav-links { display: flex; align-items: center; gap: 23px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .91rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: white; }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: white; background: var(--surface); padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+    .hero { min-height: 690px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 55px; padding: 90px 0 80px; }
+    .eyebrow { color: #c4b5fd; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .76rem; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.25rem); line-height: 1.06; letter-spacing: -.065em; margin: 17px 0; }
+    .gradient-text { background: linear-gradient(100deg, var(--blue), var(--purple), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-role { color: #dce2ff; font-size: clamp(1.08rem, 2vw, 1.35rem); font-weight: 650; }
+    .hero-copy { color: var(--muted); max-width: 650px; margin: 18px 0 28px; font-size: 1.03rem; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 750; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .btn-primary { background: linear-gradient(110deg, #3b82f6, #8b5cf6); border: 0; color: white; }
+    .btn-outline { background: var(--surface); color: white; }
+    .hero-visual { display: grid; place-items: center; position: relative; }
+    .profile-frame {
+      width: min(330px, 75vw); aspect-ratio: 1; border-radius: 34% 66% 58% 42% / 42% 38% 62% 58%;
+      padding: 9px; background: linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
+      box-shadow: 0 0 80px rgba(139,92,246,.24); animation: float 6s ease-in-out infinite;
+    }
+    .profile-placeholder {
+      width: 100%; height: 100%; border-radius: inherit; display: grid; place-items: center;
+      text-align: center; padding: 25px; background: linear-gradient(145deg, #18234b, #251b4d);
+      border: 5px solid rgba(11,16,36,.7);
+    }
+    .avatar-icon { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 15px; background: linear-gradient(135deg, #60a5fa, #a78bfa); font-size: 3rem; }
+    .profile-placeholder strong { display: block; font-size: 1.2rem; }
+    .profile-placeholder small { color: var(--muted); }
+    .orbit { position: absolute; width: 390px; height: 390px; border: 1px dashed rgba(196,181,253,.28); border-radius: 50%; z-index: -1; }
+    section { padding: 82px 0; }
+    .section-heading { margin-bottom: 34px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; margin: 7px 0; }
+    .section-heading p { color: var(--muted); max-width: 650px; }
+    .panel, .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    .about-panel { padding: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+    .about-panel p { color: var(--muted); }
+    .info-list { display: grid; gap: 13px; }
+    .info-item { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); }
+    .info-item b { color: white; min-width: 105px; }
+    .icon-box { flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: rgba(139,92,246,.18); color: #c4b5fd; }
+    .education-grid, .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 24px; transition: transform .22s, border-color .22s, background .22s; }
+    .card:hover { transform: translateY(-6px); border-color: rgba(167,139,250,.6); background: var(--surface-strong); }
+    .card .icon-box { margin-bottom: 17px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 7px; }
+    .card p { color: var(--muted); font-size: .94rem; }
+    .score { display: inline-block; margin-top: 15px; color: #c4b5fd; font-weight: 800; font-size: 1.35rem; }
+    .timeline-note { color: var(--muted); margin-top: 20px; font-size: .9rem; }
+    .skills-grid { grid-template-columns: repeat(4, 1fr); }
+    .skill-card { min-height: 165px; }
+    .skill-card h3 { margin-bottom: 8px; }
+    .skill-tag { display: inline-block; padding: 5px 10px; border-radius: 999px; color: #ddd6fe; background: rgba(167,139,250,.14); font-size: .78rem; font-weight: 700; }
+    .project-card { display: grid; grid-template-columns: .8fr 1.2fr; gap: 26px; padding: 28px; align-items: center; }
+    .project-art { min-height: 220px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(59,130,246,.25), rgba(168,85,247,.28)); border: 1px solid var(--line); }
+    .circuit { font-size: 5rem; filter: drop-shadow(0 10px 20px rgba(0,0,0,.3)); }
+    .project-card p { color: var(--muted); margin: 10px 0 16px; }
+    .goal-panel { padding: 34px; background: linear-gradient(115deg, rgba(59,130,246,.17), rgba(139,92,246,.2)); }
+    .goal-panel p { color: #e1e6ff; font-size: 1.12rem; max-width: 850px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-card { padding: 22px; display: flex; align-items: center; gap: 15px; }
+    .contact-card p { color: var(--muted); font-size: .9rem; }
+    .placeholder-link { color: #c4b5fd; font-weight: 700; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; text-align: center; color: var(--muted); font-size: .9rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-13px) rotate(2deg); } }
+    @media (max-width: 850px) {
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: .82rem; }
+      .hero { gap: 25px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 30px, 540px); }
+      .nav-wrap { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 22px; background: #111832; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: .98rem; }
+      .hero { min-height: auto; grid-template-columns: 1fr; text-align: center; padding: 75px 0 55px; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .button-row { justify-content: center; }
+      .hero-visual { grid-row: 1; }
+      .profile-frame { width: 230px; }
+      .orbit { width: 275px; height: 275px; }
+      section { padding: 62px 0; }
+      .about-panel, .project-card, .contact-grid { grid-template-columns: 1fr; }
+      .education-grid { grid-template-columns: 1fr; }
+      .about-panel { padding: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home"><span>VARSHINI</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰ Menu</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Welcome to my portfolio</p>
+        <h1>Hi, I'm <span class="gradient-text">Varshini</span></h1>
+        <p class="hero-role">First-Year B.Tech Student · CSE (AI &amp; DS)</p>
+        <p class="hero-copy">I am passionate about technology, programming, and learning new things. I enjoy solving problems and turning ideas into creative projects.</p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="#projects">Explore My Projects <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Profile image placeholder">
+        <div class="orbit"></div>
+        <div class="profile-frame">
+          <div class="profile-placeholder">
+            <div>
+              <div class="avatar-icon" aria-hidden="true">👩🏻‍💻</div>
+              <strong>Varshini</strong>
+              <small>Profile image placeholder</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Get to know me</p>
+          <h2>About <span class="gradient-text">Me</span></h2>
+          <p>A little introduction about my interests and academic journey.</p>
+        </div>
+        <div class="panel about-panel">
+          <p>Hello! I am Varshini, a passionate and hardworking B.Tech student interested in technology and programming. I enjoy learning new skills, solving problems, and developing creative projects. My goal is to become a successful software professional.</p>
+          <div class="info-list">
+            <div class="info-item"><span class="icon-box">🎓</span><span><b>College</b> Vignan University</span></div>
+            <div class="info-item"><span class="icon-box">💻</span><span><b>Department</b> CSE (AI &amp; DS)</span></div>
+            <div class="info-item"><span class="icon-box">📚</span><span><b>Current Year</b> First-Year B.Tech</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container reveal">
+        <div class="section-heading">
+          <p class="eyebrow">My academic background</p>
+          <h2>Education <span class="gradient-text">Details</span></h2>
+          <p>My educational journey and current studies.</p>
+        </div>
+        <div class="education-grid">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">🏫</div>
+            <h3>10th Class</h3>
+            <p>Secondary School Education</p>
+            <span class="score">88%</span>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">📖</div>
+            <h3>Intermediate</h3>
+            <p>Higher Secondary Education</p>
+            <span class="score">85%</span>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">🎓</div>
+            <h3>B.Tech – Currently Studying</h3>
+            <p>Computer Science and Engineering (AI &amp; DS), Vignan University</p>
+            <span class="score">First Year</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container reveal">
+        <div class="section-heading">
+          <p class="eyebrow">What I bring</p>
+          <h2>My <span class="gradient-text">Skills</span></h2>
+          <p>Skills I am developing through learning, practice, and teamwork.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="card skill-card"><div class="icon-box">⌨️</div><h3>C Programming</h3><span class="skill-tag">Technical Skill</span></article>
+          <article class="card skill-card"><div class="icon-box">⏱️</div><h3>Time Management</h3><span class="skill-tag">Personal Skill</span></article>
+          <article class="card skill-card"><div class="icon-box">⭐</div><h3>Hard Working</h3><span class="skill-tag">Work Ethic</span></article>
+          <article class="card skill-card"><div class="icon-box">🧩</div><h3>Problem Solving</h3><span class="skill-tag">Thinking Skill</span></article>
+          <article class="card skill-card"><div class="icon-box">💬</div><h3>Communication Skills</h3><span class="skill-tag">People Skill</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Things I have explored</p>
+          <h2>My <span class="gradient-text">Projects</span></h2>
+          <p>A practical project that helped me connect concepts with real-world applications.</p>
+        </div>
+        <article class="panel project-card">
+          <div class="project-art" aria-hidden="true"><span class="circuit">⚡</span></div>
+          <div>
+            <span class="skill-tag">Electronics Project</span>
+            <h3 style="font-size:1.5rem; margin-top:12px;">Electronics Prototype</h3>
+            <p>A basic electronics-based prototype created to understand electronic components, circuits, and their practical applications. This project helped me explore how electronic concepts can be applied in practical situations.</p>
+            <span class="skill-tag">Learning · Creativity · Practical Skills</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="container reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Looking ahead</p>
+          <h2>My <span class="gradient-text">Goals</span></h2>
+        </div>
+        <div class="panel goal-panel">
+          <p>My goal is to become a skilled software developer, improve my technical knowledge, and create innovative solutions using technology. I aim to keep learning, build useful projects, and grow through every opportunity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Let's connect</p>
+          <h2>Contact <span class="gradient-text">Me</span></h2>
+          <p>My contact details and professional profiles will be added here.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="panel contact-card"><span class="icon-box">✉️</span><div><h3>Email</h3><p class="placeholder-link">Add your email address</p></div></div>
+          <div class="panel contact-card"><span class="icon-box">🐙</span><div><h3>GitHub</h3><p class="placeholder-link">Add your GitHub profile URL</p></div></div>
+          <div class="panel contact-card"><span class="icon-box">💼</span><div><h3>LinkedIn</h3><p class="placeholder-link">Add your LinkedIn profile URL</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Varshini. All Rights Reserved.</div>
+  </footer>
+
+  <script>
+    // Mobile navigation menu
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Close the mobile menu after selecting a section
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Reveal sections smoothly as they enter the screen
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>

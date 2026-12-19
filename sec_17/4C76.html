@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kokila | Personal Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080b1a;
+    color: white;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #10152b;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #00eaff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #00eaff;
+}
+
+section {
+    padding: 75px 10%;
+}
+
+.home {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.home h1 {
+    font-size: 55px;
+    color: #00eaff;
+    margin-bottom: 15px;
+}
+
+.home h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.home p {
+    color: #c5c9dc;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 28px;
+    background: #00eaff;
+    color: #080b1a;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+h2.title {
+    text-align: center;
+    color: #00eaff;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: #141b35;
+    padding: 25px;
+    margin: 15px auto;
+    max-width: 650px;
+    border: 1px solid #263c65;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #00eaff;
+    box-shadow: 0 0 15px #00eaff55;
+}
+
+.card p {
+    line-height: 2;
+    color: #d4d8e9;
+}
+
+.skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    background: #142748;
+    border: 1px solid #00eaff;
+    padding: 15px 25px;
+    border-radius: 10px;
+    color: #00eaff;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #10152b;
+    color: #aebbd0;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 13px;
+    }
+
+    .home h1 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KOKILA.</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </nav>
+</header>
+
+<section class="home" id="home">
+    <h1>Hello, I'm Kokila</h1>
+    <h2>Welcome to My Digital Portfolio</h2>
+    <p>
+        B.Tech Student | Future Software Engineer<br>
+        Passionate about Technology, Coding and Learning.
+    </p>
+    <a href="#about" class="btn">Explore My Portfolio</a>
+</section>
+
+<section id="about">
+    <h2 class="title">About Me</h2>
+    <div class="card">
+        <p><b>Name:</b> Kokila</p>
+        <p><b>Registration Number:</b> 261FA04C76</p>
+        <p><b>Education:</b> B.Tech</p>
+        <p>
+            I am a passionate B.Tech student interested in
+            technology, programming and innovation.
+            My goal is to become a successful software engineer
+            and develop creative solutions.
+        </p>
+    </div>
+</section>
+
+<section id="education">
+    <h2 class="title">Education</h2>
+    <div class="card">
+        <h3>Bachelor of Technology (B.Tech)</h3>
+        <p>Currently Pursuing</p>
+        <p>Interested in Technology and Computer Science.</p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="title">My Skills</h2>
+    <div class="skills">
+        <div class="skill">Communication Skills</div>
+        <div class="skill">Coding</div>
+        <div class="skill">Problem Solving</div>
+        <div class="skill">Teamwork</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="title">My Projects</h2>
+    <div class="card">
+        <h3>AI Mathematics Champion</h3>
+        <p>
+            A project focused on combining Artificial Intelligence
+            and Mathematics to support learning and problem solving.
+        </p>
+        <p><b>Project Category:</b> AI and Mathematics</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Kokila | Personal Portfolio</p>
+    <p>Designed with HTML, CSS and JavaScript</p>
+</footer>
+
+</body>
+</html>
+    

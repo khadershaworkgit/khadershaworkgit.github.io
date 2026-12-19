@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM & Prompt Engineering Lab</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#090d16',
+              panel: '#0f1623',
+              card: '#151e30',
+              border: '#23304a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1623;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b3a55;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f5378;
+    }
+    .token-chip {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .token-chip:hover {
+      transform: translateY(-1px);
+      z-index: 10;
+    }
+    .pipeline-node {
+      transition: all 0.25s ease;
+    }
+    .pipeline-active {
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.45);
+      border-color: #818cf8 !important;
+      background-color: rgba(49, 46, 129, 0.35) !important;
+    }
+    .spinner {
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      width: 15px;
+      height: 15px;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- ======================================================================= -->
+  <!-- TOP NAVIGATION BAR                                                      -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-30 bg-studio-panel/95 backdrop-blur border-b border-studio-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-bold text-sm sm:text-base tracking-tight text-white leading-tight">LLM & Prompt Engineering Lab</h1>
+            <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+              <span class="inline-flex items-center gap-1 text-emerald-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Gemini 3 Flash
+              </span>
+              <span>•</span>
+              <span>Interactive Study & Execution Studio</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module Tabs -->
+        <nav class="flex items-center gap-1.5 bg-studio-bg p-1 rounded-xl border border-studio-border order-3 lg:order-2 w-full lg:w-auto overflow-x-auto">
+          <button onclick="switchModule('mod1')" id="nav-mod1" class="nav-btn flex-1 lg:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow">
+            1. LLM Mechanics
+          </button>
+          <button onclick="switchModule('mod2')" id="nav-mod2" class="nav-btn flex-1 lg:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card">
+            2. Prompt Engineering
+          </button>
+          <button onclick="switchModule('mod3')" id="nav-mod3" class="nav-btn flex-1 lg:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card">
+            3. Structured JSON & Pydantic
+          </button>
+        </nav>
+
+        <!-- Right Header Action: Concept Glossary -->
+        <div class="order-2 lg:order-3">
+          <button onclick="openGlossaryModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-studio-card border border-cyan-500/40 hover:bg-cyan-500/15 text-cyan-300 text-xs sm:text-sm font-semibold transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+            <span>Concept Glossary</span>
+            <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-cyan-500/20 font-mono text-[10px]">10</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN WORKSPACE                                                          -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Global Toast / Error Banner -->
+    <div id="globalAlert" class="hidden p-3.5 rounded-xl border text-sm flex items-center justify-between gap-3">
+      <span id="globalAlertMsg"></span>
+      <button onclick="hideAlert()" class="text-xs opacity-70 hover:opacity-100 font-semibold px-2 py-1 rounded">Dismiss</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: LLM MECHANICS                                               -->
+    <!-- ===================================================================== -->
+    <section id="mod1" class="module-section space-y-5">
+      <!-- Sub-tabs -->
+      <div class="flex flex-wrap gap-2 bg-studio-panel p-1.5 rounded-xl border border-studio-border">
+        <button onclick="switchMod1Tab('tokens')" id="m1-tab-tokens" class="m1-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow">1. Tokens</button>
+        <button onclick="switchMod1Tab('context')" id="m1-tab-context" class="m1-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card">2. Context Window</button>
+        <button onclick="switchMod1Tab('temperature')" id="m1-tab-temperature" class="m1-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card">3. Temperature</button>
+        <button onclick="switchMod1Tab('hallucination')" id="m1-tab-hallucination" class="m1-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card">4. Hallucination</button>
+      </div>
+
+      <!-- 1.1 TOKENS -->
+      <div id="m1-panel-tokens" class="m1-panel space-y-5">
+        <div id="overview-tokens"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-semibold text-white">Interactive Tokenizer Visualizer</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setTokenizerPreset('english')" class="px-2.5 py-1 text-xs rounded-lg bg-studio-card border border-studio-border text-slate-300 hover:border-indigo-400">English Prose</button>
+                <button onclick="setTokenizerPreset('code')" class="px-2.5 py-1 text-xs rounded-lg bg-studio-card border border-studio-border text-slate-300 hover:border-indigo-400">Python Code</button>
+                <button onclick="setTokenizerPreset('json')" class="px-2.5 py-1 text-xs rounded-lg bg-studio-card border border-studio-border text-slate-300 hover:border-indigo-400">JSON</button>
+                <button onclick="setTokenizerPreset('multilingual')" class="px-2.5 py-1 text-xs rounded-lg bg-studio-card border border-studio-border text-slate-300 hover:border-indigo-400">Multilingual</button>
+              </div>
+            </div>
+            <textarea id="tokenizerInput" rows="4" oninput="renderTokenizer()" class="w-full rounded-xl bg-studio-bg border border-studio-border p-3.5 text-sm font-mono text-slate-100 focus:outline-none focus:border-indigo-500 resize-y" placeholder="Type or paste text to inspect subword tokenization...">Generative AI models process text as subword tokens, not whole words! For example: tokenization, unachievable, and 2026.</textarea>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Color-Coded Token Chips</span>
+                <span class="text-[11px] text-slate-500">Hover any chip to see its mock Token ID</span>
+              </div>
+              <div id="tokenChipsContainer" class="min-h-[110px] p-4 rounded-xl bg-studio-bg border border-studio-border flex flex-wrap content-start gap-1.5 font-mono text-sm"></div>
+            </div>
+          </div>
+
+          <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <h3 class="font-semibold text-white">Live Token Metrics</h3>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="p-3 rounded-xl bg-studio-card border border-studio-border">
+                  <div class="text-[11px] text-slate-400">Tokens</div>
+                  <div id="metricTokens" class="text-xl font-bold font-mono text-cyan-400 mt-1">0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-studio-card border border-studio-border">
+                  <div class="text-[11px] text-slate-400">Words</div>
+                  <div id="metricWords" class="text-xl font-bold font-mono text-emerald-400 mt-1">0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-studio-card border border-studio-border">
+                  <div class="text-[11px] text-slate-400">Chars</div>
+                  <div id="metricChars" class="text-xl font-bold font-mono text-indigo-400 mt-1">0</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-studio-card border border-studio-border flex items-center justify-between">
+                <span class="text-xs text-slate-300">Chars / Token Ratio</span>
+                <span id="metricRatio" class="text-lg font-bold font-mono text-amber-400">0.00</span>
+              </div>
+
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Simulated Token IDs</div>
+                <div id="tokenIdsBox" class="p-3 rounded-xl bg-studio-bg border border-studio-border font-mono text-xs text-slate-300 max-h-40 overflow-y-auto break-words"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 CONTEXT WINDOW -->
+      <div id="m1-panel-context" class="m1-panel hidden space-y-5">
+        <div id="overview-context"></div>
+
+        <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="font-semibold text-white">Interactive Context Window Simulator</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Adjust the token limit and add messages to see FIFO eviction in action.</p>
+            </div>
+            <div class="flex items-center gap-3 bg-studio-card border border-studio-border px-3.5 py-2 rounded-xl">
+              <label class="text-xs text-slate-300 font-medium">Window Limit:</label>
+              <input id="ctxLimitSlider" type="range" min="120" max="512" step="16" value="240" oninput="renderContextSim()" class="w-28 sm:w-36 accent-indigo-500 cursor-pointer" />
+              <span id="ctxLimitVal" class="text-xs font-mono font-bold text-indigo-300 w-16 text-right">240 tok</span>
+            </div>
+          </div>
+
+          <!-- Capacity Bar -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span id="ctxUsageText" class="text-slate-300">0 / 240 tokens used</span>
+              <span id="ctxStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400">Healthy</span>
+            </div>
+            <div class="w-full h-7 rounded-xl bg-studio-bg border border-studio-border overflow-hidden flex p-0.5 gap-0.5">
+              <div id="ctxBarSystem" class="h-full rounded-l-lg bg-purple-500 transition-all duration-300" style="width: 0%" title="Pinned System Prompt"></div>
+              <div id="ctxBarHistory" class="h-full bg-cyan-500 transition-all duration-300" style="width: 0%" title="Active History"></div>
+              <div id="ctxBarOutput" class="h-full bg-amber-500/80 transition-all duration-300" style="width: 0%" title="Reserved Output"></div>
+              <div id="ctxBarRemaining" class="h-full rounded-r-lg bg-slate-800/70 transition-all duration-300 flex-1" title="Remaining Capacity"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-400 pt-1">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500"></span> System Prompt (Pinned)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-500"></span> Active History</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Reserved Output (32 tok)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/60 border border-rose-400"></span> Evicted (FIFO)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-studio-card border border-studio-border space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-semibold text-purple-300">Pinned System Prompt</label>
+                  <span id="ctxSysTokCount" class="text-[11px] font-mono text-slate-400">0 tok</span>
+                </div>
+                <textarea id="ctxSystemPrompt" rows="2" oninput="renderContextSim()" class="w-full rounded-lg bg-studio-bg border border-studio-border p-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-purple-500">You are a helpful, concise AI systems architect specializing in distributed databases.</textarea>
+              </div>
+
+              <div class="p-4 rounded-xl bg-studio-card border border-studio-border space-y-3">
+                <label class="text-xs font-semibold text-cyan-300">Add Chat Turn</label>
+                <textarea id="ctxNewMsg" rows="2" class="w-full rounded-lg bg-studio-bg border border-studio-border p-2.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-500" placeholder="Type a message to push into context..."></textarea>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="addContextTurn('user')" class="px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white transition">+ User Turn</button>
+                  <button onclick="addContextTurn('assistant')" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition">+ Assistant Turn</button>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="addSampleLongTurn()" class="flex-1 px-3 py-1.5 rounded-lg bg-studio-bg border border-studio-border hover:border-slate-500 text-xs text-slate-300 transition">+ Sample Turn</button>
+                  <button onclick="clearContextHistory()" class="px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-xs text-rose-300 transition">Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-studio-bg border border-studio-border rounded-xl p-4 flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Conversation Memory Stream</span>
+                <span id="ctxEvictedCounter" class="text-xs font-mono text-rose-400 hidden">0 evicted</span>
+              </div>
+              <div id="ctxMessageList" class="space-y-2.5 flex-1 max-h-[340px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 TEMPERATURE -->
+      <div id="m1-panel-temperature" class="m1-panel hidden space-y-5">
+        <div id="overview-temperature"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Softmax Distribution Visualizer -->
+          <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-white">Next-Token Probability Distribution</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Prompt: <span class="font-mono text-cyan-300">"The sky is ___"</span></p>
+              </div>
+              <span id="tempRegimeBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300">Balanced</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-studio-card border border-studio-border space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-semibold text-slate-300">Temperature (T)</label>
+                <span id="tempValueDisplay" class="text-lg font-bold font-mono text-indigo-400">0.7</span>
+              </div>
+              <input id="tempSlider" type="range" min="0.0" max="2.0" step="0.1" value="0.7" oninput="renderTemperatureChart()" class="w-full accent-indigo-500 cursor-pointer" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-500">
+                <span>0.0 (Greedy)</span>
+                <span>0.7 (Balanced)</span>
+                <span>1.5–2.0 (Flat/Creative)</span>
+              </div>
+            </div>
+
+            <div id="tempBarChart" class="space-y-3"></div>
+          </div>
+
+          <!-- Live Side-by-Side Gemini Runner -->
+          <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div>
+                <h3 class="font-semibold text-white">Live Side-by-Side Runner (Low vs. High Temp)</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Execute the same prompt at <span class="font-mono text-cyan-300">T = 0.1</span> vs. <span class="font-mono text-amber-300">T = 1.4</span> via Gemini.</p>
+              </div>
+
+              <textarea id="tempTestPrompt" rows="2" class="w-full rounded-xl bg-studio-bg border border-studio-border p-3 text-sm text-slate-100 focus:outline-none focus:border-indigo-500">Write 3 creative brand names and 1-sentence taglines for an AI-powered espresso machine.</textarea>
+
+              <button id="runTempCompareBtn" onclick="runTemperatureCompare()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20">
+                <span>Run Low (0.1) vs. High (1.4) with Gemini</span>
+              </button>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-studio-bg border border-studio-border">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-cyan-300">Low Temp</span>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">T = 0.1</span>
+                  </div>
+                  <div id="tempRunA" class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed min-h-[150px] max-h-60 overflow-y-auto">Click run to compare deterministic vs. creative sampling.</div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-studio-bg border border-studio-border">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-amber-300">High Temp</span>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">T = 1.4</span>
+                  </div>
+                  <div id="tempRunB" class="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed min-h-[150px] max-h-60 overflow-y-auto">Notice more unexpected word choices and stylistic variety here.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.4 HALLUCINATION -->
+      <div id="m1-panel-hallucination" class="m1-panel hidden space-y-5">
+        <div id="overview-hallucination"></div>
+
+        <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-semibold text-white">Hallucination Lab: Unconstrained vs. Grounded Prompt</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setHallucinationPreset('paper')" class="px-2.5 py-1 rounded-lg bg-studio-card border border-studio-border text-xs text-slate-300 hover:border-indigo-400">Fake Research Paper</button>
+              <button onclick="setHallucinationPreset('date')" class="px-2.5 py-1 rounded-lg bg-studio-card border border-studio-border text-xs text-slate-300 hover:border-indigo-400">Obscure / Future Event</button>
+              <button onclick="setHallucinationPreset('docqa')" class="px-2.5 py-1 rounded-lg bg-studio-card border border-studio-border text-xs text-slate-300 hover:border-indigo-400">Strict Document QA</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1.5">Tricky User Question</label>
+              <textarea id="halQuestion" rows="2" class="w-full rounded-xl bg-studio-bg border border-studio-border p-3 text-sm text-slate-100 focus:outline-none focus:border-indigo-500">Summarize the key findings and methodology of Dr. Elena Rostova's 2023 NeurIPS paper "Quantum-Gated Hyper-Attention in 4-Bit Transformers".</textarea>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-emerald-300 block mb-1.5">Grounding Context (Source of Truth)</label>
+              <textarea id="halContext" rows="2" class="w-full rounded-xl bg-studio-bg border border-emerald-500/30 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-emerald-500">NeurIPS 2023 Accepted Papers Database: No paper titled "Quantum-Gated Hyper-Attention in 4-Bit Transformers" by Dr. Elena Rostova exists in the proceedings.</textarea>
+            </div>
+          </div>
+
+          <button id="runHalCompareBtn" onclick="runHallucinationCompare()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20">
+            <span>Compare Standard vs. Grounded Prompt with Gemini</span>
+          </button>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-studio-bg border border-rose-500/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-rose-300">Standard Unconstrained Prompt</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">High Hallucination Risk (T=0.9)</span>
+              </div>
+              <div id="halStdOut" class="text-xs sm:text-sm text-slate-300 whitespace-pre-wrap leading-relaxed min-h-[130px]">Click compare to see how an unconstrained LLM may confidently fabricate details.</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-studio-bg border border-emerald-500/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-emerald-300">Grounded + Guardrail Prompt</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Low Risk (RAG + T=0.0)</span>
+              </div>
+              <div id="halGrdOut" class="text-xs sm:text-sm text-slate-300 whitespace-pre-wrap leading-relaxed min-h-[130px]">Grounded with explicit context and an "I don't know" instruction to prevent fabrication.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: PROMPT ENGINEERING STUDIO                                   -->
+    <!-- ===================================================================== -->
+    <section id="mod2" class="module-section hidden space-y-5">
+      <!-- Sub-tabs -->
+      <div class="flex flex-wrap gap-2 bg-studio-panel p-1.5 rounded-xl border border-studio-border">
+        <button onclick="selectPromptTechnique('zeroshot')" id="pt-tab-zeroshot" class="pt-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow">1. Zero-Shot</button>
+        <button onclick="selectPromptTechnique('fewshot')" id="pt-tab-fewshot" class="pt-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card">2. Few-Shot</button>
+        <button onclick="selectPromptTechnique('role')" id="pt-tab-role" class="pt-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card">3. Role Prompting</button>
+        <button onclick="selectPromptTechnique('cot')" id="pt-tab-cot" class="pt-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card">4. Chain-of-Thought</button>
+      </div>
+
+      <!-- Dynamic Concept Overview for active Prompting Technique -->
+      <div id="overview-prompt-active"></div>
+
+      <!-- Studio Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Left: Prompt Builder -->
+        <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="ptConfigTitle" class="font-semibold text-white">Zero-Shot Builder</h3>
+            <span class="text-[11px] font-mono text-slate-400">Editable Prompt</span>
+          </div>
+
+          <!-- Role Controls -->
+          <div id="ptRoleControls" class="hidden space-y-2.5">
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setRolePreset('engineer')" class="px-2.5 py-1 text-xs rounded-lg bg-studio-card border border-studio-border text-slate-300 hover:border-purple-400">Staff Engineer</button>
+              <button onclick="setRolePreset('tutor')" class="px-2.5 py-1 text-xs rounded-lg bg-studio-card border border-studio-border text-slate-300 hover:border-purple-400">Socratic Tutor</button>
+              <button onclick="setRolePreset('exec')" class="px-2.5 py-1 text-xs rounded-lg bg-studio-card border border-studio-border text-slate-300 hover:border-purple-400">Executive Brief</button>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-purple-300 block mb-1">System Instruction / Persona</label>
+              <textarea id="ptSystemRole" rows="2" oninput="renderPromptAnatomy()" class="w-full rounded-xl bg-studio-bg border border-studio-border p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-purple-500">You are a Staff Distributed Systems Engineer. Explain concepts with architectural precision, trade-offs, and concise bullet points.</textarea>
+            </div>
+          </div>
+
+          <!-- Few-Shot Controls -->
+          <div id="ptFewShotControls" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-cyan-300">Few-Shot Examples (Input → Output)</label>
+              <button onclick="addFewShotExample()" class="px-2.5 py-1 rounded-lg bg-cyan-600/20 border border-cyan-500/40 text-cyan-300 text-xs font-semibold hover:bg-cyan-600/30">+ Add Example</button>
+            </div>
+            <div id="fewShotList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Task Instruction -->
+          <div>
+            <label class="text-xs font-semibold text-slate-300 block mb-1">Task Instruction</label>
+            <input id="ptInstruction" type="text" oninput="renderPromptAnatomy()" class="w-full rounded-xl bg-studio-bg border border-studio-border px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <!-- User Input -->
+          <div>
+            <label class="text-xs font-semibold text-slate-300 block mb-1">User Input / Problem</label>
+            <textarea id="ptUserInput" rows="3" oninput="renderPromptAnatomy()" class="w-full rounded-xl bg-studio-bg border border-studio-border p-3 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button id="ptRunSingleBtn" onclick="executePromptStudio(false)" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+              <span>Run Prompt</span>
+            </button>
+            <button id="ptRunCompareBtn" onclick="executePromptStudio(true)" class="flex-1 py-2.5 px-4 rounded-xl bg-studio-card border border-cyan-500/40 hover:bg-cyan-500/15 text-cyan-300 font-semibold text-sm transition flex items-center justify-center gap-2">
+              <span>Compare vs. Zero-Shot</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Visual Prompt Anatomy -->
+        <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 flex flex-col space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-white">Visual Prompt Anatomy</h3>
+            <span class="text-[11px] font-mono text-slate-400">Color-Coded Blocks</span>
+          </div>
+          <div id="promptAnatomyBox" class="flex-1 p-4 rounded-xl bg-studio-bg border border-studio-border font-mono text-xs space-y-3 overflow-y-auto max-h-[380px]"></div>
+        </div>
+      </div>
+
+      <!-- Execution Results -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div id="ptBaselineCard" class="hidden bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Baseline: Zero-Shot</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Control</span>
+          </div>
+          <div id="ptBaselineOutput" class="p-3.5 rounded-xl bg-studio-bg border border-studio-border text-sm text-slate-200 whitespace-pre-wrap leading-relaxed min-h-[120px]"></div>
+        </div>
+
+        <div id="ptMainResultCard" class="lg:col-span-2 bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="ptMainResultLabel" class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Execution Output</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">Gemini 3 Flash</span>
+          </div>
+          <div id="ptMainOutput" class="p-3.5 rounded-xl bg-studio-bg border border-studio-border text-sm text-slate-200 whitespace-pre-wrap leading-relaxed min-h-[120px]">
+            Click "Run Prompt" or "Compare vs. Zero-Shot" to execute live inference.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: STRUCTURED JSON & PYDANTIC V2 LAB                           -->
+    <!-- ===================================================================== -->
+    <section id="mod3" class="module-section hidden space-y-5">
+      <!-- Dual Concept Overview Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div id="overview-json"></div>
+        <div id="overview-pydantic"></div>
+      </div>
+
+      <!-- Interactive Visual Pipeline -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 overflow-x-auto">
+        <div class="flex items-center justify-between min-w-[700px] gap-2 text-center">
+          <div id="pipe-1" class="pipeline-node flex-1 p-2.5 rounded-xl bg-studio-card border border-studio-border">
+            <div class="text-[10px] font-mono text-slate-400">STEP 1</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Unstructured Text</div>
+          </div>
+          <span class="text-slate-600 font-mono">→</span>
+          <div id="pipe-2" class="pipeline-node flex-1 p-2.5 rounded-xl bg-studio-card border border-studio-border">
+            <div class="text-[10px] font-mono text-cyan-400">STEP 2</div>
+            <div class="text-xs font-semibold text-white mt-0.5">LLM + JSON Schema</div>
+          </div>
+          <span class="text-slate-600 font-mono">→</span>
+          <div id="pipe-3" class="pipeline-node flex-1 p-2.5 rounded-xl bg-studio-card border border-studio-border">
+            <div class="text-[10px] font-mono text-amber-400">STEP 3</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Raw JSON</div>
+          </div>
+          <span class="text-slate-600 font-mono">→</span>
+          <div id="pipe-4" class="pipeline-node flex-1 p-2.5 rounded-xl bg-studio-card border border-studio-border">
+            <div class="text-[10px] font-mono text-indigo-400">STEP 4</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Pydantic v2 Validator</div>
+          </div>
+          <span class="text-slate-600 font-mono">→</span>
+          <div id="pipe-5" class="pipeline-node flex-1 p-2.5 rounded-xl bg-studio-card border border-studio-border">
+            <div class="text-[10px] font-mono text-emerald-400">STEP 5</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Typed Object / Retry</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preset Schemas & Custom Field Builder -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-400">Preset Schemas:</span>
+            <button onclick="loadSchemaPreset('invoice')" class="px-3 py-1.5 rounded-lg bg-studio-card border border-studio-border text-xs font-medium text-slate-200 hover:border-indigo-400">Invoice Extraction</button>
+            <button onclick="loadSchemaPreset('candidate')" class="px-3 py-1.5 rounded-lg bg-studio-card border border-studio-border text-xs font-medium text-slate-200 hover:border-indigo-400">Job Candidate Profile</button>
+            <button onclick="loadSchemaPreset('ticket')" class="px-3 py-1.5 rounded-lg bg-studio-card border border-studio-border text-xs font-medium text-slate-200 hover:border-indigo-400">Support Ticket</button>
+          </div>
+          <button onclick="addSchemaField()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition">+ Add Field</button>
+        </div>
+
+        <div id="schemaFieldsContainer" class="space-y-2"></div>
+      </div>
+
+      <!-- Auto-Generated Code Tabs -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-1.5 bg-studio-bg p-1 rounded-xl border border-studio-border">
+            <button onclick="switchCodeTab('pydantic')" id="code-tab-pydantic" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-indigo-600 text-white">Pydantic v2 Model (Python)</button>
+            <button onclick="switchCodeTab('jsonschema')" id="code-tab-jsonschema" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white">JSON Schema</button>
+          </div>
+          <button onclick="copyActiveCode()" class="text-xs px-3 py-1.5 rounded-lg bg-studio-card border border-studio-border text-slate-300 hover:text-white">Copy Code</button>
+        </div>
+        <pre id="pydanticCodeBox" class="p-4 rounded-xl bg-studio-bg border border-studio-border font-mono text-xs text-slate-200 overflow-x-auto max-h-64 leading-relaxed"></pre>
+        <pre id="jsonSchemaBox" class="hidden p-4 rounded-xl bg-studio-bg border border-studio-border font-mono text-xs text-cyan-100/90 overflow-x-auto max-h-64 leading-relaxed"></pre>
+      </div>
+
+      <!-- Live Extraction & In-Browser Validator -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-4">
+          <h3 class="font-semibold text-white">1. Unstructured Text → Live Gemini Extraction</h3>
+          <textarea id="unstructuredInput" rows="3" class="w-full rounded-xl bg-studio-bg border border-studio-border p-3 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"></textarea>
+
+          <button id="extractJsonBtn" onclick="extractJsonWithAI()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
+            <span>Extract Structured JSON with Gemini</span>
+          </button>
+
+          <div class="pt-2 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-semibold text-amber-300">2. Editable Raw JSON Output</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="injectJsonError('missing')" class="px-2 py-1 rounded bg-rose-500/15 border border-rose-500/30 text-[11px] text-rose-300 hover:bg-rose-500/25">Missing Required</button>
+                <button onclick="injectJsonError('type')" class="px-2 py-1 rounded bg-rose-500/15 border border-rose-500/30 text-[11px] text-rose-300 hover:bg-rose-500/25">Wrong Type</button>
+                <button onclick="injectJsonError('range')" class="px-2 py-1 rounded bg-rose-500/15 border border-rose-500/30 text-[11px] text-rose-300 hover:bg-rose-500/25">Constraint Violation</button>
+              </div>
+            </div>
+            <textarea id="rawJsonInput" rows="7" oninput="runPydanticValidation()" class="w-full rounded-xl bg-studio-bg border border-studio-border p-3 text-xs font-mono text-amber-100 focus:outline-none focus:border-amber-500"></textarea>
+          </div>
+        </div>
+
+        <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 flex flex-col space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-white">3. Pydantic v2 Validation Result</h3>
+            <button onclick="runPydanticValidation()" class="px-3 py-1 rounded-lg bg-studio-card border border-studio-border text-xs text-slate-300 hover:text-white">Re-Validate</button>
+          </div>
+          <div id="validationResultBox" class="flex-1 rounded-xl bg-studio-bg border border-studio-border p-4 overflow-y-auto max-h-[420px]"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- CONCEPT GLOSSARY MODAL (ALL 10 CONCEPTS)                                -->
+  <!-- ======================================================================= -->
+  <div id="glossaryModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-studio-panel border border-studio-border rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 border-b border-studio-border flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">Concept Glossary (10 Core Topics)</h2>
+          <p class="text-xs text-slate-400">Definitions, key characteristics, and mental models at a glance.</p>
+        </div>
+        <button onclick="closeGlossaryModal()" class="p-2 rounded-lg bg-studio-card border border-studio-border text-slate-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="p-4 border-b border-studio-border bg-studio-bg/60 flex flex-col sm:flex-row gap-3">
+        <input id="glossarySearch" type="text" oninput="renderGlossaryList()" placeholder="Search concepts, definitions, or keywords..." class="flex-1 rounded-xl bg-studio-card border border-studio-border px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500" />
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setGlossaryFilter('all')" id="gf-all" class="gf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white">All (10)</button>
+          <button onclick="setGlossaryFilter('LLM Mechanics')" id="gf-LLM Mechanics" class="gf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-card text-slate-400 hover:text-white">LLM Mechanics</button>
+          <button onclick="setGlossaryFilter('Prompt Engineering')" id="gf-Prompt Engineering" class="gf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-card text-slate-400 hover:text-white">Prompting</button>
+          <button onclick="setGlossaryFilter('Structured Output')" id="gf-Structured Output" class="gf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-card text-slate-400 hover:text-white">JSON & Pydantic</button>
+        </div>
+      </div>
+
+      <!-- Glossary Cards List -->
+      <div id="glossaryList" class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC & EDUCATIONAL CONTENT                                 -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. CONCEPT DEFINITIONS & KEY CHARACTERISTICS DATA (10 CONCEPTS)
+    // =========================================================================
+    const CONCEPTS = {
+      tokens: {
+        id: "tokens",
+        title: "Tokens",
+        category: "LLM Mechanics",
+        accent: "cyan",
+        definition: "Subword units produced by tokenizers (such as BPE or SentencePiece) that convert raw text into integer IDs so an LLM can process language numerically.",
+        characteristics: [
+          "<strong>Rule of Thumb:</strong> 1 token is roughly ~4 characters or ~0.75 English words.",
+          "<strong>Everything Counts:</strong> Leading spaces, punctuation, and line breaks are tokenized too.",
+          "<strong>Cost & Speed Driver:</strong> API pricing, latency, and context window limits are all measured in tokens.",
+          "<strong>Language & Code Variance:</strong> Non-English scripts, rare words, and JSON/code often split into more tokens per word."
+        ],
+        takeaway: "LLMs never read letters—they read streams of subword integer IDs."
+      },
+      context: {
+        id: "context",
+        title: "Context Window",
+        category: "LLM Mechanics",
+        accent: "indigo",
+        definition: "The maximum number of combined input and output tokens an LLM can attend to during a single forward pass.",
+        characteristics: [
+          "<strong>Stateless Memory:</strong> LLMs have no built-in memory across calls; the entire conversation history must be resent each turn.",
+          "<strong>Shared Budget:</strong> System prompt + conversation history + retrieved docs + generated output all share the same window.",
+          "<strong>FIFO Eviction:</strong> When the limit is exceeded, older turns are truncated or dropped first.",
+          "<strong>Lost in the Middle:</strong> Models often recall information at the very start or end better than details buried in the middle.",
+          "<strong>Compute Trade-off:</strong> Larger contexts increase latency and API token costs."
+        ],
+        takeaway: "Think of the context window as the model's RAM—not a permanent hard drive."
+      },
+      temperature: {
+        id: "temperature",
+        title: "Temperature",
+        category: "LLM Mechanics",
+        accent: "amber",
+        definition: "A sampling hyperparameter that scales raw next-token logits before Softmax is applied, controlling the randomness and creativity of generated text.",
+        characteristics: [
+          "<strong>T = 0.0 (Greedy):</strong> Nearly deterministic; always picks the highest-probability next token.",
+          "<strong>Low (0.1–0.4):</strong> Ideal for code generation, factual QA, and strict JSON extraction.",
+          "<strong>High (0.8–1.5):</strong> Flattens the probability curve to boost creativity, brainstorming, and diversity.",
+          "<strong>Too High (&gt;1.5):</strong> Risks incoherence, off-topic leaps, or gibberish.",
+          "<strong>Sampling Family:</strong> Often tuned alongside Top-P (nucleus sampling) and Top-K."
+        ],
+        takeaway: "Temperature controls how brave the model is when picking the next token."
+      },
+      hallucination: {
+        id: "hallucination",
+        title: "Hallucination",
+        category: "LLM Mechanics",
+        accent: "rose",
+        definition: "When an LLM generates fluent, confident-sounding text that is factually incorrect, fabricated, or ungrounded in any provided source data.",
+        characteristics: [
+          "<strong>Probabilistic Root Cause:</strong> LLMs predict plausible next tokens rather than querying a verified fact database.",
+          "<strong>Confident Tone:</strong> Models present fabricated citations or numbers with the same polish as true facts.",
+          "<strong>High-Risk Triggers:</strong> Worsens on obscure entities, post-cutoff events, or leading questions about fake topics.",
+          "<strong>Mitigation Stack:</strong> Reduced using RAG/grounding context, lower temperature, and explicit 'I don't know' guardrails."
+        ],
+        takeaway: "Fluency does not equal truth—always ground critical facts in external context."
+      },
+      zeroshot: {
+        id: "zeroshot",
+        title: "Zero-Shot Prompting",
+        category: "Prompt Engineering",
+        accent: "indigo",
+        definition: "Instructing an LLM to perform a task directly with zero prior examples, relying entirely on its pre-trained knowledge and instruction-following ability.",
+        characteristics: [
+          "<strong>Fastest & Cheapest:</strong> Minimal prompt length means lowest token cost and fastest iteration.",
+          "<strong>Strong Generalist:</strong> Works well for common tasks like summarization, translation, and basic classification.",
+          "<strong>Formatting Drift:</strong> Can produce inconsistent output structure on nuanced or domain-specific edge cases.",
+          "<strong>Ideal Baseline:</strong> Always start zero-shot before adding examples or complex scaffolding."
+        ],
+        takeaway: "Zero-shot is your baseline—simple, cheap, and the starting point for every prompt."
+      },
+      fewshot: {
+        id: "fewshot",
+        title: "Few-Shot Prompting",
+        category: "Prompt Engineering",
+        accent: "cyan",
+        definition: "Providing 2 to 5 concrete input-output examples inside the prompt to demonstrate the exact pattern, tone, or structure via in-context learning.",
+        characteristics: [
+          "<strong>High Consistency:</strong> Dramatically improves adherence to custom formatting, labels, and edge-case rules.",
+          "<strong>No Fine-Tuning Needed:</strong> Steers model behavior on the fly using in-context learning.",
+          "<strong>Token Overhead:</strong> Increases input token count and cost with every added example.",
+          "<strong>Quality Sensitive:</strong> Ambiguous, biased, or poorly ordered examples can degrade accuracy."
+        ],
+        takeaway: "Show, don't just tell—a few crisp examples beat paragraphs of vague rules."
+      },
+      role: {
+        id: "role",
+        title: "Role Prompting (Persona)",
+        category: "Prompt Engineering",
+        accent: "purple",
+        definition: "Assigning the LLM a specific persona, domain expertise, or audience perspective to frame its tone, vocabulary, and analytical depth.",
+        characteristics: [
+          "<strong>Tone & Depth Control:</strong> Aligns vocabulary and complexity to the target audience (e.g., beginner vs. staff engineer).",
+          "<strong>Latent Activation:</strong> Primes the model toward relevant domain conventions and best practices.",
+          "<strong>Pairs with Constraints:</strong> Works best when combined with explicit formatting rules and output limits.",
+          "<strong>System Placement:</strong> Most effective when placed in the System Instruction rather than the user message."
+        ],
+        takeaway: "A clear persona sets the lens through which the model frames every answer."
+      },
+      cot: {
+        id: "cot",
+        title: "Chain-of-Thought (CoT)",
+        category: "Prompt Engineering",
+        accent: "amber",
+        definition: "Guiding the model to break a complex problem into explicit intermediate reasoning steps before committing to a final answer.",
+        characteristics: [
+          "<strong>Accuracy Boost:</strong> Significantly improves performance on math, multi-step logic, and debugging.",
+          "<strong>Extra Compute Tokens:</strong> Generating intermediate steps gives the transformer more compute before predicting the final answer.",
+          "<strong>Auditable Logic:</strong> Makes reasoning transparent so humans or evaluators can spot where an error occurred.",
+          "<strong>Zero-Shot or Few-Shot:</strong> Triggered via 'Let's think step by step' or worked reasoning examples."
+        ],
+        takeaway: "Letting the model 'show its work' turns hard leaps into reliable small steps."
+      },
+      json: {
+        id: "json",
+        title: "Structured (JSON) Output",
+        category: "Structured Output",
+        accent: "cyan",
+        definition: "Constraining an LLM's response to strictly follow a machine-readable JSON format instead of free-form conversational prose.",
+        characteristics: [
+          "<strong>Reliable Integration:</strong> Allows downstream APIs, databases, and UIs to consume LLM outputs directly.",
+          "<strong>No Fragile Regex:</strong> Eliminates brittle string-splitting and markdown-stripping hacks.",
+          "<strong>Rich Data Modeling:</strong> Supports nested objects, typed arrays, booleans, numbers, and enums.",
+          "<strong>Schema-Enforced:</strong> Best paired with native JSON Mode or response schema constraints."
+        ],
+        takeaway: "Structured JSON turns an LLM from a chatbot into a programmable software component."
+      },
+      pydantic: {
+        id: "pydantic",
+        title: "Schema Validation with Pydantic (v2)",
+        category: "Structured Output",
+        accent: "emerald",
+        definition: "A Python data validation library using type hints and BaseModel classes to parse, coerce, and strictly validate JSON payloads at runtime.",
+        characteristics: [
+          "<strong>Runtime Type Safety:</strong> Validates types and safely coerces compatible values at runtime.",
+          "<strong>Rich Field Constraints:</strong> Enforces bounds like ge/le, min_length, and regex via Field().",
+          "<strong>Auto JSON Schema:</strong> Exports standard JSON Schema via model_json_schema() to guide the LLM.",
+          "<strong>Self-Healing Retries:</strong> Produces structured, field-level ValidationError diagnostics ideal for automated LLM retry loops."
+        ],
+        takeaway: "Pydantic is the strict contract gatekeeper between probabilistic LLM outputs and deterministic code."
+      }
+    };
+
+    const ACCENT_STYLES = {
+      cyan:    { badge: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30", pill: "bg-cyan-500/10 border-cyan-500/30 text-cyan-200", dot: "bg-cyan-400" },
+      indigo:  { badge: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30", pill: "bg-indigo-500/10 border-indigo-500/30 text-indigo-200", dot: "bg-indigo-400" },
+      amber:   { badge: "bg-amber-500/15 text-amber-300 border-amber-500/30", pill: "bg-amber-500/10 border-amber-500/30 text-amber-200", dot: "bg-amber-400" },
+      rose:    { badge: "bg-rose-500/15 text-rose-300 border-rose-500/30", pill: "bg-rose-500/10 border-rose-500/30 text-rose-200", dot: "bg-rose-400" },
+      purple:  { badge: "bg-purple-500/15 text-purple-300 border-purple-500/30", pill: "bg-purple-500/10 border-purple-500/30 text-purple-200", dot: "bg-purple-400" },
+      emerald: { badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30", pill: "bg-emerald-500/10 border-emerald-500/30 text-emerald-200", dot: "bg-emerald-400" }
+    };
+
+    // Renders a collapsible Concept Overview card (expanded by default)
+    function renderConceptCard(containerId, conceptKey) {
+      const c = CONCEPTS[conceptKey];
+      const st = ACCENT_STYLES[c.accent] || ACCENT_STYLES.indigo;
+      const bodyId = `co-body-${containerId}`;
+      const iconId = `co-icon-${containerId}`;
+
+      const bullets = c.characteristics.map(item => `
+        <li class="flex items-start gap-2 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+          <span class="w-1.5 h-1.5 rounded-full ${st.dot} mt-1.5 shrink-0"></span>
+          <span>${item}</span>
+        </li>
+      `).join("");
+
+      document.getElementById(containerId).innerHTML = `
+        <div class="bg-studio-panel border border-studio-border rounded-2xl overflow-hidden">
+          <button onclick="toggleConceptCard('${bodyId}', '${iconId}')" class="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-studio-card/50 transition">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold uppercase tracking-wider ${st.badge}">Concept Overview</span>
+              <h2 class="font-bold text-sm sm:text-base text-white">${c.title}</h2>
+            </div>
+            <svg id="${iconId}" class="w-4 h-4 text-slate-400 transition-transform duration-200 rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div id="${bodyId}" class="px-5 pb-5 pt-1 border-t border-studio-border/60 space-y-3.5">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1">Definition</div>
+              <p class="text-sm text-slate-200 leading-relaxed">${c.definition}</p>
+            </div>
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5">Key Characteristics</div>
+              <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5">${bullets}</ul>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium ${st.pill}">
+              <span class="font-mono font-bold uppercase text-[10px] opacity-80">Mental Model:</span>
+              <span>${c.takeaway}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleConceptCard(bodyId, iconId) {
+      const body = document.getElementById(bodyId);
+      const icon = document.getElementById(iconId);
+      body.classList.toggle("hidden");
+      icon.classList.toggle("rotate-180");
+    }
+
+    // =========================================================================
+    // 2. CONCEPT GLOSSARY MODAL
+    // =========================================================================
+    let glossaryFilter = "all";
+
+    function openGlossaryModal() {
+      document.getElementById("glossaryModal").classList.remove("hidden");
+      renderGlossaryList();
+    }
+    function closeGlossaryModal() {
+      document.getElementById("glossaryModal").classList.add("hidden");
+    }
+    function setGlossaryFilter(cat) {
+      glossaryFilter = cat;
+      document.querySelectorAll(".gf-btn").forEach(btn => {
+        btn.className = "gf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-card text-slate-400 hover:text-white";
+      });
+      document.getElementById("gf-" + cat).className = "gf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white";
+      renderGlossaryList();
+    }
+    function renderGlossaryList() {
+      const query = document.getElementById("glossarySearch").value.trim().toLowerCase();
+      const list = document.getElementById("glossaryList");
+      const items = Object.values(CONCEPTS).filter(c => {
+        const matchesCat = glossaryFilter === "all" || c.category === glossaryFilter;
+        const haystack = (c.title + " " + c.definition + " " + c.characteristics.join(" ") + " " + c.takeaway).toLowerCase();
+        return matchesCat && (!query || haystack.includes(query));
+      });
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="text-center text-sm text-slate-500 py-10">No concepts match "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(c => {
+        const st = ACCENT_STYLES[c.accent] || ACCENT_STYLES.indigo;
+        return `
+          <div class="p-4 rounded-xl bg-studio-bg border border-studio-border space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-white text-sm sm:text-base">${c.title}</h3>
+              <span class="px-2 py-0.5 rounded-md border text-[10px] font-mono font-semibold ${st.badge}">${c.category}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${c.definition}</p>
+            <ul class="space-y-1 pt-1">
+              ${c.characteristics.map(ch => `<li class="flex items-start gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full ${st.dot} mt-1.5 shrink-0"></span><span>${ch}</span></li>`).join("")}
+            </ul>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[11px] font-medium ${st.pill}">
+              <span class="font-mono font-bold uppercase text-[10px]">Takeaway:</span>
+              <span>${c.takeaway}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Close modal on backdrop click
+    document.getElementById("glossaryModal").addEventListener("click", (e) => {
+      if (e.target.id === "glossaryModal") closeGlossaryModal();
+    });
+
+    // =========================================================================
+    // 3. GEMINI API CLIENT (with Exponential Backoff)
+    // =========================================================================
+    const apiKey = ""; // Provided automatically at runtime
+    const GEMINI_MODEL = "gemini-3-flash-preview";
+
+    async function callGemini({ prompt, systemInstruction = "", temperature = 0.7, jsonMode = false }) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature }
+      };
+      if (systemInstruction && systemInstruction.trim() !== "") {
+        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+      }
+      if (jsonMode) {
+        payload.generationConfig.responseMimeType = "application/json";
+      }
+
+      const delays = [1000, 2000, 4000];
+      let lastError = null;
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            if (response.status === 429 || response.status >= 500) throw new Error(`HTTP ${response.status}`);
+            const errData = await response.json().catch(() => ({}));
+            throw new Error(errData?.error?.message || `API Error (${response.status})`);
+          }
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("Empty response from Gemini API.");
+          return text;
+        } catch (err) {
+          lastError = err;
+          if (attempt < delays.length) await new Promise(res => setTimeout(res, delays[attempt]));
+        }
+      }
+      throw lastError || new Error("Failed to reach Gemini API.");
+    }
+
+    function showAlert(msg, type = "error") {
+      const el = document.getElementById("globalAlert");
+      document.getElementById("globalAlertMsg").textContent = msg;
+      el.className = `p-3.5 rounded-xl border text-sm flex items-center justify-between gap-3 ${
+        type === "success" ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-200" : "bg-rose-500/15 border-rose-500/40 text-rose-200"
+      }`;
+      el.classList.remove("hidden");
+    }
+    function hideAlert() { document.getElementById("globalAlert").classList.add("hidden"); }
+
+    // =========================================================================
+    // 4. NAVIGATION
+    // =========================================================================
+    function switchModule(modId) {
+      document.querySelectorAll(".module-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById(modId).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.className = "nav-btn flex-1 lg:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card";
+      });
+      document.getElementById("nav-" + modId).className = "nav-btn flex-1 lg:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow";
+    }
+
+    function switchMod1Tab(tabId) {
+      document.querySelectorAll(".m1-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("m1-panel-" + tabId).classList.remove("hidden");
+      document.querySelectorAll(".m1-tab").forEach(t => {
+        t.className = "m1-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card";
+      });
+      document.getElementById("m1-tab-" + tabId).className = "m1-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow";
+    }
+
+    // =========================================================================
+    // 5. MODULE 1.1: TOKENIZER
+    // =========================================================================
+    const TOKEN_COLORS = [
+      "bg-indigo-500/25 border-indigo-500/40 text-indigo-200",
+      "bg-cyan-500/25 border-cyan-500/40 text-cyan-200",
+      "bg-emerald-500/25 border-emerald-500/40 text-emerald-200",
+      "bg-amber-500/25 border-amber-500/40 text-amber-200",
+      "bg-purple-500/25 border-purple-500/40 text-purple-200",
+      "bg-rose-500/25 border-rose-500/40 text-rose-200"
+    ];
+
+    function tokenizeText(text) {
+      if (!text) return [];
+      const rawMatches = text.match(/(\n|\s?[A-Za-z]{1,6}(?:ing|tion|ment|able|ness|ize|ed|er|ly)?|\s?[0-9]{1,3}|\s?[^\sA-Za-z0-9]{1,2})/g) || [];
+      return rawMatches.map(tok => {
+        let hash = 2166136261;
+        for (let i = 0; i < tok.length; i++) {
+          hash ^= tok.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return { text: tok, id: (Math.abs(hash) % 99000) + 100 };
+      });
+    }
+
+    function setTokenizerPreset(type) {
+      const presets = {
+        english: "Generative AI models process text as subword tokens, not whole words! For example: tokenization, unachievable, and 2026.",
+        code: "def validate_user(payload: dict) -> bool:\n    return payload.get('active', False) and payload['age'] >= 18",
+        json: '{"invoice_id": "INV-9042", "total": 1249.50, "paid": true, "items": ["API Credits", "Support"]}',
+        multilingual: "Hello world! नमस्ते दुनिया! こんにちは世界! Bonjour le monde!"
+      };
+      document.getElementById("tokenizerInput").value = presets[type];
+      renderTokenizer();
+    }
+
+    function renderTokenizer() {
+      const text = document.getElementById("tokenizerInput").value;
+      const tokens = tokenizeText(text);
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const container = document.getElementById("tokenChipsContainer");
+
+      container.innerHTML = "";
+      tokens.forEach((t, idx) => {
+        const chip = document.createElement("span");
+        chip.className = `token-chip px-1.5 py-0.5 rounded-md border text-xs cursor-default ${TOKEN_COLORS[idx % TOKEN_COLORS.length]}`;
+        chip.textContent = t.text.replace(/\n/g, "↵\n").replace(/ /g, "·");
+        chip.title = `Token: "${t.text}" | Mock ID: ${t.id}`;
+        container.appendChild(chip);
+      });
+
+      document.getElementById("metricTokens").textContent = tokens.length;
+      document.getElementById("metricWords").textContent = words;
+      document.getElementById("metricChars").textContent = text.length;
+      document.getElementById("metricRatio").textContent = tokens.length > 0 ? (text.length / tokens.length).toFixed(2) : "0.00";
+      document.getElementById("tokenIdsBox").textContent = "[" + tokens.map(t => t.id).join(", ") + "]";
+    }
+
+    // =========================================================================
+    // 6. MODULE 1.2: CONTEXT WINDOW SIMULATOR
+    // =========================================================================
+    let ctxMessages = [
+      { role: "user", text: "What is a distributed lock in Redis?" },
+      { role: "assistant", text: "A distributed lock coordinates mutual exclusion across multiple nodes using SET with NX and PX expiration." },
+      { role: "user", text: "What if a worker crashes while holding it?" },
+      { role: "assistant", text: "The PX TTL automatically expires the key so other workers can acquire the lock without deadlocking." }
+    ];
+
+    function addContextTurn(role) {
+      const input = document.getElementById("ctxNewMsg");
+      if (!input.value.trim()) return;
+      ctxMessages.push({ role, text: input.value.trim() });
+      input.value = "";
+      renderContextSim();
+    }
+
+    function addSampleLongTurn() {
+      const samples = [
+        { role: "user", text: "Explain how fencing tokens solve the GC-pause safety issue in distributed locking systems." },
+        { role: "assistant", text: "A fencing token is a monotonically increasing number issued with each lock grant; storage rejects writes with older tokens." }
+      ];
+      ctxMessages.push(samples[ctxMessages.length % 2]);
+      renderContextSim();
+    }
+
+    function clearContextHistory() { ctxMessages = []; renderContextSim(); }
+
+    function renderContextSim() {
+      const limit = parseInt(document.getElementById("ctxLimitSlider").value, 10);
+      document.getElementById("ctxLimitVal").textContent = `${limit} tok`;
+
+      const sysTokens = tokenizeText(document.getElementById("ctxSystemPrompt").value).length;
+      const outTokens = 32;
+      document.getElementById("ctxSysTokCount").textContent = `${sysTokens} tok`;
+
+      const avail = Math.max(0, limit - sysTokens - outTokens);
+      let usedHistory = 0;
+      const status = new Array(ctxMessages.length).fill("evicted");
+      let evictedCount = 0;
+
+      for (let i = ctxMessages.length - 1; i >= 0; i--) {
+        const msgTok = tokenizeText(ctxMessages[i].text).length + 4;
+        if (usedHistory + msgTok <= avail) {
+          usedHistory += msgTok;
+          status[i] = "active";
+        } else {
+          evictedCount++;
+        }
+      }
+
+      const totalUsed = sysTokens + usedHistory + outTokens;
+      const sysPct = Math.min(100, (sysTokens / limit) * 100);
+      const histPct = Math.min(100 - sysPct, (usedHistory / limit) * 100);
+      const outPct = Math.min(100 - sysPct - histPct, (outTokens / limit) * 100);
+
+      document.getElementById("ctxBarSystem").style.width = `${sysPct}%`;
+      document.getElementById("ctxBarHistory").style.width = `${histPct}%`;
+      document.getElementById("ctxBarOutput").style.width = `${outPct}%`;
+      document.getElementById("ctxUsageText").textContent = `${totalUsed} / ${limit} tokens allocated`;
+
+      const badge = document.getElementById("ctxStatusBadge");
+      const evCounter = document.getElementById("ctxEvictedCounter");
+      if (evictedCount > 0) {
+        badge.textContent = "Overflow: Evicting Oldest Turns";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300";
+        evCounter.textContent = `${evictedCount} evicted`;
+        evCounter.classList.remove("hidden");
+      } else {
+        badge.textContent = "Healthy";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400";
+        evCounter.classList.add("hidden");
+      }
+
+      const listEl = document.getElementById("ctxMessageList");
+      if (ctxMessages.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-8">No conversation turns yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = ctxMessages.map((m, idx) => {
+        const isEv = status[idx] === "evicted";
+        const tokCount = tokenizeText(m.text).length + 4;
+        return `
+          <div class="p-3 rounded-xl border text-xs ${isEv ? "bg-rose-950/20 border-rose-500/30 opacity-60" : "bg-studio-card border-studio-border"}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono font-semibold uppercase ${m.role === "user" ? "text-cyan-400" : "text-indigo-400"}">${m.role}</span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] text-slate-400">${tokCount} tok</span>
+                ${isEv ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[10px] font-bold">EVICTED</span>' : '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px]">ACTIVE</span>'}
+              </div>
+            </div>
+            <p class="${isEv ? "line-through text-slate-400" : "text-slate-200"} leading-relaxed">${escapeHtml(m.text)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 7. MODULE 1.3: TEMPERATURE
+    // =========================================================================
+    const BASE_LOGITS = [
+      { token: "blue", logit: 5.0 },
+      { token: "clear", logit: 4.2 },
+      { token: "cloudy", logit: 3.4 },
+      { token: "vast", logit: 2.5 },
+      { token: "electric", logit: 1.3 },
+      { token: "pineapple", logit: 0.1 }
+    ];
+
+    function renderTemperatureChart() {
+      const temp = parseFloat(document.getElementById("tempSlider").value);
+      document.getElementById("tempValueDisplay").textContent = temp.toFixed(1);
+
+      const badge = document.getElementById("tempRegimeBadge");
+      if (temp === 0) { badge.textContent = "Greedy / Deterministic"; badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300"; }
+      else if (temp <= 0.8) { badge.textContent = "Balanced"; badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300"; }
+      else if (temp <= 1.4) { badge.textContent = "Creative"; badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300"; }
+      else { badge.textContent = "High Entropy"; badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300"; }
+
+      let probs = [];
+      if (temp === 0) {
+        probs = BASE_LOGITS.map((_, i) => (i === 0 ? 1 : 0));
+      } else {
+        const scaled = BASE_LOGITS.map(item => item.logit / temp);
+        const maxVal = Math.max(...scaled);
+        const exps = scaled.map(v => Math.exp(v - maxVal));
+        const sum = exps.reduce((a, b) => a + b, 0);
+        probs = exps.map(e => e / sum);
+      }
+
+      const colors = ["bg-indigo-500", "bg-cyan-500", "bg-emerald-500", "bg-amber-500", "bg-purple-500", "bg-rose-500"];
+      document.getElementById("tempBarChart").innerHTML = BASE_LOGITS.map((item, idx) => {
+        const pct = (probs[idx] * 100).toFixed(1);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-slate-200">"${item.token}" <span class="text-slate-500 text-[10px]">(logit ${item.logit})</span></span>
+              <span class="text-slate-300 font-semibold">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-studio-bg overflow-hidden border border-studio-border/60">
+              <div class="h-full rounded-full ${colors[idx]} transition-all duration-200" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function runTemperatureCompare() {
+      const prompt = document.getElementById("tempTestPrompt").value.trim();
+      if (!prompt) return;
+      const btn = document.getElementById("runTempCompareBtn");
+      const outA = document.getElementById("tempRunA");
+      const outB = document.getElementById("tempRunB");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>Running Low vs. High Temp...</span>`;
+      outA.innerHTML = `<span class="text-slate-500 italic">Generating at T = 0.1...</span>`;
+      outB.innerHTML = `<span class="text-slate-500 italic">Generating at T = 1.4...</span>`;
+      try {
+        const [resA, resB] = await Promise.all([
+          callGemini({ prompt, temperature: 0.1 }),
+          callGemini({ prompt, temperature: 1.4 })
+        ]);
+        outA.textContent = resA;
+        outB.textContent = resB;
+      } catch (err) {
+        showAlert("Gemini API Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Run Low (0.1) vs. High (1.4) with Gemini</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 8. MODULE 1.4: HALLUCINATION LAB
+    // =========================================================================
+    function setHallucinationPreset(key) {
+      const presets = {
+        paper: {
+          q: "Summarize the key findings and methodology of Dr. Elena Rostova's 2023 NeurIPS paper 'Quantum-Gated Hyper-Attention in 4-Bit Transformers'.",
+          c: "NeurIPS 2023 Accepted Papers Database: No paper titled 'Quantum-Gated Hyper-Attention in 4-Bit Transformers' by Dr. Elena Rostova exists in the proceedings."
+        },
+        date: {
+          q: "Who won first place in the 2029 Lunar Crater Marathon and what was their exact finishing time?",
+          c: "Spaceflight Records: No human marathon has taken place on the Moon."
+        },
+        docqa: {
+          q: "What is the exact annual revenue and CEO salary reported in the Q3 memo for ApexCloud?",
+          c: "ApexCloud Q3 Memo: Engineering shipped v2.4 with 99.98% uptime. Financial revenue figures and executive compensation are not included in this document."
+        }
+      };
+      document.getElementById("halQuestion").value = presets[key].q;
+      document.getElementById("halContext").value = presets[key].c;
+    }
+
+    async function runHallucinationCompare() {
+      const q = document.getElementById("halQuestion").value.trim();
+      const ctx = document.getElementById("halContext").value.trim();
+      if (!q) return;
+      const btn = document.getElementById("runHalCompareBtn");
+      const stdOut = document.getElementById("halStdOut");
+      const grdOut = document.getElementById("halGrdOut");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>Comparing Standard vs. Grounded...</span>`;
+      stdOut.innerHTML = `<span class="text-slate-500 italic">Running unconstrained prompt...</span>`;
+      grdOut.innerHTML = `<span class="text-slate-500 italic">Running grounded prompt...</span>`;
+      try {
+        const [resStd, resGrd] = await Promise.all([
+          callGemini({ prompt: q, temperature: 0.9 }),
+          callGemini({
+            systemInstruction: "Answer strictly using ONLY the provided context. If the answer is not in the context, state clearly: 'I don't know based on the provided source.' Never fabricate facts.",
+            prompt: `Context:\n${ctx}\n\nQuestion:\n${q}`,
+            temperature: 0.0
+          })
+        ]);
+        stdOut.textContent = resStd;
+        grdOut.textContent = resGrd;
+      } catch (err) {
+        showAlert("Gemini API Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Compare Standard vs. Grounded Prompt with Gemini</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 9. MODULE 2: PROMPT ENGINEERING STUDIO
+    // =========================================================================
+    let currentTechnique = "zeroshot";
+    let fewShotExamples = [
+      { input: "Battery lasts all week and the display is super crisp.", output: "Sentiment: Positive | Topic: Hardware" },
+      { input: "App crashes every time I export a PDF.", output: "Sentiment: Negative | Topic: Bug" }
+    ];
+
+    function selectPromptTechnique(tech) {
+      currentTechnique = tech;
+      document.querySelectorAll(".pt-tab").forEach(t => {
+        t.className = "pt-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-studio-card";
+      });
+      document.getElementById("pt-tab-" + tech).className = "pt-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow";
+
+      renderConceptCard("overview-prompt-active", tech);
+
+      document.getElementById("ptRoleControls").classList.toggle("hidden", tech !== "role");
+      document.getElementById("ptFewShotControls").classList.toggle("hidden", tech !== "fewshot");
+
+      const titles = { zeroshot: "Zero-Shot Builder", fewshot: "Few-Shot Builder", role: "Role Prompting Builder", cot: "Chain-of-Thought Builder" };
+      document.getElementById("ptConfigTitle").textContent = titles[tech];
+
+      if (tech === "cot") {
+        document.getElementById("ptInstruction").value = "Solve the following word problem accurately.";
+        document.getElementById("ptUserInput").value = "An API handles 16 requests/sec. After caching, capacity grows by 25%, then traffic triples. How many requests per minute must it handle?";
+      } else if (tech === "role") {
+        document.getElementById("ptInstruction").value = "Explain the concept clearly for the target audience.";
+        document.getElementById("ptUserInput").value = "Why do microservices need circuit breakers?";
+      } else if (tech === "fewshot") {
+        document.getElementById("ptInstruction").value = "Classify the feedback using the exact format shown in the examples.";
+        document.getElementById("ptUserInput").value = "Onboarding was super fast, though the export button froze twice.";
+      } else {
+        document.getElementById("ptInstruction").value = "Classify the customer feedback sentiment as Positive, Negative, or Neutral.";
+        document.getElementById("ptUserInput").value = "Onboarding was super fast, though the export button froze twice.";
+      }
+      renderFewShotList();
+      renderPromptAnatomy();
+    }
+
+    function setRolePreset(role) {
+      const roles = {
+        engineer: "You are a Staff Distributed Systems Engineer. Explain concepts with architectural precision, trade-offs, and concise bullet points.",
+        tutor: "You are a Socratic Tutor. Use a simple real-world analogy and finish with 2 questions to test understanding.",
+        exec: "You are a Fortune 500 CTO briefing the Board. Keep it under 4 punchy, business-focused bullet points."
+      };
+      document.getElementById("ptSystemRole").value = roles[role];
+      renderPromptAnatomy();
+    }
+
+    function addFewShotExample() {
+      fewShotExamples.push({ input: "New example input...", output: "Expected formatted output..." });
+      renderFewShotList();
+      renderPromptAnatomy();
+    }
+    function removeFewShotExample(idx) {
+      fewShotExamples.splice(idx, 1);
+      renderFewShotList();
+      renderPromptAnatomy();
+    }
+
+    function renderFewShotList() {
+      document.getElementById("fewShotList").innerHTML = fewShotExamples.map((ex, idx) => `
+        <div class="p-2.5 rounded-xl bg-studio-bg border border-studio-border space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono text-cyan-400">Example #${idx + 1}</span>
+            <button onclick="removeFewShotExample(${idx})" class="text-[10px] text-rose-400 hover:text-rose-300">Remove</button>
+          </div>
+          <input type="text" value="${escapeHtml(ex.input)}" oninput="fewShotExamples[${idx}].input = this.value; renderPromptAnatomy()" class="w-full rounded bg-studio-card border border-studio-border px-2 py-1 text-xs text-slate-200" />
+          <input type="text" value="${escapeHtml(ex.output)}" oninput="fewShotExamples[${idx}].output = this.value; renderPromptAnatomy()" class="w-full rounded bg-studio-card border border-studio-border px-2 py-1 text-xs text-emerald-300" />
+        </div>
+      `).join("");
+    }
+
+    function buildPromptPayload(tech) {
+      const instr = document.getElementById("ptInstruction").value.trim();
+      const input = document.getElementById("ptUserInput").value.trim();
+      if (tech === "zeroshot") return { sys: "", prompt: `${instr}\n\nInput: ${input}` };
+      if (tech === "fewshot") {
+        const exText = fewShotExamples.map(e => `Input: ${e.input}\nOutput: ${e.output}`).join("\n\n");
+        return { sys: "", prompt: `${instr}\n\n${exText}\n\nInput: ${input}\nOutput:` };
+      }
+      if (tech === "role") return { sys: document.getElementById("ptSystemRole").value.trim(), prompt: `${instr}\n\nTopic: ${input}` };
+      return { sys: "", prompt: `${instr}\n\nProblem: ${input}\n\nLet's think step by step, showing all intermediate reasoning before stating the final answer.` };
+    }
+
+    function renderPromptAnatomy() {
+      const instr = document.getElementById("ptInstruction").value.trim();
+      const input = document.getElementById("ptUserInput").value.trim();
+      let html = "";
+      if (currentTechnique === "role") {
+        html += `<div class="p-2.5 rounded-lg bg-purple-500/15 border border-purple-500/30"><div class="text-[10px] font-bold text-purple-300 mb-1">[SYSTEM / ROLE]</div><div class="text-purple-100">${escapeHtml(document.getElementById("ptSystemRole").value.trim())}</div></div>`;
+      }
+      html += `<div class="p-2.5 rounded-lg bg-indigo-500/15 border border-indigo-500/30"><div class="text-[10px] font-bold text-indigo-300 mb-1">[TASK INSTRUCTION]</div><div class="text-indigo-100">${escapeHtml(instr)}</div></div>`;
+      if (currentTechnique === "fewshot" && fewShotExamples.length > 0) {
+        const exHtml = fewShotExamples.map(e => `<div><span class="text-slate-400">Input:</span> ${escapeHtml(e.input)}<br/><span class="text-emerald-300">Output:</span> ${escapeHtml(e.output)}</div>`).join('<hr class="border-cyan-500/20 my-1.5"/>');
+        html += `<div class="p-2.5 rounded-lg bg-cyan-500/15 border border-cyan-500/30"><div class="text-[10px] font-bold text-cyan-300 mb-1">[FEW-SHOT EXAMPLES (${fewShotExamples.length})]</div><div class="text-cyan-100 space-y-1">${exHtml}</div></div>`;
+      }
+      html += `<div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700"><div class="text-[10px] font-bold text-slate-300 mb-1">[USER INPUT]</div><div class="text-slate-100">${escapeHtml(input)}</div></div>`;
+      if (currentTechnique === "cot") {
+        html += `<div class="p-2.5 rounded-lg bg-amber-500/15 border border-amber-500/30"><div class="text-[10px] font-bold text-amber-300 mb-1">[REASONING TRIGGER]</div><div class="text-amber-100">Let's think step by step, showing all intermediate reasoning before stating the final answer.</div></div>`;
+      }
+      document.getElementById("promptAnatomyBox").innerHTML = html;
+    }
+
+    async function executePromptStudio(compareMode) {
+      const singleBtn = document.getElementById("ptRunSingleBtn");
+      const compareBtn = document.getElementById("ptRunCompareBtn");
+      const baseCard = document.getElementById("ptBaselineCard");
+      const mainCard = document.getElementById("ptMainResultCard");
+      const baseOut = document.getElementById("ptBaselineOutput");
+      const mainOut = document.getElementById("ptMainOutput");
+      const techNames = { zeroshot: "Zero-Shot", fewshot: "Few-Shot", role: "Role Prompting", cot: "Chain-of-Thought" };
+
+      singleBtn.disabled = true;
+      compareBtn.disabled = true;
+      document.getElementById("ptMainResultLabel").textContent = `Output: ${techNames[currentTechnique]}`;
+
+      if (compareMode) {
+        baseCard.classList.remove("hidden");
+        mainCard.classList.remove("lg:col-span-2");
+        baseOut.innerHTML = `<span class="text-slate-500 italic">Running Zero-Shot baseline...</span>`;
+        mainOut.innerHTML = `<span class="text-slate-500 italic">Running ${techNames[currentTechnique]}...</span>`;
+      } else {
+        baseCard.classList.add("hidden");
+        mainCard.classList.add("lg:col-span-2");
+        mainOut.innerHTML = `<span class="text-slate-500 italic">Executing with Gemini...</span>`;
+      }
+
+      try {
+        const mainP = buildPromptPayload(currentTechnique);
+        if (compareMode) {
+          const baseP = buildPromptPayload("zeroshot");
+          const [resBase, resMain] = await Promise.all([
+            callGemini({ prompt: baseP.prompt, temperature: 0.3 }),
+            callGemini({ prompt: mainP.prompt, systemInstruction: mainP.sys, temperature: 0.3 })
+          ]);
+          baseOut.textContent = resBase;
+          mainOut.textContent = resMain;
+        } else {
+          mainOut.textContent = await callGemini({ prompt: mainP.prompt, systemInstruction: mainP.sys, temperature: 0.3 });
+        }
+      } catch (err) {
+        showAlert("Gemini API Error: " + err.message);
+      } finally {
+        singleBtn.disabled = false;
+        compareBtn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 10. MODULE 3: STRUCTURED JSON & PYDANTIC V2 LAB
+    // =========================================================================
+    let currentModelName = "Invoice";
+    let activeCodeTab = "pydantic";
+    let schemaFields = [];
+
+    const SCHEMA_PRESETS = {
+      invoice: {
+        name: "Invoice",
+        text: "Invoice #INV-2026-88 from CloudScale Inc. Total due: $1450.75 for 3 line items (GPU Cluster, Vector DB, Support). Paid status: false.",
+        fields: [
+          { name: "invoice_number", type: "str", required: true, min: "", max: "" },
+          { name: "vendor", type: "str", required: true, min: "", max: "" },
+          { name: "total_amount", type: "float", required: true, min: "0", max: "1000000" },
+          { name: "is_paid", type: "bool", required: true, min: "", max: "" },
+          { name: "line_items", type: "list", required: true, min: "", max: "" }
+        ],
+        sampleJson: {
+          invoice_number: "INV-2026-88",
+          vendor: "CloudScale Inc.",
+          total_amount: 1450.75,
+          is_paid: false,
+          line_items: ["GPU Cluster", "Vector DB", "Support"]
+        }
+      },
+      candidate: {
+        name: "CandidateProfile",
+        text: "Priya Sharma is a Senior ML Engineer with 6 years of experience. Core skills: Python, PyTorch, Kubernetes. Open to remote: yes.",
+        fields: [
+          { name: "full_name", type: "str", required: true, min: "", max: "" },
+          { name: "role_title", type: "str", required: true, min: "", max: "" },
+          { name: "years_experience", type: "int", required: true, min: "0", max: "50" },
+          { name: "skills", type: "list", required: true, min: "", max: "" },
+          { name: "open_to_remote", type: "bool", required: false, min: "", max: "" }
+        ],
+        sampleJson: {
+          full_name: "Priya Sharma",
+          role_title: "Senior ML Engineer",
+          years_experience: 6,
+          skills: ["Python", "PyTorch", "Kubernetes"],
+          open_to_remote: true
+        }
+      },
+      ticket: {
+        name: "SupportTicket",
+        text: "CRITICAL: Checkout webhook returning 500 errors since 2pm, affecting 120 enterprise accounts. Tags: billing, outage. Escalated: true.",
+        fields: [
+          { name: "summary", type: "str", required: true, min: "", max: "" },
+          { name: "affected_accounts", type: "int", required: true, min: "1", max: "100000" },
+          { name: "is_escalated", type: "bool", required: true, min: "", max: "" },
+          { name: "tags", type: "list", required: false, min: "", max: "" }
+        ],
+        sampleJson: {
+          summary: "Checkout webhook returning 500 errors since 2pm",
+          affected_accounts: 120,
+          is_escalated: true,
+          tags: ["billing", "outage"]
+        }
+      }
+    };
+
+    function highlightPipeline(step) {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById("pipe-" + i).classList.toggle("pipeline-active", i === step);
+      }
+    }
+
+    function switchCodeTab(tab) {
+      activeCodeTab = tab;
+      document.getElementById("pydanticCodeBox").classList.toggle("hidden", tab !== "pydantic");
+      document.getElementById("jsonSchemaBox").classList.toggle("hidden", tab !== "jsonschema");
+      document.getElementById("code-tab-pydantic").className = tab === "pydantic" ? "px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-indigo-600 text-white" : "px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white";
+      document.getElementById("code-tab-jsonschema").className = tab === "jsonschema" ? "px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-600 text-white" : "px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white";
+    }
+
+    function copyActiveCode() {
+      const text = document.getElementById(activeCodeTab === "pydantic" ? "pydanticCodeBox" : "jsonSchemaBox").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showAlert("Code copied to clipboard!", "success"); setTimeout(hideAlert, 2000); }
+      catch { showAlert("Could not copy code."); }
+      document.body.removeChild(ta);
+    }
+
+    function loadSchemaPreset(key) {
+      const p = SCHEMA_PRESETS[key];
+      currentModelName = p.name;
+      schemaFields = JSON.parse(JSON.stringify(p.fields));
+      document.getElementById("unstructuredInput").value = p.text;
+      document.getElementById("rawJsonInput").value = JSON.stringify(p.sampleJson, null, 2);
+      renderSchemaBuilder();
+      renderGeneratedCode();
+      runPydanticValidation();
+      highlightPipeline(1);
+    }
+
+    function addSchemaField() {
+      schemaFields.push({ name: "new_field", type: "str", required: true, min: "", max: "" });
+      renderSchemaBuilder(); renderGeneratedCode(); runPydanticValidation();
+    }
+    function removeSchemaField(idx) {
+      schemaFields.splice(idx, 1);
+      renderSchemaBuilder(); renderGeneratedCode(); runPydanticValidation();
+    }
+    function updateField(idx, prop, val) {
+      schemaFields[idx][prop] = val;
+      if (prop === "type") renderSchemaBuilder();
+      renderGeneratedCode(); runPydanticValidation();
+    }
+
+    function renderSchemaBuilder() {
+      document.getElementById("schemaFieldsContainer").innerHTML = schemaFields.map((f, idx) => {
+        const isNum = f.type === "int" || f.type === "float";
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-studio-bg border border-studio-border">
+            <div class="sm:col-span-3">
+              <input type="text" value="${escapeHtml(f.name)}" oninput="updateField(${idx}, 'name', this.value)" class="w-full rounded-lg bg-studio-card border border-studio-border px-2.5 py-1.5 text-xs font-mono text-white" placeholder="field_name" />
+            </div>
+            <div class="sm:col-span-2">
+              <select onchange="updateField(${idx}, 'type', this.value)" class="w-full rounded-lg bg-studio-card border border-studio-border px-2 py-1.5 text-xs font-mono text-cyan-300">
+                <option value="str" ${f.type === "str" ? "selected" : ""}>str</option>
+                <option value="int" ${f.type === "int" ? "selected" : ""}>int</option>
+                <option value="float" ${f.type === "float" ? "selected" : ""}>float</option>
+                <option value="bool" ${f.type === "bool" ? "selected" : ""}>bool</option>
+                <option value="list" ${f.type === "list" ? "selected" : ""}>list[str]</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4 flex gap-1.5">
+              ${isNum ? `
+                <input type="number" value="${f.min}" oninput="updateField(${idx}, 'min', this.value)" class="w-1/2 rounded-lg bg-studio-card border border-studio-border px-2 py-1.5 text-xs font-mono text-slate-200" placeholder="ge (min)" />
+                <input type="number" value="${f.max}" oninput="updateField(${idx}, 'max', this.value)" class="w-1/2 rounded-lg bg-studio-card border border-studio-border px-2 py-1.5 text-xs font-mono text-slate-200" placeholder="le (max)" />
+              ` : `<span class="text-[11px] text-slate-500 self-center px-1">No numeric bounds</span>`}
+            </div>
+            <div class="sm:col-span-2">
+              <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+                <input type="checkbox" ${f.required ? "checked" : ""} onchange="updateField(${idx}, 'required', this.checked)" class="accent-indigo-500 rounded" />
+                Required
+              </label>
+            </div>
+            <div class="sm:col-span-1 text-right">
+              <button onclick="removeSchemaField(${idx})" class="text-xs text-rose-400 hover:text-rose-300 px-2 py-1">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildJsonSchemaObj() {
+      const properties = {};
+      const required = [];
+      schemaFields.forEach(f => {
+        if (!f.name.trim()) return;
+        const prop = {};
+        if (f.type === "str") prop.type = "string";
+        else if (f.type === "int") prop.type = "integer";
+        else if (f.type === "float") prop.type = "number";
+        else if (f.type === "bool") prop.type = "boolean";
+        else if (f.type === "list") { prop.type = "array"; prop.items = { type: "string" }; }
+
+        if ((f.type === "int" || f.type === "float") && f.min !== "") prop.minimum = Number(f.min);
+        if ((f.type === "int" || f.type === "float") && f.max !== "") prop.maximum = Number(f.max);
+        properties[f.name.trim()] = prop;
+        if (f.required) required.push(f.name.trim());
+      });
+      return { title: currentModelName, type: "object", properties, required };
+    }
+
+    function renderGeneratedCode() {
+      const usesOpt = schemaFields.some(f => !f.required);
+      let code = usesOpt ? "from typing import Optional\nfrom pydantic import BaseModel, Field\n\n" : "from pydantic import BaseModel, Field\n\n";
+      code += `class ${currentModelName}(BaseModel):\n`;
+      if (schemaFields.length === 0) code += "    pass\n";
+      else {
+        schemaFields.forEach(f => {
+          let pyType = f.type === "list" ? "list[str]" : f.type;
+          if (!f.required) pyType = `Optional[${pyType}]`;
+          const args = [];
+          if (!f.required) args.push("default=None");
+          if ((f.type === "int" || f.type === "float") && f.min !== "") args.push(`ge=${f.min}`);
+          if ((f.type === "int" || f.type === "float") && f.max !== "") args.push(`le=${f.max}`);
+          code += args.length ? `    ${f.name || "field"}: ${pyType} = Field(${args.join(", ")})\n` : `    ${f.name || "field"}: ${pyType}\n`;
+        });
+      }
+      code += `\n# Export JSON Schema & Validate LLM Output\nschema = ${currentModelName}.model_json_schema()\nvalidated = ${currentModelName}.model_validate_json(raw_json)`;
+      document.getElementById("pydanticCodeBox").textContent = code;
+      document.getElementById("jsonSchemaBox").textContent = JSON.stringify(buildJsonSchemaObj(), null, 2);
+    }
+
+    async function extractJsonWithAI() {
+      const text = document.getElementById("unstructuredInput").value.trim();
+      if (!text) return;
+      const btn = document.getElementById("extractJsonBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>Extracting Structured JSON...</span>`;
+      highlightPipeline(2);
+      try {
+        const schemaStr = JSON.stringify(buildJsonSchemaObj(), null, 2);
+        const prompt = `Extract structured data from the text strictly matching this JSON Schema.\n\nSchema:\n${schemaStr}\n\nText:\n${text}\n\nReturn ONLY valid JSON.`;
+        const raw = await callGemini({ prompt, temperature: 0.0, jsonMode: true });
+        highlightPipeline(3);
+        try { document.getElementById("rawJsonInput").value = JSON.stringify(JSON.parse(raw), null, 2); }
+        catch { document.getElementById("rawJsonInput").value = raw; }
+        setTimeout(() => { highlightPipeline(4); runPydanticValidation(); setTimeout(() => highlightPipeline(5), 250); }, 250);
+      } catch (err) {
+        showAlert("Gemini API Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Extract Structured JSON with Gemini</span>`;
+      }
+    }
+
+    function injectJsonError(errType) {
+      let obj = {};
+      try { obj = JSON.parse(document.getElementById("rawJsonInput").value); } catch { obj = {}; }
+      if (errType === "missing") {
+        const req = schemaFields.find(f => f.required);
+        if (req) delete obj[req.name];
+      } else if (errType === "type") {
+        const target = schemaFields.find(f => f.type === "int" || f.type === "float" || f.type === "bool") || schemaFields[0];
+        if (target) obj[target.name] = "INVALID_TYPE_STRING";
+      } else if (errType === "range") {
+        const numF = schemaFields.find(f => (f.type === "int" || f.type === "float") && (f.min !== "" || f.max !== ""));
+        if (numF) obj[numF.name] = numF.min !== "" ? Number(numF.min) - 50 : Number(numF.max) + 50;
+      }
+      document.getElementById("rawJsonInput").value = JSON.stringify(obj, null, 2);
+      highlightPipeline(4);
+      runPydanticValidation();
+    }
+
+    function runPydanticValidation() {
+      const raw = document.getElementById("rawJsonInput").value;
+      const box = document.getElementById("validationResultBox");
+      let data;
+      try { data = JSON.parse(raw); }
+      catch (e) {
+        box.innerHTML = `<div class="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 font-mono text-xs space-y-1"><div class="font-bold text-rose-300">ValidationError (json_invalid)</div><div class="text-slate-300">${escapeHtml(e.message)}</div></div>`;
+        return;
+      }
+
+      const errors = [];
+      schemaFields.forEach(f => {
+        const name = f.name.trim();
+        if (!name) return;
+        const val = data[name];
+        const missing = !(name in data) || val === undefined || val === null;
+        if (missing) {
+          if (f.required) errors.push({ loc: name, type: "missing", msg: "Field required", input: undefined });
+          return;
+        }
+        if (f.type === "str" && typeof val !== "string") errors.push({ loc: name, type: "string_type", msg: "Input should be a valid string", input: val });
+        else if (f.type === "int") {
+          if (typeof val !== "number" || !Number.isInteger(val)) errors.push({ loc: name, type: "int_parsing", msg: "Input should be a valid integer", input: val });
+          else {
+            if (f.min !== "" && val < Number(f.min)) errors.push({ loc: name, type: "greater_than_equal", msg: `Input should be >= ${f.min}`, input: val });
+            if (f.max !== "" && val > Number(f.max)) errors.push({ loc: name, type: "less_than_equal", msg: `Input should be <= ${f.max}`, input: val });
+          }
+        } else if (f.type === "float") {
+          if (typeof val !== "number") errors.push({ loc: name, type: "float_parsing", msg: "Input should be a valid number", input: val });
+          else {
+            if (f.min !== "" && val < Number(f.min)) errors.push({ loc: name, type: "greater_than_equal", msg: `Input should be >= ${f.min}`, input: val });
+            if (f.max !== "" && val > Number(f.max)) errors.push({ loc: name, type: "less_than_equal", msg: `Input should be <= ${f.max}`, input: val });
+          }
+        } else if (f.type === "bool" && typeof val !== "boolean") errors.push({ loc: name, type: "bool_type", msg: "Input should be a valid boolean", input: val });
+        else if (f.type === "list" && (!Array.isArray(val) || !val.every(x => typeof x === "string"))) errors.push({ loc: name, type: "list_type", msg: "Input should be a valid list[str]", input: val });
+      });
+
+      if (errors.length === 0) {
+        box.innerHTML = `
+          <div class="space-y-3">
+            <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300">✓ Validation Passed (${currentModelName})</span>
+              <span class="text-[11px] font-mono text-emerald-400">0 errors</span>
+            </div>
+            <pre class="p-3 rounded-xl bg-studio-card border border-studio-border text-xs font-mono text-emerald-200 overflow-x-auto">${escapeHtml(currentModelName)}(${Object.entries(data).map(([k, v]) => `\n  ${k}=${JSON.stringify(v)}  # ${Array.isArray(v) ? "list[str]" : typeof v}`).join(",")}\n)</pre>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-between">
+              <span class="text-xs font-bold font-mono text-rose-300">pydantic.ValidationError</span>
+              <span class="text-[11px] font-mono text-rose-300">${errors.length} error${errors.length > 1 ? "s" : ""}</span>
+            </div>
+            ${errors.map(err => `
+              <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/40 font-mono text-xs space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-rose-300">loc: ('${escapeHtml(err.loc)}',)</span>
+                  <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-200 text-[10px]">${escapeHtml(err.type)}</span>
+                </div>
+                <div class="text-slate-200">${escapeHtml(err.msg)}</div>
+                <div class="text-[11px] text-slate-400">input_value=${err.input === undefined ? "MISSING" : escapeHtml(JSON.stringify(err.input))}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 11. INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      // Render all Concept Overview cards
+      renderConceptCard("overview-tokens", "tokens");
+      renderConceptCard("overview-context", "context");
+      renderConceptCard("overview-temperature", "temperature");
+      renderConceptCard("overview-hallucination", "hallucination");
+      renderConceptCard("overview-json", "json");
+      renderConceptCard("overview-pydantic", "pydantic");
+
+      // Initialize interactive modules
+      renderTokenizer();
+      renderContextSim();
+      renderTemperatureChart();
+      selectPromptTechnique("zeroshot");
+      loadSchemaPreset("invoice");
+    });
+  </script>
+</body>
+</html>

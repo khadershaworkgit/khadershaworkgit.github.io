@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Student portfolio of Nitish Kumar">
+<title>Nitish Kumar | Student Portfolio</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c32;--text:#eef3ff;--muted:#aab6d3;--accent:#71e0c0;--blue:#83a7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 80% 0%,#1b3154 0,transparent 35%),var(--bg);color:var(--text);line-height:1.6}
+header{position:sticky;top:0;background:#0b1020eF;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18;z-index:5}
+nav{max-width:1050px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;color:var(--accent);letter-spacing:.5px}nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.94rem}nav a:hover{color:var(--accent)}
+main{max-width:1050px;margin:auto;padding:40px 22px}.hero{min-height:66vh;display:grid;align-items:center;grid-template-columns:1.5fr .8fr;gap:35px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;margin:12px 0}h1 span{color:var(--accent)}.lead{color:var(--muted);font-size:1.12rem;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700;background:var(--accent);color:#07131b}.btn.alt{background:transparent;color:var(--text);border:1px solid #ffffff35}.profile{background:linear-gradient(145deg,#1c2b49,#11182a);border:1px solid #ffffff20;border-radius:22px;padding:26px;box-shadow:0 20px 60px #0005}.avatar{width:88px;height:88px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--blue));color:#091321;font-size:2rem;font-weight:900;margin-bottom:18px}.profile h2{margin:0 0 8px}.meta{color:var(--muted);font-size:.95rem}.meta strong{color:var(--text)}section{padding:38px 0;scroll-margin-top:80px}.section-title{font-size:1.8rem;margin:0 0 18px}.section-title span{color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:var(--panel);border:1px solid #ffffff16;border-radius:16px;padding:22px}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}.tag{display:inline-block;border:1px solid #ffffff24;color:var(--accent);padding:5px 10px;border-radius:30px;font-size:.82rem;margin:5px 5px 0 0}.contact a{color:var(--accent)}footer{text-align:center;color:var(--muted);border-top:1px solid #ffffff18;padding:25px}
+@media(max-width:700px){nav{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.hero{grid-template-columns:1fr;padding-top:35px}.grid{grid-template-columns:1fr}main{padding-top:20px}}
+
+/* Cambridge B1 Reading practice */
+.quiz-wrap{background:linear-gradient(145deg,#172642,#11182a);border:1px solid #ffffff22;border-radius:18px;padding:22px;max-width:850px}
+.quiz-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.quiz-progress{height:8px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:14px 0 20px}
+.quiz-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.quiz-question{font-size:1.15rem;font-weight:700;margin:12px 0}
+.quiz-passage{background:#ffffff0d;border:1px solid #ffffff18;border-radius:12px;padding:15px;margin:14px 0;color:var(--text);white-space:pre-line}
+.quiz-options{display:grid;gap:10px;margin:16px 0}
+.quiz-option{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #ffffff2b;border-radius:11px;cursor:pointer;color:var(--text);background:#ffffff08}
+.quiz-option:hover{border-color:var(--accent);background:#71e0c012}
+.quiz-option input{margin-top:5px;accent-color:#71e0c0}
+.quiz-controls{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.quiz-btn{border:0;border-radius:10px;padding:11px 17px;font-weight:700;cursor:pointer;background:var(--accent);color:#07131b}
+.quiz-btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff40}
+.quiz-btn:disabled{opacity:.4;cursor:not-allowed}
+.quiz-result{background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;padding:16px;margin-top:18px}
+.quiz-review{border-top:1px solid #ffffff20;padding:13px 0}
+.quiz-correct{color:#71e0c0}.quiz-wrong{color:#ff9c9c}
+@media(max-width:600px){.quiz-wrap{padding:16px}.quiz-controls .quiz-btn{flex:1}}
+
+</style>
+</head>
+<body>
+<header><nav><div class="brand">NITISH KUMAR</div><div><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#goals">Goals</a><a href="#b1-reading">B1 Reading</a><a href="#contact">Contact</a></div></nav></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">Student Portfolio</div><h1>Hello, I'm<br><span>Nitish Kumar.</span></h1><p class="lead">A student focused on learning technology, strengthening problem-solving skills, and growing into a capable software professional.</p><div class="actions"><a class="btn" href="#about">Explore my profile</a><a class="btn alt" href="#goals">My goals</a></div></div>
+ <aside class="profile"><div class="avatar">NK</div><h2>Nitish Kumar</h2><div class="meta">Student · Section <strong>17</strong></div><div class="meta">Registration No. <strong>261FA04F36</strong></div><div class="meta" style="margin-top:12px">Interested in programming, problem-solving and technology.</div></aside>
+</section>
+<section id="about"><h2 class="section-title">About <span>Me</span></h2><div class="card"><p>My name is Nitish Kumar. I am a student who believes in learning step by step through practice and projects. I want to improve my technical knowledge, communication, creativity, and ability to solve real-world problems.</p></div></section>
+<section id="education"><h2 class="section-title">Education & <span>Details</span></h2><div class="grid"><div class="card"><h3>Student Information</h3><p>Name: Nitish Kumar<br>Section: 17<br>Registration No.: 261FA04F36</p></div><div class="card"><h3>Academic Focus</h3><p>Computer Science, programming fundamentals, mathematics, and emerging technology.</p></div></div></section>
+<section id="skills"><h2 class="section-title">Skills I'm <span>Building</span></h2><div class="card"><span class="tag">C Programming</span><span class="tag">Problem Solving</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Communication</span><p style="margin-top:15px">These are learning areas and developing skills. I will update this section as I complete more practice and projects.</p></div></section>
+<section id="goals"><h2 class="section-title">My <span>Goals</span></h2><div class="grid"><div class="card"><h3>Learn</h3><p>Build strong foundations in programming, computer science, and mathematics.</p></div><div class="card"><h3>Build</h3><p>Create useful projects, participate in hackathons, and learn by doing.</p></div><div class="card"><h3>Grow</h3><p>Become a skilled software engineer and a thoughtful problem solver.</p></div><div class="card"><h3>Contribute</h3><p>Use technology to create solutions that help people.</p></div></div></section>
+
+<section id="b1-reading">
+  <h2 class="section-title">Cambridge B1 <span>Reading Practice</span></h2>
+  <p class="lead">Practise 30 Cambridge B1 Preliminary-style multiple-choice questions. Choose A, B, C or D, move through the test one question at a time, and see your score and explanations after submitting.</p>
+  <div class="quiz-wrap">
+    <div class="quiz-meta">
+      <strong id="b1-part">Part 1 – Short Notices</strong>
+      <span id="b1-count">Question 1 of 30</span>
+    </div>
+    <div class="quiz-progress"><span id="b1-progress"></span></div>
+    <div id="b1-question-area" aria-live="polite"></div>
+    <div class="quiz-controls">
+      <button class="quiz-btn secondary" id="b1-prev" type="button">Previous</button>
+      <button class="quiz-btn" id="b1-next" type="button" disabled>Next question</button>
+      <button class="quiz-btn" id="b1-submit" type="button" hidden>Submit test</button>
+    </div>
+    <div id="b1-result" class="quiz-result" hidden aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="contact" class="contact"><h2 class="section-title">Contact <span>Me</span></h2><div class="card"><p>Want to connect or collaborate on a learning project?</p><p style="margin-top:10px">Email: <em>Add your email address here</em></p><p style="font-size:.85rem;margin-top:12px">Replace the placeholder with an email address you are comfortable sharing publicly.</p></div></section>
+</main>
+<footer>© <span id="year"></span> Nitish Kumar · Student Portfolio</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<script>
+(() => {
+  const questions = [
+    {part:"Part 1 – Short Notices", passage:"The sports centre will close at 6 p.m. today instead of its usual time of 9 p.m.", question:"What should members understand?", options:["A. The centre will open at 6 p.m.","B. The centre will close earlier than usual.","C. The centre will remain closed all day.","D. The centre will open later tomorrow."], answer:1, why:"The centre normally closes at 9 p.m., but today it closes at 6 p.m."},
+    {part:"Part 1 – Short Notices", passage:"Please leave your shoes outside before entering the room.", question:"What are visitors asked to do?", options:["A. Clean the room.","B. Buy new shoes.","C. Remove their shoes.","D. Leave the room."], answer:2, why:"The notice asks visitors to leave their shoes outside."},
+    {part:"Part 1 – Short Notices", passage:"Students who have not paid their examination fees must do so by Friday.", question:"What must students do?", options:["A. Take an examination on Friday.","B. Pay their fees before the deadline.","C. Collect their examination results.","D. Register for a new course."], answer:1, why:"Students who have not paid must pay by Friday."},
+    {part:"Part 1 – Short Notices", passage:"The bus to the city centre will leave from platform 4 today.", question:"Where should passengers wait?", options:["A. Platform 2.","B. Platform 3.","C. Platform 4.","D. Platform 5."], answer:2, why:"The notice says the bus leaves from platform 4."},
+    {part:"Part 1 – Short Notices", passage:"This restaurant offers a free dessert to customers who order two main courses.", question:"What can customers get?", options:["A. A free drink with every meal.","B. A free dessert when they order two main courses.","C. Two free main courses.","D. A discount on every dessert."], answer:1, why:"The offer is a free dessert when two main courses are ordered."},
+    {part:"Part 2 – Matching", passage:"Mia: I want to improve my English speaking skills. I prefer learning with other people.", question:"Which activity is best for Mia?", options:["A. A photography course.","B. An English conversation club.","C. A swimming lesson.","D. A computer repair workshop."], answer:1, why:"An English conversation club gives Mia a chance to practise speaking with others."},
+    {part:"Part 2 – Matching", passage:"Jack: I enjoy taking pictures of nature and want to learn how to use a camera.", question:"Which activity is best for Jack?", options:["A. A cooking class.","B. A photography workshop.","C. A music lesson.","D. A football club."], answer:1, why:"A photography workshop matches Jack's interest in taking pictures."},
+    {part:"Part 2 – Matching", passage:"Sara: I want to become healthier. I enjoy exercise and prefer outdoor activities.", question:"Which activity is best for Sara?", options:["A. A gardening club.","B. An online writing course.","C. An outdoor fitness group.","D. A computer course."], answer:2, why:"An outdoor fitness group combines exercise and outdoor activity."},
+    {part:"Part 2 – Matching", passage:"David: I love preparing food and want to learn how to cook Indian dishes.", question:"Which activity is best for David?", options:["A. An Indian cooking class.","B. A dance competition.","C. A science club.","D. A language exchange."], answer:0, why:"An Indian cooking class directly matches David's interest."},
+    {part:"Part 2 – Matching", passage:"Emma: I enjoy reading novels and discussing stories with other readers.", question:"Which activity is best for Emma?", options:["A. A running club.","B. A book discussion group.","C. A painting class.","D. A computer gaming club."], answer:1, why:"A book discussion group is for readers who want to talk about stories."},
+    {part:"Part 3 – Long Text", passage:"Rohan moved to a new city to study at university. At first, he felt lonely because he did not know anyone. He decided to join a college sports club. After a few weeks, he made many friends and began to enjoy university life.", question:"Why did Rohan initially feel lonely?", options:["A. He did not like sports.","B. He had too much homework.","C. He did not know anyone.","D. He wanted to leave university."], answer:2, why:"The text says he felt lonely because he did not know anyone."},
+    {part:"Part 3 – Long Text", passage:"Rohan joined a college sports club and met many students there.", question:"What helped Rohan make friends?", options:["A. Joining a sports club.","B. Moving to another city.","C. Studying alone.","D. Visiting his family."], answer:0, why:"He met other students after joining the sports club."},
+    {part:"Part 3 – Long Text", passage:"Anita wanted to save money, so she started preparing lunch at home instead of buying food at college. She also began using public transport rather than taking a taxi. After three months, she had saved enough money to buy a laptop.", question:"Why did Anita prepare lunch at home?", options:["A. She disliked college.","B. She wanted to save money.","C. She wanted to learn cooking professionally.","D. She did not have time to eat."], answer:1, why:"Preparing lunch at home was one of her ways of saving money."},
+    {part:"Part 3 – Long Text", passage:"Anita used public transport instead of taxis.", question:"What was another way Anita saved money?", options:["A. By buying expensive clothes.","B. By travelling by public transport.","C. By buying another laptop.","D. By eating at restaurants."], answer:1, why:"The text says she used public transport rather than taking taxis."},
+    {part:"Part 3 – Long Text", passage:"After three months of saving, Anita bought a laptop.", question:"What was the result of Anita's saving plan?", options:["A. She bought a laptop.","B. She started a restaurant.","C. She moved to another city.","D. She stopped studying."], answer:0, why:"After three months, she had saved enough money to buy a laptop."},
+    {part:"Part 4 – Missing Sentences", passage:"Tom wanted to learn to swim. _____. He practised every weekend. After two months, he could swim confidently.", question:"Which sentence fits best?", options:["A. He bought a new bicycle.","B. He joined a swimming class.","C. He stopped going to college.","D. He started learning French."], answer:1, why:"Joining a swimming class explains how Tom began practising swimming."},
+    {part:"Part 4 – Missing Sentences", passage:"Priya loves reading books. She visits the library every Saturday. _____. She usually borrows two or three books.", question:"Which sentence fits best?", options:["A. She enjoys choosing new stories to read.","B. She plays football every evening.","C. She never reads anything.","D. She works in a hospital."], answer:0, why:"Choosing stories at the library connects logically to borrowing books."},
+    {part:"Part 4 – Missing Sentences", passage:"Last Sunday, we planned a picnic. Unfortunately, it started raining heavily. _____. We watched a film together instead.", question:"Which sentence fits best?", options:["A. We went swimming in the river.","B. We decided to stay at home.","C. We travelled to another country.","D. We played cricket outside."], answer:1, why:"Staying at home explains why they watched a film instead of having a picnic."},
+    {part:"Part 4 – Missing Sentences", passage:"A healthy lifestyle is important for everyone. We should eat fresh food and exercise regularly. _____. These habits help us stay healthy.", question:"Which sentence fits best?", options:["A. We should also get enough sleep.","B. We should avoid drinking water.","C. We should never go outside.","D. We should eat only sweets."], answer:0, why:"Getting enough sleep is another healthy habit."},
+    {part:"Part 4 – Missing Sentences", passage:"My brother wanted to improve his computer skills. He found a free online course. _____. Soon, he became more confident using computers.", question:"Which sentence fits best?", options:["A. He decided to ignore it.","B. He enrolled in the course and studied daily.","C. He sold his computer.","D. He stopped using the internet."], answer:1, why:"Enrolling and studying explain how he improved his computer skills."},
+    {part:"Part 5 – Multiple-choice Cloze", passage:"My name is Rahul and I _____ in a small town.", question:"Choose the correct word.", options:["A. live","B. lives","C. living","D. lived"], answer:0, why:"With 'I' in the present simple, use 'live'."},
+    {part:"Part 5 – Multiple-choice Cloze", passage:"Every morning, I _____ up at six o'clock.", question:"Choose the correct word.", options:["A. get","B. gets","C. getting","D. got"], answer:0, why:"The present simple form with 'I' is 'get'."},
+    {part:"Part 5 – Multiple-choice Cloze", passage:"I usually go to college _____ bus.", question:"Choose the correct word.", options:["A. on","B. by","C. at","D. with"], answer:1, why:"The usual expression is 'by bus'."},
+    {part:"Part 5 – Multiple-choice Cloze", passage:"My favourite subject is English _____ I enjoy learning new words.", question:"Choose the correct word.", options:["A. but","B. because","C. although","D. unless"], answer:1, why:"'Because' gives the reason English is the favourite subject."},
+    {part:"Part 5 – Multiple-choice Cloze", passage:"Last weekend, my friends and I _____ a movie.", question:"Choose the correct word.", options:["A. watch","B. watches","C. watched","D. watching"], answer:2, why:"'Last weekend' refers to the past, so use 'watched'."},
+    {part:"Part 6 – Open Cloze", passage:"I am interested _____ learning new languages.", question:"Choose the correct missing word.", options:["A. on","B. in","C. at","D. by"], answer:1, why:"The correct expression is 'interested in'."},
+    {part:"Part 6 – Open Cloze", passage:"She has lived in this city _____ 2020.", question:"Choose the correct missing word.", options:["A. for","B. during","C. since","D. from"], answer:2, why:"Use 'since' with a starting point in time, such as 2020."},
+    {part:"Part 6 – Open Cloze", passage:"There isn't _____ milk left in the bottle.", question:"Choose the correct missing word.", options:["A. some","B. many","C. any","D. few"], answer:2, why:"'Any' is commonly used in negative sentences."},
+    {part:"Part 6 – Open Cloze", passage:"If I study hard, I _____ pass the examination.", question:"Choose the correct missing word.", options:["A. will","B. would","C. did","D. was"], answer:0, why:"This is a first conditional sentence: if + present simple, will + base verb."},
+    {part:"Part 6 – Open Cloze", passage:"He is good _____ playing football.", question:"Choose the correct missing word.", options:["A. in","B. on","C. at","D. for"], answer:2, why:"The correct expression for an ability is 'good at'."}
+  ];
+
+  let current = 0;
+  const answers = {};
+  const area = document.getElementById("b1-question-area");
+  const part = document.getElementById("b1-part");
+  const count = document.getElementById("b1-count");
+  const progress = document.getElementById("b1-progress");
+  const prev = document.getElementById("b1-prev");
+  const next = document.getElementById("b1-next");
+  const submit = document.getElementById("b1-submit");
+  const result = document.getElementById("b1-result");
+
+  function renderQuestion() {
+    const q = questions[current];
+    part.textContent = q.part;
+    count.textContent = `Question ${current + 1} of ${questions.length}`;
+    progress.style.width = `${((current + 1) / questions.length) * 100}%`;
+    area.innerHTML = `
+      <div class="quiz-passage">${q.passage}</div>
+      <div class="quiz-question">${q.question}</div>
+      <div class="quiz-options">
+        ${q.options.map((option, i) => `
+          <label class="quiz-option">
+            <input type="radio" name="b1-answer" value="${i}" ${answers[current] === i ? "checked" : ""}>
+            <span>${option}</span>
+          </label>`).join("")}
+      </div>`;
+    area.querySelectorAll('input[name="b1-answer"]').forEach(input => {
+      input.addEventListener("change", event => {
+        answers[current] = Number(event.target.value);
+        updateControls();
+      });
+    });
+    prev.disabled = current === 0;
+    updateControls();
+  }
+
+  function updateControls() {
+    next.disabled = answers[current] === undefined || current === questions.length - 1;
+    submit.hidden = current !== questions.length - 1;
+    submit.disabled = answers[current] === undefined || Object.keys(answers).length !== questions.length;
+  }
+
+  function showResults() {
+    const score = questions.reduce((total, q, i) => total + (answers[i] === q.answer ? 1 : 0), 0);
+    area.hidden = true;
+    prev.hidden = true;
+    next.hidden = true;
+    submit.hidden = true;
+    part.textContent = "Your Reading Results";
+    count.textContent = "Test completed";
+    progress.style.width = "100%";
+    result.hidden = false;
+    result.innerHTML = `
+      <h3 style="font-size:2rem;text-align:center;margin:4px 0;color:var(--accent)">${score} / ${questions.length}</h3>
+      <p style="text-align:center;color:var(--muted)">Your practice score</p>
+      <h3>Answer review</h3>
+      ${questions.map((q, i) => {
+        const correct = answers[i] === q.answer;
+        return `<div class="quiz-review">
+          <strong>Question ${i + 1}</strong>
+          <span class="${correct ? "quiz-correct" : "quiz-wrong"}" style="float:right">${correct ? "Correct" : "Incorrect"}</span>
+          <p style="margin:7px 0;color:var(--muted)">Your answer: ${q.options[answers[i]]}</p>
+          <p style="margin:4px 0">Correct answer: <strong class="quiz-correct">${q.options[q.answer]}</strong></p>
+          <p style="margin:5px 0;color:var(--muted)">${q.why}</p>
+        </div>`;
+      }).join("")}
+      <button class="quiz-btn" id="b1-restart" type="button">Retake test</button>`;
+    document.getElementById("b1-restart").addEventListener("click", () => {
+      current = 0;
+      Object.keys(answers).forEach(key => delete answers[key]);
+      area.hidden = false;
+      prev.hidden = false;
+      next.hidden = false;
+      result.hidden = true;
+      renderQuestion();
+    });
+  }
+
+  prev.addEventListener("click", () => { if (current > 0) { current--; renderQuestion(); } });
+  next.addEventListener("click", () => { if (current < questions.length - 1 && answers[current] !== undefined) { current++; renderQuestion(); } });
+  submit.addEventListener("click", showResults);
+  renderQuestion();
+})();
+</script>
+
+</body></html>

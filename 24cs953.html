@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>24CS953 — Agentic AI Course Hub &amp; Interactive Visualizations</title>
+  <meta name="description" content="Complete course binder (90 files across 17 folders) and interactive concept visualizations for 24CS953 Agentic AI: LLMs, LangGraph, RAG, GraphRAG, Multi-Agent Systems, MCP, and n8n.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./24cs953_style.css?v=20261219">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="course-nav" aria-label="24CS953 Navigation">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <a class="nav-brand-title" href="./index.html">
+          <span>🏛️</span>
+          <span>24CS953 • AGENTIC AI</span>
+        </a>
+        <a href="./index.html" class="btn btn-sm btn-outline-secondary fw-semibold d-none d-md-inline-flex">
+          &larr; Main Portal
+        </a>
+      </div>
+
+      <!-- Primary Mode Switcher -->
+      <div class="nav-mode-switcher" role="tablist" aria-label="View mode switcher">
+        <button class="mode-tab-btn active" id="tab-btn-course" data-view="course" role="tab" aria-selected="true">
+          <span>📚</span> <span>Course Files Showcase</span>
+        </button>
+        <button class="mode-tab-btn viz-accent" id="tab-btn-visuals" data-view="visuals" role="tab" aria-selected="false">
+          <span>✨</span> <span>Interactive Visualizations</span>
+        </button>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="./llm_prompt_engineering_lab.html" target="_blank" class="btn btn-sm btn-outline-primary fw-semibold d-none d-lg-inline-flex">
+          🧪 LLM Lab ↗
+        </a>
+        <button class="btn-icon-nav" id="btn-theme-toggle" title="Toggle Midnight Scholar Theme" aria-label="Toggle Theme">
+          🌙
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="course-hero">
+    <div class="container">
+      <div class="course-code-badge">
+        <span>📘 COURSE CODE: 24CS953</span>
+        <span>•</span>
+        <span>L:2 T:2 P:2 C:4</span>
+        <span>•</span>
+        <span>96 HOURS (16 WEEKS)</span>
+      </div>
+
+      <h1 class="hero-title">Agentic AI — Course Repository &amp; Live Concept Lab</h1>
+      <p class="hero-subtitle">
+        Explore all <strong>17 official course file folders</strong> (Syllabus, 16-Week Plan, Unit Notes, Slide Decks, 29 Architecture Diagrams, 16 Lab Experiments &amp; GATE Questions) and step inside the <strong>Interactive Visualizations Studio</strong> to manipulate ReAct loops, LangGraph StateGraphs, Hybrid RAG, Knowledge Graphs, Guardrails, MCP, and n8n workflows live.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button type="button" class="cta-viz-btn" id="hero-open-visuals-btn">
+          <span>🎛️</span> <span>Launch Interactive Visualizations Studio (11 Concepts)</span>
+        </button>
+        <a href="#course-binder" class="cta-secondary-btn" id="hero-browse-files-btn">
+          <span>📂</span> <span>Browse 90 Course Files</span>
+        </a>
+        <a href="./24CS953_Course_File/03_Syllabus/PDF_Versions/03_Syllabus_24CS953_Agentic_AI.pdf" target="_blank" class="cta-secondary-btn">
+          <span>📜</span> <span>Official Syllabus PDF</span>
+        </a>
+      </div>
+
+      <div class="stat-chip-row" id="hero-stats-row">
+        <div class="stat-chip"><strong>17</strong> Official Folders</div>
+        <div class="stat-chip"><strong>90</strong> Curated Files</div>
+        <div class="stat-chip"><strong>29</strong> Visual Diagrams</div>
+        <div class="stat-chip"><strong>16</strong> Lab Experiments</div>
+        <div class="stat-chip"><strong>11</strong> Interactive Visualizers</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: COURSE FILES SHOWCASE ==================== -->
+  <main id="view-course-showcase">
+
+    <!-- 1. Quick Sub-Navigation inside Course View -->
+    <div class="container mt-4">
+      <div class="filter-pills-bar" aria-label="Jump to course section">
+        <a href="#unit-blueprints" class="btn-file-action">🧩 4 Course Units &amp; Decks</a>
+        <a href="#course-binder" class="btn-file-action">📂 All 17 Course Folders (90 Files)</a>
+        <a href="#diagrams-gallery" class="btn-file-action">🖼️ 29 Diagrams Gallery</a>
+        <a href="#weekly-plan" class="btn-file-action">📆 16-Week Plan</a>
+        <a href="#lab-manual" class="btn-file-action">🧪 16 Lab Experiments</a>
+        <a href="#gate-cos" class="btn-file-action">🎯 COs &amp; GATE Bank</a>
+      </div>
+    </div>
+
+    <!-- 2. Four Units Blueprint Cards -->
+    <section class="section-block" id="unit-blueprints">
+      <div class="container">
+        <div class="section-eyebrow">Module &amp; Unit Architecture</div>
+        <h2 class="section-title">The Four Learning Units (With Direct Visualizer Links)</h2>
+        <p class="text-secondary mb-4">Each unit pairs its Notes (DOCX/PDF) and Slide Decks (PPTX/PDF) directly with interactive concept visualizers.</p>
+
+        <div class="row g-4" id="units-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. All 17 Course File Folders (90 Files) -->
+    <section class="section-block" id="course-binder" style="background: var(--bg-surface-soft); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <div class="section-eyebrow">Complete Course File Archive</div>
+            <h2 class="section-title mb-0">Folders 01 – 17 (Preview &amp; Download)</h2>
+          </div>
+          <input type="text" id="binder-search" class="search-input-box" placeholder="Search files, folders, unit notes, PPTs..." aria-label="Search course files">
+        </div>
+
+        <div class="filter-pills-bar mb-3" id="binder-category-pills">
+          <button class="pill-btn active" data-cat="all">All 17 Folders</button>
+          <button class="pill-btn" data-cat="Curriculum &amp; Outcomes">Curriculum &amp; Outcomes</button>
+          <button class="pill-btn" data-cat="Notes, Slides &amp; Labs">Notes, Slides &amp; Labs</button>
+          <button class="pill-btn" data-cat="Enrichment &amp; Prep">Enrichment &amp; GATE/Videos</button>
+          <button class="pill-btn" data-cat="Governance &amp; Schedule">Calendar &amp; Timetable</button>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <small class="text-secondary fw-semibold" id="binder-count-label">Showing 17 folders (90 files)</small>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-file-action" id="btn-expand-all-folders">Expand All</button>
+            <button type="button" class="btn-file-action" id="btn-collapse-all-folders">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="row g-3" id="binder-folders-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Diagrams & Illustrations Gallery (29 Visuals) -->
+    <section class="section-block" id="diagrams-gallery">
+      <div class="container">
+        <div class="section-eyebrow">High-Resolution Architecture Visuals</div>
+        <h2 class="section-title">Unit Diagrams &amp; Illustrations (29 Figures)</h2>
+        <p class="text-secondary mb-3">Click any diagram to inspect it full-screen, or launch the interactive visualizer below it.</p>
+
+        <div class="filter-pills-bar mb-4" id="diagram-unit-pills">
+          <button class="pill-btn active" data-unit="all">All Units (29)</button>
+          <button class="pill-btn" data-unit="M1_U1">M1-U1: LLMs &amp; LangGraph (7)</button>
+          <button class="pill-btn" data-unit="M1_U2">M1-U2: RAG &amp; GraphRAG (7)</button>
+          <button class="pill-btn" data-unit="M2_U1">M2-U1: Multi-Agent &amp; Safety (6)</button>
+          <button class="pill-btn" data-unit="M2_U2">M2-U2: MCP &amp; n8n (9)</button>
+        </div>
+
+        <div class="row g-3" id="diagrams-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. 16-Week Delivery Plan -->
+    <section class="section-block" id="weekly-plan" style="background: var(--bg-surface-soft); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-eyebrow">Structured Pacing</div>
+        <h2 class="section-title">16-Week Lecture, Tutorial &amp; Lab Schedule</h2>
+        <div class="viz-panel-box mt-3 overflow-auto" style="background: var(--bg-surface);">
+          <table class="table-scholar" id="weekly-table">
+            <thead>
+              <tr>
+                <th>Week</th>
+                <th>Unit</th>
+                <th>Lecture (2h)</th>
+                <th>Tutorial (2h)</th>
+                <th>Practical / Lab (2h)</th>
+                <th>CO</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 16 Lab Experiments -->
+    <section class="section-block" id="lab-manual">
+      <div class="container">
+        <div class="section-eyebrow">Hands-On Practicals</div>
+        <h2 class="section-title">16 Guided Lab Experiments &amp; Mini-Projects</h2>
+        <div class="row g-3 mt-2" id="labs-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Course Outcomes & GATE Practice Bank -->
+    <section class="section-block" id="gate-cos" style="background: var(--bg-surface-soft); border-top: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <div class="section-eyebrow">Academic Alignment</div>
+            <h2 class="section-title">Course Outcomes (CO1 – CO5)</h2>
+            <div id="cos-list" class="d-flex flex-column gap-2 mt-3"></div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="section-eyebrow">Competitive Exam Mapping</div>
+            <h2 class="section-title">GATE DA / CS Sample Problems (15)</h2>
+            <div id="gate-list" class="d-flex flex-column gap-2 mt-3" style="max-height: 520px; overflow-y: auto; padding-right: 4px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: INTERACTIVE VISUALIZATIONS STUDIO ==================== -->
+  <section id="view-visualizations" class="section-block" style="display: none;">
+    <div class="container-fluid px-3 px-lg-4" style="max-width: 1380px; margin: 0 auto;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <div class="section-eyebrow">Hands-On Concept Simulations</div>
+          <h2 class="section-title mb-0">24CS953 Interactive Concept Visualizations</h2>
+        </div>
+        <button type="button" class="btn-file-action" id="btn-back-to-files">
+          &larr; Back to Course Files Showcase
+        </button>
+      </div>
+
+      <div class="viz-studio-grid">
+        <!-- Sidebar: Concept Selector List -->
+        <aside class="viz-sidebar" aria-label="Interactive Concept List">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong style="font-size: 0.9rem;">Select a Concept to Visualize</strong>
+            <span class="unit-tag">11 Modules</span>
+          </div>
+          <div id="viz-concept-menu"></div>
+        </aside>
+
+        <!-- Main Interactive Visualization Canvas -->
+        <div class="viz-stage" id="viz-stage" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- File Preview & Diagram Lightbox Modal -->
+  <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content" style="background: var(--bg-surface); color: var(--ink-primary); border-color: var(--border-medium);">
+        <div class="modal-header" style="border-color: var(--border-subtle);">
+          <div>
+            <h5 class="modal-title fw-bold" id="previewModalTitle">Document Preview</h5>
+            <small class="text-secondary" id="previewModalSubtitle"></small>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <a href="#" id="previewModalDownloadBtn" download class="btn btn-sm btn-primary fw-semibold">
+              ⬇️ Download File
+            </a>
+            <a href="#" id="previewModalOpenTabBtn" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
+              Open ↗
+            </a>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+        </div>
+        <div class="modal-body p-0" id="previewModalBody" style="min-height: 70vh; display: flex; align-items: center; justify-content: center; background: var(--bg-surface-soft);"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="athenaeum-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div><strong>24CS953 — AGENTIC AI</strong> // Course File Showcase &amp; Interactive Concept Visualizations</div>
+      <div>
+        <a href="./index.html" class="text-decoration-none fw-semibold" style="color: var(--accent-navy);">&larr; Return to AI Athenaeum</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./24cs953_data.js?v=20261219"></script>
+  <script src="./24cs953_visuals.js?v=20261219"></script>
+  <script src="./24cs953_app.js?v=20261219"></script>
+</body>
+</html>

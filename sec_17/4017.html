@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="Sai Gayathri — student portfolio, education, skills and creative interests.">
+  <title>Sai Gayathri | AI-Inspired Portfolio</title>
+  <style>
+    :root {
+      --bg: #080b18;
+      --panel: rgba(17, 24, 48, .72);
+      --text: #f3f6ff;
+      --muted: #a9b4d0;
+      --cyan: #55e7ff;
+      --violet: #a78bfa;
+      --line: rgba(119, 160, 255, .2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(52, 91, 190, .22), transparent 36%),
+        radial-gradient(ellipse at 85% 28%, rgba(127, 69, 204, .18), transparent 34%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8, 11, 24, .76); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .5px; font-size: 1.05rem; }
+    .brand span { color: var(--cyan); }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: .9rem; }
+    .navlinks a:hover { color: var(--cyan); }
+    .hero { min-height: 82vh; display: grid; place-items: center; text-align: center; padding: 90px 0 75px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px;
+      border: 1px solid rgba(85, 231, 255, .35); border-radius: 999px;
+      color: var(--cyan); background: rgba(85, 231, 255, .07); font-size: .82rem;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+    h1 { font-size: clamp(2.8rem, 8vw, 6.2rem); line-height: 1.04; margin: 25px 0 18px; letter-spacing: -3px; }
+    .gradient { background: linear-gradient(90deg, #fff, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 650px; color: var(--muted); margin: 0 auto; font-size: 1.08rem; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 12px; font-weight: 700; border: 1px solid var(--line); transition: .25s; }
+    .btn.primary { color: #07111c; background: linear-gradient(100deg, var(--cyan), #9b9cff); border: 0; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(85, 231, 255, .16); }
+    section { padding: 75px 0; }
+    .section-kicker { color: var(--cyan); text-transform: uppercase; letter-spacing: 2px; font-size: .76rem; font-weight: 800; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 8px 0 28px; letter-spacing: -.8px; }
+    .about { color: var(--muted); max-width: 760px; font-size: 1.03rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px; box-shadow: 0 15px 50px rgba(0,0,0,.15);
+      transition: transform .25s, border-color .25s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(85, 231, 255, .55); }
+    .card .icon { font-size: 1.55rem; margin-bottom: 13px; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 7px; }
+    .card p { color: var(--muted); font-size: .92rem; }
+    .year { color: var(--cyan); font-size: .82rem; font-weight: 700; margin-bottom: 8px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill {
+      padding: 11px 16px; border: 1px solid rgba(167,139,250,.35);
+      background: rgba(167,139,250,.09); color: #e5ddff; border-radius: 12px;
+      transition: .2s;
+    }
+    .skill:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+    .github-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .github-card p { color: var(--muted); margin-top: 5px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); text-align: center; font-size: .88rem; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      nav { padding: 14px 0; align-items: flex-start; flex-direction: column; }
+      .navlinks { gap: 14px; }
+      .hero { min-height: 75vh; }
+      h1 { letter-spacing: -1.5px; }
+      section { padding: 58px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">SG<span>.</span></a>
+      <div class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#connect">Connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> STUDENT • CREATIVE LEARNER • FUTURE BUILDER</div>
+        <h1>Hi, I'm<br><span class="gradient">Sai Gayathri</span></h1>
+        <p>Exploring technology, creativity and the possibilities of AI. I enjoy learning new skills and turning ideas into meaningful digital experiences.</p>
+        <div class="actions">
+          <a class="btn primary" href="#education">Explore my journey ↓</a>
+          <a class="btn" href="https://github.com/challasaigayathri668-sudo" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" id="about">
+      <div class="section-kicker">01 / About</div>
+      <h2>A little about me</h2>
+      <p class="about">I'm Sai Gayathri, a B.Tech student interested in technology and creative work. I'm building my foundation in programming while exploring tools for productivity, video editing and photo editing. This portfolio is a small snapshot of my learning journey.</p>
+    </section>
+
+    <section class="wrap reveal" id="education">
+      <div class="section-kicker">02 / Education</div>
+      <h2>My learning journey</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🎓</div>
+          <div class="year">2024 • COMPLETED</div>
+          <h3>ICSE</h3>
+          <p>Academic score: <strong>89%</strong></p>
+        </article>
+        <article class="card">
+          <div class="icon">📘</div>
+          <div class="year">2024 – 2026</div>
+          <h3>Intermediate</h3>
+          <p>Academic score: <strong>95%</strong></p>
+        </article>
+        <article class="card">
+          <div class="icon">💻</div>
+          <div class="year">2026 – PRESENT</div>
+          <h3>Bachelor of Technology</h3>
+          <p>Currently pursuing B.Tech.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap reveal" id="skills">
+      <div class="section-kicker">03 / Skills</div>
+      <h2>Tools I'm learning</h2>
+      <div class="skills">
+        <span class="skill">MS Word</span>
+        <span class="skill">C Programming</span>
+        <span class="skill">Video Editing</span>
+        <span class="skill">Photo Editing</span>
+      </div>
+    </section>
+
+    <section class="wrap reveal" id="connect">
+      <div class="section-kicker">04 / Connect</div>
+      <h2>Let's connect</h2>
+      <div class="card github-card">
+        <div>
+          <h3>Find me on GitHub</h3>
+          <p>Explore my profile and follow my learning journey.</p>
+        </div>
+        <a class="btn primary" href="https://github.com/challasaigayathri668-sudo" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Sai Gayathri · Built with curiosity and code ✦</div>
+  </footer>
+
+  <script>
+    // Subtle animated star field — no libraries or external files required.
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.min(95, Math.floor(window.innerWidth / 12)) }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.4 + .3,
+        speed: Math.random() * .22 + .05,
+        alpha: Math.random() * .55 + .2
+      }));
+    }
+    function animateStars() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const s of stars) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(139, 207, 255, ${s.alpha})`;
+        ctx.fill();
+        s.y -= s.speed;
+        if (s.y < -3) { s.y = window.innerHeight + 3; s.x = Math.random() * window.innerWidth; }
+      }
+      requestAnimationFrame(animateStars);
+    }
+    resizeCanvas();
+    animateStars();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Reveal sections as they enter the screen.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(section => observer.observe(section));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

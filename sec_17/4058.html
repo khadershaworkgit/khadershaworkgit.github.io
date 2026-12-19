@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Ch. Tejaswitha">
+  <title>Ch. Tejaswitha | Personal Portfolio</title>
+  <style>
+    :root {
+      --ink: #263044;
+      --muted: #667085;
+      --accent: #7664b8;
+      --accent-dark: #55458f;
+      --soft: #f2effb;
+      --paper: #fff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #f8f6ff, #f5f9ff 55%, #fff8f4);
+      line-height: 1.65;
+    }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 8%; background: rgba(255,255,255,.88);
+      backdrop-filter: blur(12px); border-bottom: 1px solid #ece8f5;
+    }
+    .brand { font-weight: 800; letter-spacing: .3px; color: var(--accent-dark); }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: var(--ink); text-decoration: none; font-size: .94rem; font-weight: 600; }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      min-height: 82vh; display: grid; place-items: center; text-align: center;
+      padding: 80px 8% 65px; position: relative; overflow: hidden;
+    }
+    .orb {
+      position: absolute; width: 230px; height: 230px; border-radius: 50%;
+      background: radial-gradient(circle, #d9d0fa, #d9d0fa00 70%);
+      animation: float 7s ease-in-out infinite; pointer-events: none;
+    }
+    .orb.one { top: 4%; left: -45px; }
+    .orb.two { right: -55px; bottom: 3%; animation-delay: -3s; }
+    .hero-content { max-width: 760px; position: relative; }
+    .eyebrow {
+      display: inline-block; padding: 7px 15px; border-radius: 30px;
+      background: #ebe6fb; color: var(--accent-dark); font-size: .86rem;
+      font-weight: 700; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.08; letter-spacing: -2px; }
+    h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 610px; margin: 22px auto 28px; }
+    .button {
+      display: inline-block; padding: 12px 23px; border-radius: 30px;
+      background: var(--accent); color: white; text-decoration: none;
+      font-weight: 700; box-shadow: 0 9px 22px #7664b833;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-4px); background: var(--accent-dark); }
+    section { padding: 76px 8%; }
+    .section-heading { text-align: center; margin-bottom: 35px; }
+    .section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+    .section-heading p { color: var(--muted); margin-top: 6px; }
+    .about-card {
+      max-width: 900px; margin: auto; padding: 32px;
+      background: var(--paper); border: 1px solid #eeeaf6;
+      border-radius: 22px; box-shadow: 0 14px 40px #33304b0b;
+      text-align: center;
+    }
+    .about-card p { color: var(--muted); font-size: 1.04rem; }
+    .details {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px; max-width: 900px; margin: 24px auto 0;
+    }
+    .detail {
+      background: var(--paper); border: 1px solid #eeeaf6;
+      border-radius: 16px; padding: 20px 22px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .detail:hover { transform: translateY(-5px); box-shadow: 0 12px 28px #33304b12; }
+    .detail small { display: block; color: var(--muted); margin-bottom: 4px; }
+    .detail strong { font-size: 1.08rem; }
+    .cards {
+      max-width: 1000px; margin: auto; display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    }
+    .card {
+      background: white; padding: 25px; border-radius: 18px;
+      border: 1px solid #eeeaf6; box-shadow: 0 10px 28px #33304b09;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-7px); box-shadow: 0 15px 32px #33304b15; }
+    .icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .card h3 { margin-bottom: 7px; }
+    .card p { color: var(--muted); font-size: .96rem; }
+    .closing {
+      text-align: center; max-width: 800px; margin: auto;
+      background: linear-gradient(135deg, #eee9fc, #edf4ff);
+      border-radius: 24px; padding: 42px 25px;
+    }
+    .closing p { color: var(--muted); margin-top: 10px; }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: .9rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(22px); } }
+    @media (max-width: 720px) {
+      header { padding: 14px 5%; gap: 12px; align-items: flex-start; flex-direction: column; }
+      nav { gap: 13px; }
+      section { padding: 60px 6%; }
+      .details, .cards { grid-template-columns: 1fr; }
+      .about-card { padding: 25px 20px; }
+      .hero { min-height: 76vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Ch. Tejaswitha</div>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Connect</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="orb one"></div><div class="orb two"></div>
+      <div class="hero-content reveal">
+        <div class="eyebrow">Welcome to my personal portfolio</div>
+        <h1>Hi, I'm <span>Ch. Tejaswitha</span></h1>
+        <p>A curious learner, a creative thinker, and someone who believes every new experience is a chance to grow.</p>
+        <a class="button" href="#about">Get to know me</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading reveal">
+        <h2>About Me</h2>
+        <p>A little introduction</p>
+      </div>
+      <div class="about-card reveal">
+        <p>Hello! I'm <strong>Ch. Tejaswitha</strong>, an 18-year-old student with an interest in technology and personal growth. I enjoy learning new things, exploring fresh ideas, and meeting people. I believe that small steps, curiosity, and a positive attitude can make every day meaningful.</p>
+      </div>
+      <div class="details reveal">
+        <div class="detail"><small>Name</small><strong>Ch. Tejaswitha</strong></div>
+        <div class="detail"><small>Age</small><strong>18 years</strong></div>
+        <div class="detail"><small>Skill</small><strong>C Programming</strong></div>
+        <div class="detail"><small>Mindset</small><strong>Always learning</strong></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-heading reveal">
+        <h2>My Skill</h2>
+        <p>What I'm learning and developing</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon">💻</div>
+          <h3>C Programming</h3>
+          <p>I enjoy learning the fundamentals of C programming and improving my logical thinking through code.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🌱</div>
+          <h3>Learning New Things</h3>
+          <p>I'm interested in discovering new topics, gaining knowledge, and developing useful skills.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🤝</div>
+          <h3>Making Connections</h3>
+          <p>I like meeting new people, making friends, and learning from different experiences.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="section-heading reveal">
+        <h2>My Hobbies & Interests</h2>
+        <p>The little things that make my days special</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon">📚</div>
+          <h3>Reading Books</h3>
+          <p>I enjoy reading books in my free time and exploring different ideas through stories and knowledge.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">📱</div>
+          <h3>Watching Reels</h3>
+          <p>Watching reels is one of my simple ways to relax and enjoy a little break.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🌈</div>
+          <h3>Weekend Hangouts</h3>
+          <p>I wish to go on weekend hangouts, explore places, and create happy memories with friends.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">👨‍👩‍👧</div>
+          <h3>Family Time</h3>
+          <p>Spending quality time with my parents is special to me and always makes me feel happy.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">💬</div>
+          <h3>Making New Friends</h3>
+          <p>I love connecting with people, sharing conversations, and building meaningful friendships.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">✨</div>
+          <h3>Trying New Things</h3>
+          <p>I'm always excited to explore new experiences and step forward with curiosity.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="closing reveal">
+        <h2>Every day is a new opportunity.</h2>
+        <p>I'm looking forward to learning, growing, meeting wonderful people, and making meaningful memories along the way.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Ch. Tejaswitha · Personal Portfolio</footer>
+
+  <script>
+    // Reveal sections gently as they enter the screen.
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
